@@ -114,6 +114,17 @@ export interface JurisdictionSummary {
 }
 
 export interface VisualMapGeometry {
+  latitude?: number;
+  longitude?: number;
+  locality_name?: string;
+  plot_corners_latlng?: number[][];
+  road_widening_corners_latlng?: number[][];
+  req_envelope_corners_latlng?: number[][];
+  building_corners_latlng?: number[][];
+  above_ground_floors?: number;
+  has_stilt?: boolean;
+  has_podium?: boolean;
+  podium_floors?: number;
   plot_width_m: number;
   plot_depth_m: number;
   road_width_m: number;
