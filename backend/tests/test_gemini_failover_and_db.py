@@ -71,6 +71,12 @@ def test_sqlite_and_prometheus_metrics():
     loaded = db_get_report("NS-UNIT-TEST-DB-01")
     assert loaded is not None and loaded["project_title"] == "SQLite WAL Persistence Test"
 
+    # Clean up test row so live API /api/reports stays 100% pure ComplianceReport records
+    from backend.database import get_db_connection
+    with get_db_connection() as conn:
+        conn.execute("DELETE FROM compliance_reports WHERE report_id = ?", ("NS-UNIT-TEST-DB-01",))
+        conn.commit()
+
     METRICS.record_evaluation("READY_FOR_SUBMISSION")
     prom_text = METRICS.render_prometheus_text()
     assert "nirmansetu_gemini_configured_keys_total" in prom_text
