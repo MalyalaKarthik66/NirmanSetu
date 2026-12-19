@@ -1,0 +1,62 @@
+# Render Infrastructure Blueprint — Zero-Conflict Deployment for All NirmanSetu Applications
+# Connect https://github.com/MalyalaKarthik66/NirmanSetu in Render -> Blueprint -> Deploy!
+
+services:
+  # 1. Telangana MA&UD Official e-Gazette Portal (Docker)
+  - type: web
+    name: nirmansetu-telangana-egazette
+    runtime: docker
+    dockerfilePath: ./Dockerfile.gazette
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NIRMANSETU_DB_PATH
+        value: /app/backend/data_store/nirmansetu.db
+
+  # 2. NirmanSetu Main Compliance Engine & RAG API (Docker)
+  - type: web
+    name: nirmansetu-main-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.api
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false # Set comma-separated primary,backup keys in Render Dashboard
+      - key: NIRMANSETU_DB_PATH
+        value: /app/backend/data_store/nirmansetu.db
+      - key: GAZETTE_PORTAL_URL
+        fromService:
+          type: web
+          name: nirmansetu-telangana-egazette
+          property: hostport
+
+  # 3. Official NirmanSetu Citizen Government Portal (Static Site / CDN)
+  - type: web
+    name: nirmansetu-portal
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://nirmansetu-main-api.onrender.com/api
+
+  # 4. Standalone NirmanSetu Regulatory Lab Console (Static Site / CDN)
+  - type: web
+    name: nirmansetu-regulatory-lab
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npx vite build --config vite.lab.config.ts --outDir dist-lab && cp dist-lab/lab.html dist-lab/index.html
+    staticPublishPath: ./dist-lab
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://nirmansetu-main-api.onrender.com/api
