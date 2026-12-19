@@ -1,0 +1,43 @@
+name: Autonomous Telangana e-Gazette Periodic Crawler
+
+on:
+  schedule:
+    # Runs automatically every 6 hours UTC to detect newly published MA&UD G.O. notifications
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  crawl-and-sync-gazette:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install HTTP & PDF scraper dependencies
+        run: pip install httpx PyMuPDF
+
+      - name: Trigger Live Gazette Scrape & Health Audit
+        env:
+          MAIN_API_URL: ${{ secrets.NIRMANSETU_API_URL }}
+          GAZETTE_URL: ${{ secrets.TELANGANA_GAZETTE_URL }}
+        run: |
+          python -c "
+          import os, httpx
+          api = (os.getenv('MAIN_API_URL') or '').rstrip('/')
+          gaz = (os.getenv('GAZETTE_URL') or '').rstrip('/')
+          if not api:
+              print('NIRMANSETU_API_URL secret not configured — dry-run check completed safely.')
+          else:
+              r_health = httpx.get(f'{api}/api/health', timeout=20)
+              print('Main API Health:', r_health.status_code, r_health.text)
+              if gaz:
+                  r_orders = httpx.get(f'{gaz}/api/gov/orders', timeout=20)
+                  print('Gazette Orders:', r_orders.status_code)
+              r_sync = httpx.post(f'{api}/api/lab/connect', timeout=45)
+              print('Autonomous Gazette Sync Trigger:', r_sync.status_code)
+          "
