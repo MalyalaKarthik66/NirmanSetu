@@ -1,8 +1,25 @@
 import json
-from typing import Any, Dict, List, Optional
+import time
+from typing import Any, Callable, Dict, List, Optional
 import httpx
 
-from .config import GEMINI_API_KEY, GEMINI_MODELS
+from .config import GEMINI_MODELS, load_gemini_api_keys
+
+# Optional telemetry callback registered by backend.metrics / backend.database
+_TELEMETRY_HOOK: Optional[Callable[[Dict[str, Any]], None]] = None
+
+
+def register_ai_telemetry_hook(hook: Callable[[Dict[str, Any]], None]) -> None:
+    global _TELEMETRY_HOOK
+    _TELEMETRY_HOOK = hook
+
+
+def _emit_telemetry(event: Dict[str, Any]) -> None:
+    if _TELEMETRY_HOOK is not None:
+        try:
+            _TELEMETRY_HOOK(event)
+        except Exception:
+            pass
 
 
 def _extract_text_from_response(data: dict) -> str:
@@ -21,9 +38,15 @@ def call_gemini(
     response_json: bool = False,
     temperature: float = 0.15,
     timeout: float = 25.0,
+    operation: str = "regulatory_inference",
+    override_keys: Optional[List[str]] = None,
 ) -> Optional[str]:
-    """Calls Gemini Flash REST API with graceful model fallback. Returns None on failure."""
-    if not GEMINI_API_KEY:
+    """
+    Calls Gemini Flash REST API with automatic multi-key comma-separated failover
+    (key_1 -> key_2 -> key_3...) AND graceful model fallback. Never logs raw API keys.
+    """
+    keys = override_keys if override_keys is not None else load_gemini_api_keys()
+    if not keys:
         return None
 
     parts: List[Dict[str, Any]] = [{"text": prompt}]
@@ -48,23 +71,82 @@ def call_gemini(
     if response_json:
         payload["generationConfig"]["responseMimeType"] = "application/json"
 
-    for model in GEMINI_MODELS:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        try:
-            r = httpx.post(
-                url,
-                params={"key": GEMINI_API_KEY},
-                json=payload,
-                timeout=timeout,
-            )
-            if r.status_code == 200:
-                text = _extract_text_from_response(r.json())
-                if text:
-                    return text
-            elif r.status_code in (404, 429, 503):
+    for key_idx, api_key in enumerate(keys):
+        key_slot = f"key_{key_idx + 1}"
+        key_failed_auth_or_quota = False
+
+        for model in GEMINI_MODELS:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+            t0 = time.perf_counter()
+            try:
+                r = httpx.post(
+                    url,
+                    params={"key": api_key},
+                    json=payload,
+                    timeout=timeout,
+                )
+                latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+                if r.status_code == 200:
+                    text = _extract_text_from_response(r.json())
+                    if text:
+                        _emit_telemetry({
+                            "operation": operation,
+                            "key_slot": key_slot,
+                            "model": model,
+                            "status": "success",
+                            "http_status": 200,
+                            "latency_ms": latency_ms,
+                            "failover_used": key_idx > 0,
+                            "est_tokens": max(1, (len(prompt) + len(text)) // 4),
+                        })
+                        return text
+                elif r.status_code in (400, 401, 403):
+                    # Invalid, expired, or restricted key -> immediately failover to next backup key!
+                    _emit_telemetry({
+                        "operation": operation,
+                        "key_slot": key_slot,
+                        "model": model,
+                        "status": "key_auth_failover",
+                        "http_status": r.status_code,
+                        "latency_ms": latency_ms,
+                        "failover_used": True,
+                        "est_tokens": 0,
+                    })
+                    key_failed_auth_or_quota = True
+                    break
+                elif r.status_code == 429:
+                    # Quota / rate limit on this key -> try next model once or failover to backup key
+                    _emit_telemetry({
+                        "operation": operation,
+                        "key_slot": key_slot,
+                        "model": model,
+                        "status": "quota_failover",
+                        "http_status": 429,
+                        "latency_ms": latency_ms,
+                        "failover_used": True,
+                        "est_tokens": 0,
+                    })
+                    key_failed_auth_or_quota = True
+                    break
+                elif r.status_code in (404, 500, 502, 503, 504):
+                    continue
+            except Exception:
+                latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+                _emit_telemetry({
+                    "operation": operation,
+                    "key_slot": key_slot,
+                    "model": model,
+                    "status": "network_error",
+                    "http_status": 0,
+                    "latency_ms": latency_ms,
+                    "failover_used": key_idx > 0,
+                    "est_tokens": 0,
+                })
                 continue
-        except Exception:
+
+        if key_failed_auth_or_quota and key_idx + 1 < len(keys):
             continue
+
     return None
 
 
@@ -73,6 +155,7 @@ def call_gemini_json(
     system_instruction: Optional[str] = None,
     inline_images: Optional[List[Dict[str, str]]] = None,
     timeout: float = 30.0,
+    operation: str = "structured_json_extraction",
 ) -> Optional[dict]:
     raw = call_gemini(
         prompt=prompt,
@@ -81,6 +164,7 @@ def call_gemini_json(
         response_json=True,
         temperature=0.05,
         timeout=timeout,
+        operation=operation,
     )
     if not raw:
         return None
