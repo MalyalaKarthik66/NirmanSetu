@@ -1,0 +1,9 @@
+NIRAMSETU PHASE 1 TEST CASE: 01 • Small House (60 sq.yd) — PASS
+Folder: test_inputs/input_01_Instant_Reg_Small_House_Secunderabad
+Scenario: Instant Registration (₹1 token fee, OC Exempt, Secunderabad GHMC)
+Expected Verdict: READY_FOR_SUBMISSION
+
+HOW TO TEST MANUALLY IN CHROME:
+1. Open http://127.0.0.1:5173/ -> Click '02 Upload PDFs'
+2. Select and upload ALL 5 PDF files in this folder.
+3. Click 'Run Deterministic Compliance Audit'.

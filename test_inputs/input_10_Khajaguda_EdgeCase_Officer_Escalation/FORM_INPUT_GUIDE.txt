@@ -1,0 +1,9 @@
+NIRAMSETU PHASE 1 TEST CASE: 10 • Khajaguda Data Center — Escalate
+Folder: test_inputs/input_10_Khajaguda_EdgeCase_Officer_Escalation
+Scenario: Novel Use + >25% Slope Rocks + Disputed Kunta + 7.8% Variance → Officer Desk
+Expected Verdict: NEEDS_OFFICER_REVIEW
+
+HOW TO TEST MANUALLY IN CHROME:
+1. Open http://127.0.0.1:5173/ -> Click '02 Upload PDFs'
+2. Select and upload ALL 5 PDF files in this folder.
+3. Click 'Run Deterministic Compliance Audit'.

@@ -1,0 +1,46 @@
+# Secrets & Environment Variables (NEVER COMMIT)
+.env
+.env.*
+.env.txt
+!.env.example
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+
+# SQLite Runtime Databases & Mutable Runtime State
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backend/data_store/reports.json
+backend/data_store/gazette_sync_state.json
+backend/data_store/gov_gazette_portal/gazette_registry.json
+
+# Node & Vite Build Outputs
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-lab/
+frontend/.vite/
+frontend/node_modules/.vite-lab/
+*.tsbuildinfo
+
+# Scratch / Reference Archives / Temp Files
+images.zip
+hackathon_submission/_*
+*.log
+.DS_Store
+Thumbs.db
+
+# Terraform Local State
+devops/terraform/.terraform/
+devops/terraform/*.tfstate
+devops/terraform/*.tfstate.*
+devops/terraform/.terraform.lock.hcl

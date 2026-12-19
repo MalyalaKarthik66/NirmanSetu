@@ -1,0 +1,9 @@
+NIRAMSETU PHASE 1 TEST CASE: 06 • Banjara Hills — 15m Cap Fail
+Folder: test_inputs/input_06_Banjara_Hills_15m_Cap_vs_Road36_Violation
+Scenario: Rule 3(j) Table-I (15m Incl. Stilt) & G.O.14/2022 (<7.5 Acres)
+Expected Verdict: REJECTED_PRE_SCRUTINY
+
+HOW TO TEST MANUALLY IN CHROME:
+1. Open http://127.0.0.1:5173/ -> Click '02 Upload PDFs'
+2. Select and upload ALL 5 PDF files in this folder.
+3. Click 'Run Deterministic Compliance Audit'.

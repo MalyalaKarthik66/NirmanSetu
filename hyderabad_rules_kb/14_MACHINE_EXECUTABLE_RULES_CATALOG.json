@@ -1,0 +1,268 @@
+{
+  "metadata": {
+    "jurisdiction": "Hyderabad Metropolitan Region (CURE: GHMC, Cyberabad MC, Malkajgiri MC + HMDA + ORRGC + FCDA), Telangana, India",
+    "version_as_of": "2026-12-18",
+    "latest_go_incorporated": "G.O.Ms.No. 95, MA&UD dt 21-03-2026 & TGFD Circular Memo Rc.No. 3455/MSB/2026 dt 07-10-2026",
+    "portal": "https://buildnow.telangana.gov.in/"
+  },
+  "mks_fps_road_width_conversion": {
+    "citation": "G.O.Ms.No.168/2012 Rule 5(f)(xvii), Page 11",
+    "url": "https://tg-bn-website-assets.flowwlabs.tech/GOs-and-ACTs/1_GOMsNo_168_MA_UD_dt_07042012.pdf",
+    "ft_to_statutory_m": {
+      "10": 3.0,
+      "20": 6.0,
+      "25": 7.5,
+      "30": 9.0,
+      "40": 12.0,
+      "50": 15.0,
+      "60": 18.0,
+      "80": 24.0,
+      "100": 30.0,
+      "150": 45.0,
+      "200": 60.0
+    }
+  },
+  "cure_corporations_2026": {
+    "citation": "G.O.Ms.No.55 dt 11-02-2026 (Pages 1-2) & G.O.Ms.No.45 dt 05-02-2026 (Pages 1-2)",
+    "urls": [
+      "https://tg-bn-website-assets.flowwlabs.tech/GOs-and-ACTs/GO.Ms.No.55_11-02-2026.pdf",
+      "https://tg-bn-website-assets.flowwlabs.tech/GOs-and-ACTs/GO.Ms.No.45_Dt_05.02.2026.pdf"
+    ],
+    "ulb_max_floors": 10,
+    "above_10_floors_and_all_layouts_authority": "HMDA",
+    "zones": {
+      "Cyberabad Municipal Corporation": ["Serilingampally", "Kukatpally", "Qutbullapur"],
+      "Malkajgiri Municipal Corporation": ["Malkajgiri", "Uppal", "L.B. Nagar"],
+      "Greater Hyderabad Municipal Corporation": ["Shamshabad", "Rajendranagar", "Charminar", "Golconda", "Khairatabad", "Secunderabad"]
+    }
+  },
+  "approval_pathways": {
+    "citation": "TG-bPASS Act 2020 & G.O.Ms.No.62/2020 Pages 2-4 & BuildNow Timelines",
+    "url": "https://tg-bn-website-assets.flowwlabs.tech/GOs-and-ACTs/6_GOMsNo_62_MA_UD_dt_21032020.pdf",
+    "instant_registration": {
+      "occupancy": "INDIVIDUAL_RESIDENTIAL",
+      "max_plot_sqm": 62.71,
+      "max_plot_sqyd": 75.0,
+      "max_height_m": 7.0,
+      "fee_inr": 1,
+      "oc_required": false
+    },
+    "instant_approval": {
+      "occupancy": "INDIVIDUAL_RESIDENTIAL",
+      "min_plot_sqm_exclusive": 62.71,
+      "max_plot_sqm": 500.0,
+      "max_height_m": 10.0,
+      "sla_days": 15,
+      "post_verification_days": 21,
+      "oc_exempt_up_to_sqm_at_7m": 200.0,
+      "self_certified_oc_up_to_sqm": 500.0
+    },
+    "single_window": {
+      "sla_days": 21,
+      "shortfall_raise_max_days": 10,
+      "shortfall_applicant_compliance_max_days": 15,
+      "deemed_approval_day": 22
+    }
+  },
+  "high_rise_definition_2026": {
+    "citation": "G.O.Ms.No.95 dt 21-03-2026 Clause 5(i)-(ii), Page 1",
+    "url": "https://tg-bn-website-assets.flowwlabs.tech/GOs-and-ACTs/G.O.Ms.No.95-TDR-Utilization-21-03-2026.pdf",
+    "min_height_m": 21.0,
+    "previous_min_height_m_superseded": 18.0,
+    "min_plot_area_sqm": 2000.0,
+    "road_widening_net_plot_10pct_tolerance_min_sqm": 1800.0,
+    "mid_rise_tdr_band": {
+      "min_plot_sqm": 750.0,
+      "max_plot_sqm": 2000.0,
+      "min_height_exclusive_m": 18.0,
+      "max_height_m": 21.0,
+      "requires_tdr": true
+    }
+  },
+  "water_body_buffers": {
+    "citation": "G.O.Ms.No.168/2012 Rule 3(a) Page 4 & G.O.Ms.No.7/2016 Amendment-1 Page 2",
+    "url": "https://tg-bn-website-assets.flowwlabs.tech/GOs-and-ACTs/3_GOMsNo_7_MA_UD_dt_05012016.pdf",
+    "ftl_mfl_bed_construction_allowed": false,
+    "buffer_counts_as_tot_lot": true,
+    "buffer_counts_as_setback": false,
+    "buffers_m": {
+      "river_inside_ulb_or_hmda": 50.0,
+      "river_outside_ulb_and_hmda": 100.0,
+      "lake_10ha_and_above": 30.0,
+      "lake_below_10ha_or_shikam": 9.0,
+      "nala_canal_above_10m_width": 9.0,
+      "nala_canal_up_to_10m_width": 2.0
+    }
+  },
+  "table_ii_approach_roads": {
+    "citation": "G.O.Ms.No.168/2012 Rule 4 Table-II Pages 7-8 & G.O.Ms.No.143/2024 Amendment-2 Page 2",
+    "categories": [
+      {"cat": "A", "min_road_m": 9.0, "max_height_m": 10.0, "narrow_road_centerline_surrender_m": 4.5, "desc": "Old/Congested/Abadi residential (non-group) & commercial <=10m"},
+      {"cat": "B1", "min_road_m": 9.0, "narrow_road_ind_res_max_height_m": 12.0, "narrow_road_centerline_surrender_m": 4.5, "desc": "Non-High-Rise Residential incl. Group Housing up to 5 floors, nursery/primary school, clinic"},
+      {"cat": "B2", "min_road_m": 12.0, "desc": "High-Rise <=24m, Group Housing 6 floors or >100 units, Group Dev >=4000 sq.m, Commercial/Office/ITES, Hospital <=20 beds, Function/Cinema Hall, Non-High-Rise >15m"},
+      {"cat": "B3", "min_road_m": 18.0, "desc": "Colleges, Multiplexes, Malls >4000 sq.m, Hospitals >20 beds, Hotels >2000 sq.m in R1/R2, High-Rise >24m to 30m"},
+      {"cat": "B4", "min_road_m": 24.0, "min_road_above_45m_ht_m": 30.0, "desc": "High-Rise >30m per Table-IV"},
+      {"cat": "B5_a", "min_road_m": 9.0, "desc": "General Industry / Godown / Fuel Station <=1000 sq.m (G.O.143/2024)"},
+      {"cat": "B5_b", "min_road_m": 12.0, "allow_9m_with_widening": true, "desc": "General Industry / Godown / Fuel Station >1000 sq.m (G.O.143/2024)"}
+    ]
+  },
+  "table_iii_residential_institutional": {
+    "citation": "G.O.Ms.No.168/2012 Rule 5 Table-III Pages 9-10 & G.O.Ms.No.7/2016 Amendment-6 Page 3",
+    "url": "https://tg-bn-website-assets.flowwlabs.tech/GOs-and-ACTs/1_GOMsNo_168_MA_UD_dt_07042012.pdf",
+    "road_columns": ["up_to_12m", "gt_12_to_18m", "gt_18_to_24m", "gt_24_to_30m", "gt_30m"],
+    "rows": [
+      {"plot_min": 0, "plot_max": 50, "max_ht_excl_stilt": 7.0, "front": [1.5, 1.5, 3.0, 3.0, 3.0], "other_sides": 0.0, "parking": "Stilt"},
+      {"plot_min": 50, "plot_max": 100, "max_ht_excl_stilt": 7.0, "front": [1.5, 1.5, 3.0, 3.0, 3.0], "other_sides": 0.0, "parking": "Stilt"},
+      {"plot_min": 50, "plot_max": 100, "max_ht_excl_stilt": 10.0, "front": [1.5, 1.5, 3.0, 3.0, 3.0], "other_sides": 0.5, "parking": "Stilt"},
+      {"plot_min": 100, "plot_max": 200, "max_ht_excl_stilt": 10.0, "front": [1.5, 1.5, 3.0, 3.0, 3.0], "other_sides": 1.0, "parking": "Stilt"},
+      {"plot_min": 200, "plot_max": 300, "max_ht_excl_stilt": 7.0, "front": [2.0, 3.0, 3.0, 4.0, 5.0], "other_sides": 1.0, "parking": "Stilt"},
+      {"plot_min": 200, "plot_max": 300, "max_ht_excl_stilt": 10.0, "front": [2.0, 3.0, 3.0, 5.0, 6.0], "other_sides": 1.5, "parking": "Stilt"},
+      {"plot_min": 300, "plot_max": 400, "max_ht_excl_stilt": 7.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 1.5, "parking": "Stilt"},
+      {"plot_min": 300, "plot_max": 400, "max_ht_excl_stilt": 12.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 2.0, "parking": "Stilt"},
+      {"plot_min": 400, "plot_max": 500, "max_ht_excl_stilt": 7.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 2.0, "parking": "Stilt"},
+      {"plot_min": 400, "plot_max": 500, "max_ht_excl_stilt": 12.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 2.5, "parking": "Stilt"},
+      {"plot_min": 500, "plot_max": 750, "max_ht_excl_stilt": 7.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 2.5, "parking": "Stilt"},
+      {"plot_min": 500, "plot_max": 750, "max_ht_excl_stilt": 12.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 3.0, "parking": "Stilt"},
+      {"plot_min": 500, "plot_max": 750, "max_ht_excl_stilt": 15.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 3.5, "parking": "Stilt"},
+      {"plot_min": 750, "plot_max": 1000, "max_ht_excl_stilt": 7.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 3.0, "parking": "Stilt+1Cellar"},
+      {"plot_min": 750, "plot_max": 1000, "max_ht_excl_stilt": 12.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 3.5, "parking": "Stilt+1Cellar"},
+      {"plot_min": 750, "plot_max": 1000, "max_ht_excl_stilt": 15.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 4.0, "parking": "Stilt+1Cellar"},
+      {"plot_min": 1000, "plot_max": 1500, "max_ht_excl_stilt": 7.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 3.5, "parking": "Stilt+2Cellars"},
+      {"plot_min": 1000, "plot_max": 1500, "max_ht_excl_stilt": 12.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 4.0, "parking": "Stilt+2Cellars"},
+      {"plot_min": 1000, "plot_max": 1500, "max_ht_excl_stilt": 15.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 5.0, "parking": "Stilt+2Cellars"},
+      {"plot_min": 1000, "plot_max": 1500, "max_ht_excl_stilt": 18.0, "min_road_m": 12.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 6.0, "parking": "Stilt+2Cellars"},
+      {"plot_min": 1500, "plot_max": 2500, "max_ht_excl_stilt": 7.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 4.0, "parking": "Stilt+2Cellars"},
+      {"plot_min": 1500, "plot_max": 2500, "max_ht_excl_stilt": 15.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 5.0, "parking": "Stilt+2Cellars"},
+      {"plot_min": 1500, "plot_max": 2500, "max_ht_excl_stilt": 18.0, "min_road_m": 12.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 6.0, "parking": "Stilt+2Cellars"},
+      {"plot_min": 2500, "plot_max": 999999, "max_ht_excl_stilt": 7.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 5.0, "parking": "Stilt+2orMoreCellars"},
+      {"plot_min": 2500, "plot_max": 999999, "max_ht_excl_stilt": 15.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 6.0, "parking": "Stilt+2orMoreCellars"},
+      {"plot_min": 2500, "plot_max": 999999, "max_ht_excl_stilt": 18.0, "min_road_m": 12.0, "front": [3.0, 4.0, 5.0, 6.0, 7.5], "other_sides": 7.0, "parking": "Stilt+2orMoreCellars"}
+    ]
+  },
+  "table_iii_c_commercial_2024": {
+    "citation": "G.O.Ms.No.145 dt 24-09-2024 Pages 1-2 (Table-III(C) for Commercial Buildings; identical to Table-III(A) in G.O.143/2024 for Standalone Industries)",
+    "url": "https://tg-bn-website-assets.flowwlabs.tech/GOs-and-ACTs/G.O.Ms.No.145-for-reform3.pdf",
+    "road_columns": ["up_to_12m", "gt_12_to_18m", "gt_18_to_24m", "gt_24_to_30m", "gt_30m"],
+    "rows": [
+      {"plot_min": 0, "plot_max": 300, "max_ht_excl_stilt": 7.0, "front": [2.0, 2.0, 2.0, 3.0, 4.0], "other_sides": 1.0, "parking": "Stilt"},
+      {"plot_min": 0, "plot_max": 300, "max_ht_excl_stilt": 10.0, "front": [2.0, 2.0, 2.0, 4.0, 5.0], "other_sides": 1.5, "parking": "Stilt"},
+      {"plot_min": 300, "plot_max": 400, "max_ht_excl_stilt": 7.0, "front": [2.0, 3.0, 4.0, 5.0, 6.5], "other_sides": 1.5, "parking": "Stilt"},
+      {"plot_min": 300, "plot_max": 400, "max_ht_excl_stilt": 12.0, "front": [2.0, 3.0, 4.0, 5.0, 6.5], "other_sides": 2.0, "parking": "Stilt"},
+      {"plot_min": 400, "plot_max": 500, "max_ht_excl_stilt": 12.0, "front": [2.0, 3.0, 4.0, 5.0, 6.5], "other_sides": 2.0, "parking": "Stilt"},
+      {"plot_min": 500, "plot_max": 750, "max_ht_excl_stilt": 15.0, "front": [2.0, 3.0, 4.0, 5.0, 6.5], "other_sides": 2.0, "parking": "Stilt_or_ConditionalCellar"},
+      {"plot_min": 750, "plot_max": 1000, "max_ht_excl_stilt": 15.0, "front": [2.0, 3.0, 4.0, 5.0, 6.5], "other_sides": 2.0, "parking": "Stilt+1Cellar"},
+      {"plot_min": 1000, "plot_max": 2000, "max_ht_excl_stilt": 7.0, "front": [3.0, 3.0, 4.0, 5.0, 6.5], "other_sides": 2.5, "parking": "Stilt+1Cellar"},
+      {"plot_min": 1000, "plot_max": 2000, "max_ht_excl_stilt": 12.0, "front": [3.0, 3.0, 4.0, 5.0, 6.5], "other_sides": 3.0, "parking": "Stilt+1Cellar"},
+      {"plot_min": 1000, "plot_max": 2000, "max_ht_excl_stilt": 18.0, "min_road_m": 12.0, "front": [3.0, 3.0, 4.0, 5.0, 6.5], "other_sides": 4.0, "parking": "Stilt+1Cellar"},
+      {"plot_min": 2000, "plot_max": 4000, "max_ht_excl_stilt": 7.0, "front": [3.0, 3.0, 4.0, 5.0, 6.5], "other_sides": 4.0, "parking": "Stilt+2Cellars"},
+      {"plot_min": 2000, "plot_max": 4000, "max_ht_excl_stilt": 12.0, "front": [3.0, 3.0, 4.0, 5.0, 6.5], "other_sides": 4.5, "parking": "Stilt+2Cellars"},
+      {"plot_min": 2000, "plot_max": 4000, "max_ht_excl_stilt": 18.0, "min_road_m": 12.0, "front": [3.0, 3.0, 4.0, 5.0, 6.5], "other_sides": 5.0, "parking": "Stilt+2Cellars"},
+      {"plot_min": 4000, "plot_max": 999999, "max_ht_excl_stilt": 7.0, "front": [3.0, 3.0, 4.0, 5.0, 6.5], "other_sides": 4.0, "parking": "Stilt+2orMoreCellars"},
+      {"plot_min": 4000, "plot_max": 999999, "max_ht_excl_stilt": 15.0, "front": [3.0, 3.0, 4.0, 5.0, 6.5], "other_sides": 5.0, "parking": "Stilt+2orMoreCellars"},
+      {"plot_min": 4000, "plot_max": 999999, "max_ht_excl_stilt": 18.0, "min_road_m": 12.0, "front": [3.0, 7.0, 7.0, 7.0, 7.0], "other_sides": 7.0, "parking": "Stilt+2orMoreCellars"}
+    ]
+  },
+  "table_iv_high_rise_2026": {
+    "citation": "G.O.Ms.No.50 dt 22-04-2019 Page 2 + G.O.Ms.No.65 dt 31-05-2019 (deleted >40m length footnote) + G.O.Ms.No.95 dt 21-03-2026 (10% TDR relaxation min 7m)",
+    "urls": [
+      "https://tg-bn-website-assets.flowwlabs.tech/GOs-and-ACTs/4_GOMsNo_50_MA_UD_dt_22042019.pdf",
+      "https://tg-bn-website-assets.flowwlabs.tech/GOs-and-ACTs/5_GOMsNo_65_MA_UD_dt_31052019.jpg",
+      "https://tg-bn-website-assets.flowwlabs.tech/GOs-and-ACTs/G.O.Ms.No.95-TDR-Utilization-21-03-2026.pdf"
+    ],
+    "exclude_above_ground_parking_floor_height": true,
+    "slabs": [
+      {"ht_min_excl": 0.0, "ht_max": 21.0, "min_road_m": 12.0, "setback_m": 7.0, "min_after_10pct_tdr_m": 7.0},
+      {"ht_min_excl": 21.0, "ht_max": 24.0, "min_road_m": 12.0, "setback_m": 8.0, "min_after_10pct_tdr_m": 7.2},
+      {"ht_min_excl": 24.0, "ht_max": 27.0, "min_road_m": 18.0, "setback_m": 9.0, "min_after_10pct_tdr_m": 8.1},
+      {"ht_min_excl": 27.0, "ht_max": 30.0, "min_road_m": 18.0, "setback_m": 10.0, "min_after_10pct_tdr_m": 9.0},
+      {"ht_min_excl": 30.0, "ht_max": 35.0, "min_road_m": 24.0, "setback_m": 11.0, "min_after_10pct_tdr_m": 9.9},
+      {"ht_min_excl": 35.0, "ht_max": 40.0, "min_road_m": 24.0, "setback_m": 12.0, "min_after_10pct_tdr_m": 10.8},
+      {"ht_min_excl": 40.0, "ht_max": 45.0, "min_road_m": 24.0, "setback_m": 13.0, "min_after_10pct_tdr_m": 11.7},
+      {"ht_min_excl": 45.0, "ht_max": 50.0, "min_road_m": 30.0, "setback_m": 14.0, "min_after_10pct_tdr_m": 12.6, "service_road_m": 7.0},
+      {"ht_min_excl": 50.0, "ht_max": 55.0, "min_road_m": 30.0, "setback_m": 16.0, "min_after_10pct_tdr_m": 14.4, "service_road_m": 7.0},
+      {"ht_min_excl": 55.0, "ht_max": 70.0, "min_road_m": 30.0, "setback_m": 17.0, "min_after_10pct_tdr_m": 15.3, "service_road_m": 7.0},
+      {"ht_min_excl": 70.0, "ht_max": 120.0, "min_road_m": 30.0, "setback_m": 18.0, "min_after_10pct_tdr_m": 16.2, "service_road_m": 7.0},
+      {"ht_min_excl": 120.0, "ht_max": 999.0, "min_road_m": 30.0, "setback_m": 20.0, "min_after_10pct_tdr_m": 18.0, "service_road_m": 7.0}
+    ]
+  },
+  "table_v_parking_pct_2024_2026": {
+    "citation": "G.O.Ms.No.168/2012 Rule 13 Table-V Pages 17-18 amended by G.O.Ms.No.143/2024 Page 4",
+    "url": "https://tg-bn-website-assets.flowwlabs.tech/GOs-and-ACTs/G.O.Ms.No.143_24-09-2024.pdf",
+    "visitors_parking_addon_of_required_parking_pct": 10.0,
+    "residential_stilt_deemed_compliant_max_plot_sqm": 750.0,
+    "categories": {
+      "MULTIPLEX": {"cure_ghmc_pct": 60.0, "hmda_ulb_pct": 50.0},
+      "SHOPPING_MALL_GT_4000SQM_OR_IT_ITES": {"cure_ghmc_pct": 60.0, "hmda_ulb_pct": 50.0},
+      "HOTEL_RESTAURANT_COMMERCIAL_OFFICE_CINEMA_FUNCTION_HALL_HIGHRISE_NONRES": {"cure_ghmc_pct": 40.0, "hmda_ulb_pct": 30.0},
+      "RESIDENTIAL_APARTMENT_HOSPITAL_INSTITUTIONAL_EDUCATIONAL": {"cure_ghmc_pct": 30.0, "hmda_ulb_pct": 30.0},
+      "INDUSTRIAL_AND_GODOWN": {"cure_ghmc_pct": 15.0, "hmda_ulb_pct": 10.0}
+    }
+  },
+  "tdr_rules_2026": {
+    "citation": "G.O.Ms.No.330/2017, G.O.Ms.No.16 dt 16-01-2026 & G.O.Ms.No.95 dt 21-03-2026",
+    "grant_multipliers_pct": {
+      "road_widening_or_private_nala_widening_or_outside_buffer_public_conservation": 400,
+      "cure_lake_or_river_buffer_zone_surrender": 300,
+      "cure_lake_ftl_or_river_mfl_surrender": 200,
+      "heritage_adaptive_reuse_or_parking_complex": 100
+    },
+    "max_additional_floors_above_2000sqm_plot": {
+      "road_40ft_12m": 3,
+      "road_60ft_18m": 4,
+      "road_80ft_24m": 5
+    },
+    "mandatory_high_rise_tdr_loading": {
+      "floors_11_to_20_bua_above_10_pct": 3.0,
+      "above_20_floors_bua_above_20_pct": 5.0,
+      "share_due_at_building_permit_pct": 50.0,
+      "share_due_before_oc_pct": 50.0
+    }
+  },
+  "fire_noc_thresholds_oct_2026": {
+    "citation": "TGFD Circular Memo Rc.No. 3455/MSB/2026 dt 07-10-2026 & Rule 5(f)(xv) G.O.168/2012",
+    "residential_apartments_min_height_m": 24.0,
+    "commercial_hotel_hospital_college_industrial_min_height_m": 15.0,
+    "school_cinema_function_hall_multiplex_assembly": {
+      "min_plot_sqm": 500.0,
+      "or_min_height_m": 6.0
+    },
+    "fcc_and_fire_tower_min_height_m": 24.0
+  },
+  "sustainability_and_fees_2026": {
+    "cool_roof_go_50_2023": {
+      "non_residential_all_plots": true,
+      "residential_min_plot_sqm": 500.0,
+      "min_sri": 90,
+      "min_solar_reflectance": 0.70,
+      "min_thermal_emittance": 0.75
+    },
+    "amrut_go_49_2023": {
+      "dual_piping_min_bua_sqm": 10000.0,
+      "dual_piping_or_group_housing_min_units": 100,
+      "ev_charging_all_non_ind_res": true,
+      "broadband_cti_duct_mandatory_for_oc": true
+    },
+    "stp_go_135_2017_min_site_sqm": 10000.0,
+    "rwh_go_350_2000": {
+      "min_plot_sqm": 300.0,
+      "min_pit_volume_cum_per_100sqm_roof": 6.0
+    },
+    "environmental_impact_fee_go_17_2025": {
+      "trigger_bua_sqft_gt": 10000.0,
+      "rate_inr_per_sqft": 8.0
+    },
+    "shelter_fee_go_7_2016": {
+      "trigger_site_sqm_gt": 3000.0,
+      "taxable_site_fraction": 0.20,
+      "cure_ghmc_rate_inr_per_sqm": 750.0,
+      "hmda_municipality_gp_rate_inr_per_sqm": 400.0
+    },
+    "city_level_impact_fee_go_7_2016_cure_inr_per_sqm": {
+      "first_15m_height_excl_stilt": 0.0,
+      "gt_15m_to_17_floors_residential": 500.0,
+      "gt_15m_to_17_floors_commercial": 1000.0,
+      "above_17_floors_residential": 750.0,
+      "above_17_floors_commercial": 1500.0
+    }
+  }
+}

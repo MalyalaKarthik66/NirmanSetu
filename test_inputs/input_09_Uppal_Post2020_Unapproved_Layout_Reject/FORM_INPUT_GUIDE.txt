@@ -1,0 +1,9 @@
+NIRAMSETU PHASE 1 TEST CASE: 09 • Uppal Post-2020 LRS — Reject
+Folder: test_inputs/input_09_Uppal_Post2020_Unapproved_Layout_Reject
+Scenario: Unapproved Layout Deed After 26-08-2020 Cut-Off (G.O.Ms.No.131/2020)
+Expected Verdict: REJECTED_PRE_SCRUTINY
+
+HOW TO TEST MANUALLY IN CHROME:
+1. Open http://127.0.0.1:5173/ -> Click '02 Upload PDFs'
+2. Select and upload ALL 5 PDF files in this folder.
+3. Click 'Run Deterministic Compliance Audit'.

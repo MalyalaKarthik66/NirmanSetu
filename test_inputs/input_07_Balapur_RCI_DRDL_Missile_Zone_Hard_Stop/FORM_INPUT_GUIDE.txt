@@ -1,0 +1,9 @@
+NIRAMSETU PHASE 1 TEST CASE: 07 • Balapur RCI-DRDL — 6m Ban
+Folder: test_inputs/input_07_Balapur_RCI_DRDL_Missile_Zone_Hard_Stop
+Scenario: G.O.Ms.No.393/2013 Missile Corridor (Max Res G+1 ≤ 6.0m Hard Reject)
+Expected Verdict: REJECTED_PRE_SCRUTINY
+
+HOW TO TEST MANUALLY IN CHROME:
+1. Open http://127.0.0.1:5173/ -> Click '02 Upload PDFs'
+2. Select and upload ALL 5 PDF files in this folder.
+3. Click 'Run Deterministic Compliance Audit'.

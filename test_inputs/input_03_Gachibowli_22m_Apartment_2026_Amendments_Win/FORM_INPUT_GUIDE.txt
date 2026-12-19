@@ -1,0 +1,9 @@
+NIRAMSETU PHASE 1 TEST CASE: 03 • Gachibowli 22.5m Apt — 2026 Win
+Folder: test_inputs/input_03_Gachibowli_22m_Apartment_2026_Amendments_Win
+Scenario: Cyberabad MC + Oct 2026 Fire NOC Exempt (<24m) + Parking Ht Excluded
+Expected Verdict: READY_FOR_SUBMISSION
+
+HOW TO TEST MANUALLY IN CHROME:
+1. Open http://127.0.0.1:5173/ -> Click '02 Upload PDFs'
+2. Select and upload ALL 5 PDF files in this folder.
+3. Click 'Run Deterministic Compliance Audit'.

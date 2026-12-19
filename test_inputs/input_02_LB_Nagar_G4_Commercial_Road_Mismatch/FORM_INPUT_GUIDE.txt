@@ -1,0 +1,9 @@
+NIRAMSETU PHASE 1 TEST CASE: 02 • L.B. Nagar Comm. — Road Mismatch
+Folder: test_inputs/input_02_LB_Nagar_G4_Commercial_Road_Mismatch
+Scenario: Malkajgiri MC (G.O.55/2026) + Table-III(C) + Cross-Doc 40ft vs 30ft Conflict
+Expected Verdict: REJECTED_PRE_SCRUTINY
+
+HOW TO TEST MANUALLY IN CHROME:
+1. Open http://127.0.0.1:5173/ -> Click '02 Upload PDFs'
+2. Select and upload ALL 5 PDF files in this folder.
+3. Click 'Run Deterministic Compliance Audit'.
