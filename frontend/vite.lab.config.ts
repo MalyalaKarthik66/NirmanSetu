@@ -1,8 +1,15 @@
+import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   cacheDir: 'node_modules/.vite-lab',
+  build: {
+    outDir: 'dist-lab',
+    rollupOptions: {
+      input: resolve(__dirname, 'lab.html'),
+    },
+  },
   plugins: [
     react(),
     {
