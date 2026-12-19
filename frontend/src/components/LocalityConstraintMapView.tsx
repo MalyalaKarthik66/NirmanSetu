@@ -114,9 +114,9 @@ export const LocalityConstraintMapView: React.FC = () => {
       }
 
       if (layer) {
-        (layer as L.InteractiveLayer).on('click', () => setSelectedFeature(f));
+        (layer as L.Path).on('click', () => setSelectedFeature(f));
         if ('bindTooltip' in layer) {
-          (layer as L.Polygon).bindTooltip(
+          (layer as L.Path).bindTooltip(
             `<strong>${f.name}</strong><br/>Click for statutory building restrictions`,
             { sticky: true }
           );
