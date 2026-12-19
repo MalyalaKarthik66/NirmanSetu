@@ -1,3 +1,4 @@
+import { GAZETTE_URL, LAB_URL } from '../siteConfig';
 import React from 'react';
 import { ExternalLink, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import type { PortalRoute } from './GovHeader';
@@ -140,14 +141,17 @@ export const GovFooter: React.FC<GovFooterProps> = ({ onNavigate, onOpenDepartme
           <ul className="space-y-2.5 text-xs text-[#D6E6DC]">
             <li>
               <a
-                href="http://127.0.0.1:8001/gazette"
+                href={GAZETTE_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-amber-300 inline-flex items-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-amber-400 rounded"
               >
-                <span>&rsaquo;</span> Telangana MA&amp;UD Official e-Gazette (GOIR)
+                <span>&rsaquo;</span> Telangana e-Gazette Demo
                 <ExternalLink className="w-3 h-3 opacity-70" />
               </a>
+            </li>
+            <li>
+              <a href={LAB_URL} className="hover:text-amber-300">Regulatory Lab</a>
             </li>
             <li>
               <button

@@ -25,6 +25,7 @@ jobs:
         env:
           MAIN_API_URL: ${{ secrets.NIRMANSETU_API_URL }}
           GAZETTE_URL: ${{ secrets.TELANGANA_GAZETTE_URL }}
+          OPERATOR_KEY: ${{ secrets.NIRMANSETU_OPERATOR_KEY }}
         run: |
           python -c "
           import os, httpx
@@ -38,6 +39,11 @@ jobs:
               if gaz:
                   r_orders = httpx.get(f'{gaz}/api/gov/orders', timeout=20)
                   print('Gazette Orders:', r_orders.status_code)
-              r_sync = httpx.post(f'{api}/api/lab/connect', timeout=45)
+              r_sync = httpx.post(
+                  f'{api}/api/lab/connect',
+                  headers={'X-Operator-Key': os.getenv('OPERATOR_KEY') or ''},
+                  timeout=120,
+              )
               print('Autonomous Gazette Sync Trigger:', r_sync.status_code)
+              r_sync.raise_for_status()
           "

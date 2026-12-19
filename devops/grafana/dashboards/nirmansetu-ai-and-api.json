@@ -1,116 +1,429 @@
 {
-  "title": "NirmanSetu — AI Key Usage, Failover, API Health & e-Gazette Sync",
+  "title": "NirmanSetu Operations",
   "uid": "nirmansetu-ai-api-exec",
   "schemaVersion": 39,
-  "version": 1,
-  "refresh": "15s",
-  "tags": ["nirmansetu", "gemini-ai", "prometheus", "telangana-gov"],
+  "version": 2,
+  "refresh": "30s",
+  "timezone": "browser",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "tags": [
+    "nirmansetu",
+    "gemini",
+    "gazette"
+  ],
   "panels": [
     {
       "id": 1,
       "type": "stat",
-      "title": "Configured Gemini API Keys (Failover Pool)",
-      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
-      "targets": [{ "expr": "nirmansetu_gemini_configured_keys_total", "refId": "A" }]
+      "title": "Scrape targets online",
+      "description": "Number of reachable targets. Both the API and the e-Gazette are expected online.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nirmansetu-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(up{job=~\"nirmansetu-main-api|telangana-egazette-portal\"}) or vector(0)",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "none"
+      }
     },
     {
       "id": 2,
       "type": "stat",
-      "title": "Total Automatic Key Failovers",
-      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
-      "targets": [{ "expr": "nirmansetu_ai_key_failovers_total", "refId": "A" }]
+      "title": "Gemini attempts",
+      "description": "Provider calls since the API started, including retries by model or key slot.",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nirmansetu-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(nirmansetu_ai_requests_total{job=\"nirmansetu-main-api\"}) or vector(0)",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "none"
+      }
     },
     {
       "id": 3,
       "type": "stat",
-      "title": "Active e-Gazette Rule Overrides",
-      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
-      "targets": [{ "expr": "nirmansetu_active_gazette_overrides", "refId": "A" }]
+      "title": "Key failover triggers",
+      "description": "Quota or key authorization responses that trigger failover. See Gemini events to check whether a backup subsequently succeeded.",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nirmansetu-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(nirmansetu_ai_key_failovers_total{job=\"nirmansetu-main-api\"}) or vector(0)",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "none"
+      }
     },
     {
       "id": 4,
       "type": "stat",
-      "title": "Total PDF Extractions Completed",
-      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
-      "targets": [{ "expr": "nirmansetu_pdf_extractions_total", "refId": "A" }]
+      "title": "Active Gazette overrides",
+      "description": "Simulated amendments currently active in the Citizen Portal rule engine.",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nirmansetu-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max(nirmansetu_active_gazette_overrides{job=\"nirmansetu-main-api\"}) or vector(0)",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "none"
+      }
     },
     {
       "id": 5,
       "type": "timeseries",
-      "title": "Gemini AI Invocations by Key Slot & Status",
-      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "title": "API and Gazette traffic",
+      "description": "HTTP requests per minute by service and status, excluding health probes.",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nirmansetu-prometheus"
+      },
       "targets": [
         {
-          "expr": "sum by (key_slot, status) (rate(nirmansetu_ai_requests_total[5m]))",
-          "legendFormat": "{{key_slot}} - {{status}}",
-          "refId": "A"
+          "refId": "A",
+          "expr": "60 * sum by (service, status) (rate(nirmansetu_http_requests_total{path!=\"/api/health\"}[$__rate_interval]))",
+          "legendFormat": "{{service}} · {{status}}"
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "rpm"
+        },
+        "overrides": []
+      }
     },
     {
       "id": 6,
       "type": "timeseries",
-      "title": "Gemini AI Latency Quantiles (p50 / p95 ms)",
-      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "title": "Gemini outcomes by operation",
+      "description": "Provider attempts per minute, grouped by operation and outcome.",
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nirmansetu-prometheus"
+      },
       "targets": [
         {
-          "expr": "nirmansetu_ai_latency_ms",
-          "legendFormat": "quantile={{quantile}}",
-          "refId": "A"
+          "refId": "A",
+          "expr": "60 * sum by (operation, status) (rate(nirmansetu_ai_requests_total{job=\"nirmansetu-main-api\"}[$__rate_interval]))",
+          "legendFormat": "{{operation}} · {{status}}"
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "rpm"
+        },
+        "overrides": []
+      }
     },
     {
       "id": 7,
       "type": "timeseries",
-      "title": "HTTP API Request Rate by Service & Status Code",
-      "gridPos": { "x": 0, "y": 12, "w": 12, "h": 8 },
+      "title": "Gemini response time",
+      "description": "Median and 95th percentile from up to the last 1,000 timed provider attempts in the API process.",
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nirmansetu-prometheus"
+      },
       "targets": [
         {
-          "expr": "sum by (service, status) (rate(nirmansetu_http_requests_total[5m]))",
-          "legendFormat": "{{service}} [{{status}}]",
-          "refId": "A"
+          "refId": "A",
+          "expr": "nirmansetu_ai_latency_ms{job=\"nirmansetu-main-api\"} > 0",
+          "legendFormat": "{{quantile}} quantile"
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      }
     },
     {
       "id": 8,
       "type": "bargauge",
-      "title": "Estimated Gemini Tokens Processed by Key Slot",
-      "gridPos": { "x": 12, "y": 12, "w": 12, "h": 8 },
+      "title": "Estimated Gemini tokens by key slot",
+      "description": "Text-token estimate from successful responses since the API started. Provider billing figures can differ.",
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nirmansetu-prometheus"
+      },
       "targets": [
         {
-          "expr": "nirmansetu_ai_tokens_estimated_total",
+          "refId": "A",
+          "expr": "sum by (key_slot) (nirmansetu_ai_tokens_estimated_total{job=\"nirmansetu-main-api\"})",
           "legendFormat": "{{key_slot}}",
-          "refId": "A"
+          "instant": true,
+          "range": false
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        }
+      }
     },
     {
       "id": 9,
-      "type": "bargauge",
-      "title": "Compliance Evaluations by Verdict",
-      "gridPos": { "x": 0, "y": 20, "w": 12, "h": 7 },
+      "type": "logs",
+      "title": "Gemini timeline",
+      "description": "Read quota_failover as a provider rate or quota limit and key_auth_failover as a key rejection. Look for success on a higher key slot to see recovery.",
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 12,
+        "h": 10
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "nirmansetu-loki"
+      },
       "targets": [
         {
-          "expr": "nirmansetu_compliance_evaluations_total",
-          "legendFormat": "{{verdict}}",
-          "refId": "A"
+          "refId": "A",
+          "expr": "{job=\"nirmansetu-stack\",event=\"gemini_api_call\"} | json | line_format \"{{.operation}} · {{.key_slot}} · {{.status}} · {{.model}} · {{.latency_ms}} ms\"",
+          "legendFormat": "",
+          "queryType": "range"
         }
-      ]
+      ],
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending",
+        "enableLogDetails": true
+      }
     },
     {
       "id": 10,
       "type": "logs",
-      "title": "Live Loki Structured AI & Gazette Scraper Logs",
-      "datasource": { "type": "loki", "uid": "Loki" },
-      "gridPos": { "x": 12, "y": 20, "w": 12, "h": 7 },
+      "title": "Gazette publishing and sync",
+      "description": "An order-published event is written by the e-Gazette. A connected sync event confirms the API refreshed rules and reports the resulting override count.",
+      "gridPos": {
+        "x": 12,
+        "y": 20,
+        "w": 12,
+        "h": 10
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "nirmansetu-loki"
+      },
       "targets": [
         {
-          "expr": "{service=~\"nirmansetu-.*\"}",
-          "refId": "A"
+          "refId": "A",
+          "expr": "{job=\"nirmansetu-stack\",event=~\"gazette_.*\"}",
+          "legendFormat": "",
+          "queryType": "range"
         }
-      ]
+      ],
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending",
+        "enableLogDetails": true
+      }
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Compliance checks by verdict",
+      "description": "Completed building-plan evaluations since the API started, split by verdict.",
+      "gridPos": {
+        "x": 0,
+        "y": 30,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "nirmansetu-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (verdict) (nirmansetu_compliance_evaluations_total{job=\"nirmansetu-main-api\"})",
+          "legendFormat": "{{verdict}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 12,
+      "type": "logs",
+      "title": "Service errors",
+      "description": "Structured error events with normalized routes and no uploaded document contents.",
+      "gridPos": {
+        "x": 12,
+        "y": 30,
+        "w": 12,
+        "h": 7
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "nirmansetu-loki"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{job=\"nirmansetu-stack\",level=\"ERROR\"}",
+          "legendFormat": "",
+          "queryType": "range"
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending",
+        "enableLogDetails": true
+      }
     }
   ]
 }

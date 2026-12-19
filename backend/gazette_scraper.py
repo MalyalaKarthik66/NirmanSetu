@@ -6,17 +6,20 @@ and updates NirmanSetu's live JSON Rule-Card Overlays & RAG Knowledge Base.
 """
 import base64
 from datetime import datetime
+from html import unescape
 import json
+import math
 import re
 from typing import Any, Dict, List, Optional
 import fitz  # PyMuPDF
 import httpx
 
-from .config import DATA_STORE_DIR, GAZETTE_PORTAL_URL
+from .config import DATA_STORE_DIR, GAZETTE_PORTAL_URL, GAZETTE_PUBLIC_URL, GAZETTE_WRITE_KEY
 from .database import db_load_gazette_sync_state, db_save_gazette_sync_state
 from .gemini_client import call_gemini_json
 from .metrics import METRICS
 from .rag_assistant import RAG_INDEX
+from .structured_logger import log_json_event
 
 GOV_PORTAL_BASE_URL = GAZETTE_PORTAL_URL
 GAZETTE_STATE_FILE = DATA_STORE_DIR / "gazette_sync_state.json"
@@ -307,7 +310,7 @@ PARAM_META_MAP: Dict[str, Dict[str, Any]] = {p["parameter_key"]: p for p in REGU
 def _default_state() -> Dict[str, Any]:
     return {
         "connected": False,
-        "gov_portal_url": GOV_PORTAL_BASE_URL,
+        "gov_portal_url": GAZETTE_PUBLIC_URL,
         "last_synced_at": None,
         "scraped_orders": [],
         "active_rule_cards": {},  # parameter_key -> {amended_value, previous_value, go_number, issue_date, pdf_url, rule_clause, is_baseline, extraction_layers}
@@ -340,6 +343,12 @@ def save_gazette_state(state: Dict[str, Any]):
         if state.get("connected") and c.get("is_extraordinary_amendment")
     ])
     METRICS.record_gazette_scrape("connected" if state.get("connected") else "reset", active_count)
+    log_json_event(
+        "nirmansetu-main-api", "gazette_sync",
+        status="connected" if state.get("connected") else "reset",
+        orders_count=len(state.get("scraped_orders", [])),
+        active_overrides=active_count,
+    )
 
 
 def _refresh_rag_from_state(state: Dict[str, Any]):
@@ -430,7 +439,8 @@ OFFICIAL GAZETTE PDF TEXT:
     ai_json = call_gemini_json(
         prompt=gemini_prompt,
         inline_images=scanned_pngs if scanned_pngs else None,
-        timeout=22.0,
+        timeout=12.0,
+        operation="gazette_rule_extraction",
     )
 
     merged_mutations: Dict[str, Dict[str, Any]] = dict(layer1_mutations)
@@ -439,11 +449,15 @@ OFFICIAL GAZETTE PDF TEXT:
         used_gemini_layer2 = True
         logs.append(f"Layer-2 Gemini extracted {len(ai_json['mutations'])} JSON rule-card mutation(s) from '{go_number_hint}'.")
         for m_item in ai_json["mutations"]:
+            if not isinstance(m_item, dict):
+                continue
             pk = str(m_item.get("parameter_key", "")).strip()
             if pk in PARAM_META_MAP and m_item.get("amended_value") is not None:
                 try:
                     am_val = float(m_item["amended_value"])
                 except Exception:
+                    continue
+                if not math.isfinite(am_val):
                     continue
                 # Cross-verify against Layer-1 table value if Layer-1 also captured it
                 if pk in layer1_mutations:
@@ -472,40 +486,45 @@ def connect_and_scrape_gazette(portal_base_url: str = GOV_PORTAL_BASE_URL) -> Di
     runs the 2-Layer Extractor, compiles active JSON rule cards, and updates RAG_INDEX.
     """
     prev_state = load_gazette_state()
+    public_url = GAZETTE_PUBLIC_URL if portal_base_url == GOV_PORTAL_BASE_URL else portal_base_url
     cached_by_sha = {o["sha256"]: o for o in prev_state.get("scraped_orders", []) if o.get("sha256")}
     logs: List[str] = []
     ts = datetime.now().strftime("%H:%M:%S")
     logs.append(f"[{ts}] HTTP GET {portal_base_url}/gazette — Scraping Telangana MA&UD e-Gazette HTML DOM...")
 
-    resp = httpx.get(f"{portal_base_url}/gazette", timeout=15.0)
+    resp = httpx.get(f"{portal_base_url}/gazette", timeout=75.0)
     resp.raise_for_status()
     html = resp.text
     logs.append(f"[{ts}] Received HTML Gazette Register ({len(html):,} bytes, HTTP {resp.status_code}).")
 
     # Parse <tr class="gazette-row" ...> blocks from HTML DOM
     row_blocks = re.findall(r'<tr class="gazette-row"[^>]*>.*?</tr>', html, flags=re.DOTALL)
+    if not row_blocks:
+        raise ValueError("The Gazette register contains no readable orders.")
     logs.append(f"[{ts}] Discovered {len(row_blocks)} published Government Order row(s) in #gazette-register.")
 
     scraped_orders: List[Dict[str, Any]] = []
     for block in row_blocks:
         go_id = (re.search(r'data-go-id="([^"]+)"', block) or [None, ""])[1]
-        go_num = (re.search(r'data-go-number="([^"]+)"', block) or [None, "G.O.Ms.No."])[1]
+        go_num = unescape((re.search(r'data-go-number="([^"]+)"', block) or [None, "G.O.Ms.No."])[1])
         iss_dt = (re.search(r'data-issue-date="([^"]+)"', block) or [None, "2026"])[1]
         sha = (re.search(r'data-sha256="([^"]+)"', block) or [None, ""])[1]
         is_base = ((re.search(r'data-is-baseline="([^"]+)"', block) or [None, "true"])[1]).lower() == "true"
-        pdf_rel = (re.search(r'class="gazette-pdf-link"\s+href="([^"]+)"', block) or [None, ""])[1]
+        pdf_rel = unescape((re.search(r'class="gazette-pdf-link"\s+href="([^"]+)"', block) or [None, ""])[1])
         subj_m = re.search(r'font-size:13px;line-height:1\.4;">([^<]+)</div>', block)
-        subj = subj_m.group(1).strip() if subj_m else go_num
+        subj = unescape(subj_m.group(1).strip()) if subj_m else go_num
 
-        full_pdf_url = f"{portal_base_url}{pdf_rel}" if pdf_rel.startswith("/") else pdf_rel
+        if not pdf_rel.startswith("/gazette/pdfs/"):
+            raise ValueError("The Gazette order is missing a PDF link.")
+        full_pdf_url = f"{public_url}{pdf_rel}"
 
         if sha and sha in cached_by_sha:
             logs.append(f"[{ts}] SHA-256 cache hit for {go_num} ({sha}) — reusing verified JSON rule cards.")
-            scraped_orders.append(cached_by_sha[sha])
+            scraped_orders.append({**cached_by_sha[sha], "full_pdf_url": full_pdf_url})
             continue
 
         logs.append(f"[{ts}] Downloading official Gazette PDF: {full_pdf_url} ...")
-        pdf_resp = httpx.get(full_pdf_url, timeout=15.0)
+        pdf_resp = httpx.get(f"{portal_base_url}{pdf_rel}", timeout=15.0)
         pdf_resp.raise_for_status()
 
         ext = _extract_gazette_pdf_two_layer(pdf_resp.content, go_num, logs)
@@ -551,7 +570,7 @@ def connect_and_scrape_gazette(portal_base_url: str = GOV_PORTAL_BASE_URL) -> Di
 
     new_state = {
         "connected": True,
-        "gov_portal_url": portal_base_url,
+        "gov_portal_url": public_url,
         "last_synced_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S IST"),
         "scraped_orders": scraped_orders,
         "active_rule_cards": active_cards,
@@ -571,7 +590,7 @@ def publish_lab_amendments_and_sync(
     Takes edited parameter values from the Regulatory Lab, publishes an official signed G.O. PDF
     onto the Telangana e-Gazette Government Website (Port 8001), and runs the live 2-Layer Web Scraper.
     """
-    current_state = load_gazette_state()
+    current_state = connect_and_scrape_gazette(portal_base_url)
     active_cards = current_state.get("active_rule_cards", {})
 
     amendment_rows = []
@@ -595,7 +614,7 @@ def publish_lab_amendments_and_sync(
         changed_labels.append(f"{meta['parameter_label']} ({curr_val} -> {new_val} {meta['unit']})")
 
     if not amendment_rows:
-        return connect_and_scrape_gazette(portal_base_url)
+        return current_state
 
     seq_num = 115 + len([o for o in current_state.get("scraped_orders", []) if not o.get("is_baseline")])
     go_no = custom_go_number or f"G.O.Ms.No. {seq_num}, MA&UD"
@@ -624,19 +643,29 @@ def publish_lab_amendments_and_sync(
         "amendments": amendment_rows,
     }
 
-    pub_resp = httpx.post(f"{portal_base_url}/api/gov/publish", json=pub_payload, timeout=15.0)
+    pub_resp = httpx.post(
+        f"{portal_base_url}/api/gov/publish", json=pub_payload,
+        headers={"X-Gazette-Key": GAZETTE_WRITE_KEY}, timeout=15.0,
+    )
     pub_resp.raise_for_status()
 
     # Now immediately scrape the updated Government Website HTML & PDF via 2-Layer Extractor!
     return connect_and_scrape_gazette(portal_base_url)
 
 
-def disconnect_and_reset_gazette(portal_base_url: str = GOV_PORTAL_BASE_URL) -> Dict[str, Any]:
+def disconnect_and_reset_gazette(
+    portal_base_url: str = GOV_PORTAL_BASE_URL, *, require_remote: bool = False
+) -> Dict[str, Any]:
     """Resets the dummy Telangana e-Gazette Portal to baseline and disconnects NirmanSetu back to pure Phase-1 baseline."""
     try:
-        httpx.post(f"{portal_base_url}/api/gov/reset", timeout=10.0)
-    except Exception:
-        pass
+        response = httpx.post(
+            f"{portal_base_url}/api/gov/reset",
+            headers={"X-Gazette-Key": GAZETTE_WRITE_KEY}, timeout=75.0 if require_remote else 3.0,
+        )
+        response.raise_for_status()
+    except (httpx.ConnectError, httpx.ConnectTimeout):
+        if require_remote:
+            raise
     reset_state = _default_state()
     reset_state["sync_logs"] = [
         f"[{datetime.now().strftime('%H:%M:%S')}] Disconnected from Gazette Sandbox & restored NirmanSetu to pure Phase-1 statutory baseline."
@@ -664,7 +693,7 @@ def get_matrix_with_live_values() -> Dict[str, Any]:
         })
     return {
         "connected": connected,
-        "gov_portal_url": state.get("gov_portal_url", GOV_PORTAL_BASE_URL),
+        "gov_portal_url": state.get("gov_portal_url", GAZETTE_PUBLIC_URL),
         "last_synced_at": state.get("last_synced_at"),
         "scraped_orders": state.get("scraped_orders", []),
         "sync_logs": state.get("sync_logs", []),

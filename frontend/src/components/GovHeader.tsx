@@ -5,7 +5,6 @@ import {
   ChevronDown,
   ExternalLink,
   FileCheck2,
-  FolderOpen,
   Globe,
   Map,
   Menu,
@@ -36,8 +35,6 @@ interface GovHeaderProps {
   onNavigate: (next: PortalRoute) => void;
   onOpenDepartment: (slug: string) => void;
   hasReport: boolean;
-  savedCount: number;
-  onOpenSaved: () => void;
   onOpenChat: () => void;
   fontScale: number;
   onFontScaleChange: (scale: number) => void;
@@ -50,8 +47,6 @@ export const GovHeader: React.FC<GovHeaderProps> = ({
   onNavigate,
   onOpenDepartment,
   hasReport,
-  savedCount,
-  onOpenSaved,
   onOpenChat,
   fontScale,
   onFontScaleChange,
@@ -82,8 +77,8 @@ export const GovHeader: React.FC<GovHeaderProps> = ({
             <span className="inline-block w-2 h-2 rounded-full bg-amber-400" />
             <span>
               {lang === 'EN'
-                ? 'GOVERNMENT OF TELANGANA | Municipal Administration & Urban Development (MA&UD)'
-                : 'తెలంగాణ ప్రభుత్వము | పురపాలక పరిపాలన మరియు పట్టణాభివృద్ధి శాఖ (MA&UD)'}
+                ? 'NIRMANSETU PROJECT DEMO | Telangana Building Plan Pre-Scrutiny'
+                : 'నిర్మాణ సేతు ప్రాజెక్ట్ డెమో | తెలంగాణ భవన ప్రణాళిక పరిశీలన'}
             </span>
           </div>
 
@@ -144,15 +139,6 @@ export const GovHeader: React.FC<GovHeaderProps> = ({
                 <option value="TE" className="text-ink">తెలుగు</option>
               </select>
             </div>
-
-            <button
-              type="button"
-              onClick={onOpenSaved}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded bg-civic-800 hover:bg-civic-700 border border-civic-600 text-[#E4F0E8] focus:outline-none focus:ring-2 focus:ring-amber-400"
-            >
-              <FolderOpen className="w-3 h-3 text-amber-400" />
-              Files ({savedCount})
-            </button>
 
             <button
               type="button"

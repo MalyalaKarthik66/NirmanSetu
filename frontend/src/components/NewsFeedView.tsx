@@ -1,3 +1,4 @@
+import { GAZETTE_URL } from '../siteConfig';
 import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
@@ -255,7 +256,7 @@ export const NewsFeedView: React.FC<NewsFeedViewProps> = ({ onNavigate }) => {
 
             <div className="p-4 bg-[#FAF8F1] border-t border-borderwarm flex items-center justify-between">
               <a
-                href="http://127.0.0.1:8001/gazette"
+                href={GAZETTE_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="text-xs font-bold text-civic-800 hover:text-amber-700 inline-flex items-center gap-1"

@@ -90,8 +90,8 @@ export const UploadVerifyView: React.FC<{
           Drop your building permission PDF documents here (or click to browse)
         </p>
         <p className="text-xs text-muted mt-1 max-w-2xl mx-auto">
-          Enclose Registered Sale Deed, Survey &amp; Master Plan Land-Use Extract, Architectural Plan &amp; Area Schedule,
-          Structural Stability Certificate, and Applicable NOCs (Fire, AAI, Revenue/Irrigation) in PDF format.
+          Use sample PDFs for this demonstration. Include the sale deed, survey and land-use extract,
+          architectural plan, structural certificate, and any applicable NOCs.
         </p>
         {extracting && (
           <div className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-civic-800 bg-civic-100 px-4 py-1.5 rounded-full">

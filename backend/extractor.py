@@ -440,7 +440,10 @@ def extract_documents_hybrid(
     if "gross_plot_area_sqm" in plot_data and "arch_plan_gross_plot_area_sqm" not in xdoc_data:
         xdoc_data["arch_plan_gross_plot_area_sqm"] = plot_data["gross_plot_area_sqm"]
     if arch_text:
-        arch_sy = _regex_search([r"Survey No\.?\s*:\s*([^\n|]+)"], arch_text)
+        arch_sy = _regex_search(
+            [r"Survey No\.?[ \t]*:[ \t]*([^\r\n|]+?)(?=\.\s+Geo[- ]Tagged Satellite Coordinates\b|[\r\n|]|$)"],
+            arch_text,
+        )
         if arch_sy:
             xdoc_data["arch_plan_survey_no"] = arch_sy
 

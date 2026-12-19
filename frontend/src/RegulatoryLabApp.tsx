@@ -1,3 +1,4 @@
+import { API_BASE, GAZETTE_URL, PORTAL_URL } from './siteConfig';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
@@ -60,8 +61,11 @@ export const RegulatoryLabApp: React.FC = () => {
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [bannerMsg, setBannerMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
+  const [operatorKey, setOperatorKey] = useState('');
+  const operatorHeaders = { 'X-Operator-Key': operatorKey };
+
   const fetchState = async () => {
-    const r = await fetch('/api/lab/state');
+    const r = await fetch(`${API_BASE}/lab/state`);
     if (!r.ok) throw new Error('Backend unreachable');
     const data = await r.json();
     setLabState(data);
@@ -94,13 +98,13 @@ export const RegulatoryLabApp: React.FC = () => {
     setBusyAction('connect');
     setBannerMsg(null);
     try {
-      const r = await fetch('/api/lab/connect', { method: 'POST' });
-      if (!r.ok) throw new Error(await r.text());
+      const r = await fetch(`${API_BASE}/lab/connect`, { method: 'POST', headers: operatorHeaders });
+      if (!r.ok) throw new Error((await r.json().catch(() => null))?.detail || 'The Gazette request failed.');
       const data = await r.json();
       setLabState(data);
       setBannerMsg({
         type: 'ok',
-        text: 'Connected to Telangana e-Gazette Portal (127.0.0.1:8001), scraped HTML & PDFs via 2-Layer AI, and loaded baseline JSON Rule Cards. Upload any p2_case_01..04 folder on NirmanSetu (5173) — all 4 will PASS!',
+        text: 'Connected to the demonstration Gazette and loaded the current rule cards.',
       });
     } catch (e: any) {
       setBannerMsg({ type: 'err', text: e.message || 'Failed to connect Gazette portal' });
@@ -127,15 +131,15 @@ export const RegulatoryLabApp: React.FC = () => {
           updates[k] = Number(val);
         }
       }
-      const r = await fetch('/api/lab/publish-and-sync', {
+      const r = await fetch(`${API_BASE}/lab/publish-and-sync`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { ...operatorHeaders, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           updates,
           custom_go_number: customGoNo.trim() || null,
         }),
       });
-      if (!r.ok) throw new Error(await r.text());
+      if (!r.ok) throw new Error((await r.json().catch(() => null))?.detail || 'The Gazette request failed.');
       const data = await r.json();
       setLabState(data);
       setStagedEdits({});
@@ -144,7 +148,7 @@ export const RegulatoryLabApp: React.FC = () => {
       const newestGo = data.scraped_orders?.[0]?.go_number || 'New G.O.';
       setBannerMsg({
         type: 'ok',
-        text: `Published official signed PDF (${newestGo}) to Telangana e-Gazette (8001) AND completed live HTTP web-scrape + 2-Layer Gemini JSON Rule-Card update! Now re-run the same PDFs on NirmanSetu (5173) — it will FAIL citing ${newestGo}!`,
+        text: `Published and synced the simulated order ${newestGo}. Rerun the same case in the Citizen Portal to see how the amended thresholds affect the verdict.`,
       });
     } catch (e: any) {
       setBannerMsg({ type: 'err', text: e.message || 'Publish & sync failed' });
@@ -157,15 +161,15 @@ export const RegulatoryLabApp: React.FC = () => {
     setBusyAction('reset');
     setBannerMsg(null);
     try {
-      const r = await fetch('/api/lab/reset', { method: 'POST' });
-      if (!r.ok) throw new Error(await r.text());
+      const r = await fetch(`${API_BASE}/lab/reset`, { method: 'POST', headers: operatorHeaders });
+      if (!r.ok) throw new Error((await r.json().catch(() => null))?.detail || 'The Gazette request failed.');
       const data = await r.json();
       setLabState(data);
       setStagedEdits({});
       setEditingKeys({});
       setBannerMsg({
         type: 'ok',
-        text: 'Stopped Lab simulation, reset Telangana e-Gazette Portal (8001) to clean baseline, and disconnected NirmanSetu back to pure Phase-1 statutory rules.',
+        text: 'Reset the demonstration Gazette and restored the Citizen Portal to Phase 1 rules.',
       });
     } catch (e: any) {
       setBannerMsg({ type: 'err', text: e.message || 'Reset failed' });
@@ -186,7 +190,7 @@ export const RegulatoryLabApp: React.FC = () => {
     setSelectedDomain('ALL');
     setBannerMsg({
       type: 'ok',
-      text: `Staged ${c.target_parameters.length} realistic policy amendment(s) for ${c.short_label}. Review the highlighted boxes below and click "2. Publish Official G.O. & Sync Gazette"!`,
+      text: `Staged ${c.target_parameters.length} realistic policy amendment(s) for ${c.short_label}. Review the highlighted boxes below and click "2. Publish Demo Order & Sync Gazette"!`,
     });
   };
 
@@ -207,7 +211,7 @@ export const RegulatoryLabApp: React.FC = () => {
                 </span>
               </div>
               <p className="text-[11px] text-[#B7D4C3]">
-                Publishes Official G.O. PDFs to Telangana e-Gazette (8001) &rarr; Triggers 2-Layer PyMuPDF + Gemini Web Scrape into NirmanSetu
+                Publish simulated Gazette orders and see how they change building-plan checks.
               </p>
             </div>
           </div>
@@ -224,22 +228,22 @@ export const RegulatoryLabApp: React.FC = () => {
               {labState?.connected ? 'Gazette Link ACTIVE' : 'Gazette Disconnected'}
             </span>
             <a
-              href="http://127.0.0.1:8001/gazette"
+              href={GAZETTE_URL}
               target="_blank"
               rel="noreferrer"
               className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1E3A5F] hover:bg-[#274C7B] text-white border border-[#3B689B] inline-flex items-center gap-1.5 transition"
             >
               <Globe className="w-3.5 h-3.5" />
-              Telangana e-Gazette Site (8001)
+              e-Gazette Demo
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <a
-              href="http://127.0.0.1:5173/"
+              href={PORTAL_URL}
               target="_blank"
               rel="noreferrer"
               className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#14261E] hover:bg-[#E4F0E8] inline-flex items-center gap-1.5 transition"
             >
-              Open NirmanSetu Portal (5173)
+              Citizen Portal
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -247,6 +251,18 @@ export const RegulatoryLabApp: React.FC = () => {
       </header>
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 space-y-7">
+        {labState?.operator_key_required && (
+          <label className="gov-card flex flex-wrap items-center gap-3 p-4 text-sm font-semibold">
+            Lab access key
+            <input
+              className="gov-input max-w-xs"
+              type="password"
+              autoComplete="off"
+              value={operatorKey}
+              onChange={(event) => setOperatorKey(event.target.value)}
+            />
+          </label>
+        )}
         {/* Explicit 4-Step End-to-End Demo Workflow Guide & Master Action Controls */}
         <section className="gov-card p-6 space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-borderwarm pb-4">
@@ -269,7 +285,7 @@ export const RegulatoryLabApp: React.FC = () => {
               <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-civic-800 text-white">STEP 1 • BASELINE</span>
               <p className="font-semibold text-ink text-sm pt-1">Connect e-Gazette Feed</p>
               <p className="text-muted leading-relaxed">
-                Click <strong>1. Connect &amp; Scrape</strong> below. NirmanSetu scrapes <code>127.0.0.1:8001/gazette</code> &amp; loads baseline G.O.s. Upload any <code>p2_case_01..04</code> PDFs on NirmanSetu &rarr; <strong>PASSES 100%</strong>.
+                Click <strong>1. Connect &amp; Scrape</strong> to load the Gazette rule cards. Run a Phase 2 sample case in the Citizen Portal to establish a baseline.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAF8F1] border border-borderwarm space-y-1.5">
@@ -283,7 +299,7 @@ export const RegulatoryLabApp: React.FC = () => {
               <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-[#1F4470] text-white">STEP 3 • PUBLISH &amp; SCRAPE</span>
               <p className="font-semibold text-ink text-sm pt-1">Publish G.O. PDF &amp; AI Sync</p>
               <p className="text-muted leading-relaxed">
-                Publishes an authentic signed Telangana G.O. PDF to <code>8001</code>, scrapes HTML + PDF via <strong>PyMuPDF + Gemini</strong>, updates JSON cards. Re-run same PDFs on <code>5173</code> &rarr; <strong>FAILS</strong>!
+                Publishes a simulated order, extracts its rules, and updates the rule cards. Rerun the same case in the Citizen Portal to see the effect.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAF8F1] border border-borderwarm space-y-1.5">
@@ -320,7 +336,7 @@ export const RegulatoryLabApp: React.FC = () => {
                   className="px-4 py-1.5 rounded-md text-xs font-semibold bg-[#1F4470] hover:bg-[#173558] text-white inline-flex items-center gap-1.5 transition"
                 >
                   {busyAction === 'publish' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <UploadCloud className="w-3.5 h-3.5" />}
-                  2. Publish Official G.O. &amp; Sync Gazette ({pendingChangedCount} edited)
+                  2. Publish Demo Order &amp; Sync Gazette ({pendingChangedCount} edited)
                 </button>
               </div>
             </div>
@@ -552,7 +568,7 @@ export const RegulatoryLabApp: React.FC = () => {
                 </h3>
               </div>
               <a
-                href="http://127.0.0.1:8001/gazette"
+                href={GAZETTE_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="text-xs font-semibold text-civic-800 inline-flex items-center gap-1 hover:underline"
@@ -563,7 +579,7 @@ export const RegulatoryLabApp: React.FC = () => {
 
             {(!labState?.scraped_orders || labState.scraped_orders.length === 0) ? (
               <p className="text-xs text-muted py-4">
-                No Gazette orders scraped yet. Click <strong>1. Connect &amp; Scrape Telangana e-Gazette</strong> above to pull official G.O. PDFs from <code>127.0.0.1:8001</code>.
+                Click <strong>1. Connect &amp; Scrape</strong> to load PDFs from the demonstration Gazette.
               </p>
             ) : (
               <div className="space-y-2.5 max-h-[320px] overflow-y-auto pr-1">
@@ -579,7 +595,7 @@ export const RegulatoryLabApp: React.FC = () => {
                         rel="noreferrer"
                         className="font-semibold text-[#1F4470] inline-flex items-center gap-1 hover:underline"
                       >
-                        Official PDF <ExternalLink className="w-3 h-3" />
+                        Demo PDF <ExternalLink className="w-3 h-3" />
                       </a>
                     </div>
                     <p className="text-muted">{o.subject_title}</p>

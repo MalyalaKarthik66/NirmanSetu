@@ -1,12 +1,14 @@
 import json
 from datetime import datetime
+from threading import Lock
 from typing import Dict, List, Optional
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel
 
-from .config import DATA_STORE_DIR, GAZETTE_PORTAL_URL, GEMINI_API_KEY, load_gemini_api_keys
+from .config import DATA_STORE_DIR, GAZETTE_PUBLIC_URL, ON_RENDER, OPERATOR_KEY, load_gemini_api_keys
 from .database import (
     db_count_reports,
     db_get_report,
@@ -24,6 +26,7 @@ from .gazette_scraper import (
 )
 from .gemini_client import register_ai_telemetry_hook
 from .metrics import METRICS, attach_prometheus_observability
+from .operator_access import require_operator
 from .pdf_dossier import build_compliance_dossier_pdf
 from .gov_news_feed import get_civic_news_feed
 from .phase2_presets import PHASE2_TEST_CASES, list_phase2_case_summaries
@@ -46,7 +49,6 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -122,7 +124,7 @@ def health():
         "gemini_keys_count": len(keys),
         "rag_chunks_indexed": len(RAG_INDEX.chunks),
         "saved_reports": db_count_reports(),
-        "gazette_portal_url": GAZETTE_PORTAL_URL,
+        "gazette_portal_url": GAZETTE_PUBLIC_URL,
         "gazette_connected": bool(g_st.get("connected")),
         "active_gazette_orders": len(g_st.get("scraped_orders", [])) if g_st.get("connected") else 0,
     }
@@ -165,7 +167,7 @@ async def extract_pdfs(files: List[UploadFile] = File(...)):
         payload.append((f.filename or "document.pdf", content))
     if not payload:
         raise HTTPException(status_code=400, detail="Uploaded files were empty.")
-    result = extract_documents_hybrid(payload, use_gemini=True)
+    result = await run_in_threadpool(extract_documents_hybrid, payload, use_gemini=True)
     METRICS.record_pdf_extraction()
     return result
 
@@ -182,7 +184,7 @@ def evaluate(req: ComplianceEvaluationRequest):
     return report
 
 
-@app.get("/api/reports")
+@app.get("/api/reports", dependencies=[Depends(require_operator)])
 def list_reports():
     items = []
     for raw in db_list_all_reports():
@@ -235,7 +237,7 @@ def chat_rag(req: ChatRequest):
     return answer_regulatory_question(req.question, active_report, req.history)
 
 
-@app.get("/api/officer/cases")
+@app.get("/api/officer/cases", dependencies=[Depends(require_operator)])
 def list_officer_cases():
     cases = []
     for raw in db_list_all_reports():
@@ -253,7 +255,7 @@ def list_officer_cases():
     return {"cases": cases}
 
 
-@app.post("/api/officer/cases/{report_id}/decision")
+@app.post("/api/officer/cases/{report_id}/decision", dependencies=[Depends(require_operator)])
 def record_officer_decision(report_id: str, body: OfficerDecisionRequest):
     rep = get_report(report_id)
     updated = False
@@ -280,42 +282,46 @@ class LabPublishAmendmentsRequest(BaseModel):
     custom_go_number: Optional[str] = None
 
 
+_lab_operation = Lock()
+
+
 @app.get("/api/lab/state")
 def get_lab_state():
     data = get_matrix_with_live_values()
     data["phase2_cases"] = list_phase2_case_summaries()
+    data["operator_key_required"] = ON_RENDER or bool(OPERATOR_KEY)
     return data
 
 
-@app.post("/api/lab/connect")
+@app.post("/api/lab/connect", dependencies=[Depends(require_operator)])
 def connect_lab_gazette():
     try:
-        connect_and_scrape_gazette()
-        data = get_matrix_with_live_values()
-        data["phase2_cases"] = list_phase2_case_summaries()
-        return data
-    except Exception as e:
-        raise HTTPException(
-            status_code=502,
-            detail=f"Could not connect to Telangana e-Gazette Portal at {GAZETTE_PORTAL_URL}: {e}",
-        )
+        with _lab_operation:
+            connect_and_scrape_gazette()
+            return get_lab_state()
+    except Exception:
+        METRICS.record_gazette_scrape("error")
+        raise HTTPException(status_code=502, detail="Could not read the Gazette. Try connecting again.")
 
 
-@app.post("/api/lab/publish-and-sync")
+@app.post("/api/lab/publish-and-sync", dependencies=[Depends(require_operator)])
 def publish_and_sync_lab(body: LabPublishAmendmentsRequest):
     try:
-        publish_lab_amendments_and_sync(body.updates, custom_go_number=body.custom_go_number)
-        data = get_matrix_with_live_values()
-        data["phase2_cases"] = list_phase2_case_summaries()
-        return data
-    except Exception as e:
-        raise HTTPException(status_code=502, detail=f"Gazette publish & scrape failed: {e}")
+        with _lab_operation:
+            publish_lab_amendments_and_sync(body.updates, custom_go_number=body.custom_go_number)
+            return get_lab_state()
+    except Exception:
+        METRICS.record_gazette_scrape("error")
+        raise HTTPException(status_code=502, detail="Could not finish publishing and syncing the Gazette. Reconnect to check the registry before trying again.")
 
 
-@app.post("/api/lab/reset")
+@app.post("/api/lab/reset", dependencies=[Depends(require_operator)])
 def reset_lab_gazette():
-    disconnect_and_reset_gazette()
-    data = get_matrix_with_live_values()
-    data["phase2_cases"] = list_phase2_case_summaries()
-    return data
+    try:
+        with _lab_operation:
+            disconnect_and_reset_gazette(require_remote=True)
+            return get_lab_state()
+    except Exception:
+        METRICS.record_gazette_scrape("error")
+        raise HTTPException(status_code=502, detail="The Gazette could not be reset. Try again.")
 

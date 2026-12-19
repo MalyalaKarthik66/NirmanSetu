@@ -1,3 +1,5 @@
+import { GAZETTE_URL } from '../siteConfig';
+
 export interface GovDepartmentInfo {
   slug: string;
   code: string;
@@ -556,7 +558,7 @@ export const GOV_REFERENCE_RESOURCES: GovReferenceResource[] = [
     category: 'Gazette & G.O.s',
     authority: 'MA&UD Department',
     description: 'Download digitally signed G.O.Ms.No. 95, G.O.Ms.No. 101/102, and statutory DCR amendment notifications.',
-    url: 'http://127.0.0.1:8001/gazette',
+    url: GAZETTE_URL,
     isInternalGazette: true,
   },
   {

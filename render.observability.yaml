@@ -1,0 +1,62 @@
+# Optional paid observability Blueprint. Use the same workspace and region as the app.
+services:
+  - type: pserv
+    name: nirmansetu-prometheus
+    runtime: docker
+    dockerfilePath: ./devops/prometheus/Dockerfile
+    region: oregon
+    plan: starter
+    envVars:
+      - key: PORT
+        value: "9090"
+      - key: API_HOST
+        fromService:
+          type: web
+          name: nirmansetu-main-api
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: GAZETTE_HOST
+        fromService:
+          type: web
+          name: nirmansetu-telangana-egazette
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+
+  - type: pserv
+    name: nirmansetu-loki
+    runtime: docker
+    dockerfilePath: ./devops/loki/Dockerfile
+    region: oregon
+    plan: starter
+    envVars:
+      - key: PORT
+        value: "3100"
+
+  - type: web
+    name: nirmansetu-grafana
+    runtime: docker
+    dockerfilePath: ./devops/grafana/Dockerfile
+    region: oregon
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "3000"
+      - key: GF_SERVER_HTTP_PORT
+        value: "3000"
+      - key: GF_USERS_ALLOW_SIGN_UP
+        value: "false"
+      - key: GF_AUTH_ANONYMOUS_ENABLED
+        value: "false"
+      - key: GF_SECURITY_COOKIE_SECURE
+        value: "true"
+      - key: GF_SECURITY_ADMIN_PASSWORD
+        generateValue: true
+      - key: PROMETHEUS_HOSTPORT
+        fromService:
+          type: pserv
+          name: nirmansetu-prometheus
+          property: hostport
+      - key: LOKI_HOSTPORT
+        fromService:
+          type: pserv
+          name: nirmansetu-loki
+          property: hostport

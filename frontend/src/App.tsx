@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronRight, FileCheck2, Home, X } from 'lucide-react';
-import { evaluateCompliance, fetchHealth, fetchReportById, fetchSavedReports } from './api';
+import { ChevronRight, FileCheck2, Home } from 'lucide-react';
+import { evaluateCompliance, fetchHealth } from './api';
 import { AboutGovView } from './components/AboutGovView';
 import { AccessibilityWidget } from './components/AccessibilityWidget';
 import { ContactsGovView } from './components/ContactsGovView';
@@ -14,7 +14,6 @@ import { OfficerDeskView } from './components/OfficerDeskView';
 import { RagChatDrawer } from './components/RagChatDrawer';
 import { ReportView } from './components/ReportView';
 import { ServicesHubView } from './components/ServicesHubView';
-import { StatusBadge } from './components/StatusBadge';
 import { TelanganaJurisdictionMapView } from './components/TelanganaJurisdictionMapView';
 import { UploadVerifyView } from './components/UploadVerifyView';
 import { TELANGANA_DEPARTMENTS } from './data/govDepartmentsData';
@@ -149,8 +148,6 @@ export function App() {
   const [report, setReport] = useState<ComplianceReport | null>(null);
   const [auditing, setAuditing] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
-  const [savedOpen, setSavedOpen] = useState(false);
-  const [savedReports, setSavedReports] = useState<any[]>([]);
   const [health, setHealth] = useState<any>(null);
 
   // GIGW Accessibility & Bilingual Header States
@@ -161,14 +158,11 @@ export function App() {
 
   useEffect(() => {
     fetchHealth().then(setHealth).catch(() => null);
-    fetchSavedReports().then(setSavedReports).catch(() => null);
   }, []);
 
   useEffect(() => {
     document.documentElement.style.fontSize = `${fontScale}%`;
   }, [fontScale]);
-
-  const refreshSaved = () => fetchSavedReports().then(setSavedReports).catch(() => null);
 
   const handleNavigate = (next: PortalRoute) => {
     if (next === 'DEPARTMENTS') {
@@ -194,19 +188,10 @@ export function App() {
       });
       setReport(rep);
       setRoute('REPORT');
-      refreshSaved();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } finally {
       setAuditing(false);
     }
-  };
-
-  const openSavedReport = async (id: string) => {
-    const rep = await fetchReportById(id);
-    setReport(rep);
-    setSavedOpen(false);
-    setRoute('REPORT');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const activeDeptName = selectedDeptSlug
@@ -225,11 +210,6 @@ export function App() {
         onNavigate={handleNavigate}
         onOpenDepartment={handleOpenDepartment}
         hasReport={Boolean(report)}
-        savedCount={savedReports.length}
-        onOpenSaved={() => {
-          refreshSaved();
-          setSavedOpen(true);
-        }}
         onOpenChat={() => setChatOpen(true)}
         fontScale={fontScale}
         onFontScaleChange={setFontScale}
@@ -385,37 +365,6 @@ export function App() {
         onOpenDepartment={handleOpenDepartment}
         health={health}
       />
-
-      {/* Saved Reports Slide-Over */}
-      {savedOpen && (
-        <div className="fixed inset-0 z-50 flex">
-          <div className="flex-1 bg-black/30" onClick={() => setSavedOpen(false)} />
-          <div className="w-full max-w-md bg-parchment border-l border-borderwarm shadow-2xl flex flex-col">
-            <div className="px-5 py-4 bg-civic-900 text-white flex items-center justify-between">
-              <h3 className="font-serif text-lg font-semibold">Saved Pre-Scrutiny Files</h3>
-              <button onClick={() => setSavedOpen(false)} className="p-1 hover:bg-civic-700 rounded">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="flex-1 overflow-y-auto p-4 space-y-3">
-              {savedReports.map((r) => (
-                <button
-                  key={r.report_id}
-                  onClick={() => openSavedReport(r.report_id)}
-                  className="w-full text-left gov-card p-3.5 hover:border-civic-700 transition space-y-1.5"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10.5px] text-muted">{r.report_id}</span>
-                    <StatusBadge status={r.overall_verdict} />
-                  </div>
-                  <p className="font-serif text-base font-semibold text-ink">{r.project_title}</p>
-                  <p className="text-[11px] text-muted truncate">{r.sanctioning_authority}</p>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Project-Isolated RAG AI Assistant Drawer */}
       <RagChatDrawer open={chatOpen} onClose={() => setChatOpen(false)} report={report} />

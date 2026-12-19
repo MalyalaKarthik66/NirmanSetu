@@ -7,10 +7,14 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 BACKEND_DIR = Path(__file__).resolve().parent
 KB_DIR = ROOT_DIR / "hyderabad_rules_kb"
 TEST_INPUTS_DIR = ROOT_DIR / "test_inputs"
-DATA_STORE_DIR = BACKEND_DIR / "data_store"
+DATA_STORE_DIR = Path(os.environ.get("NIRMANSETU_DATA_DIR", str(BACKEND_DIR / "data_store")))
 DATA_STORE_DIR.mkdir(parents=True, exist_ok=True)
 
 GAZETTE_PORTAL_URL = os.environ.get("GAZETTE_PORTAL_URL", "http://127.0.0.1:8001").strip().rstrip("/")
+GAZETTE_PUBLIC_URL = os.environ.get("GAZETTE_PUBLIC_URL", GAZETTE_PORTAL_URL).strip().rstrip("/")
+OPERATOR_KEY = os.environ.get("NIRMANSETU_OPERATOR_KEY", "")
+GAZETTE_WRITE_KEY = os.environ.get("GAZETTE_WRITE_KEY", "")
+ON_RENDER = os.environ.get("RENDER") == "true"
 NIRMANSETU_DB_PATH = Path(
     os.environ.get("NIRMANSETU_DB_PATH", str(DATA_STORE_DIR / "nirmansetu.db"))
 )

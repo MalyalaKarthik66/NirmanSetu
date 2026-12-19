@@ -1,5 +1,5 @@
 # Complete Production-Ready Multi-Container Stack for NirmanSetu
-# Includes: 3 Websites/Portals + Main API + Shared SQLite WAL Volume + Prometheus + Grafana + Loki + Promtail
+# Includes 3 portals, the main API, SQLite, Prometheus, Grafana, and Loki.
 
 services:
   nirmansetu-api:
@@ -11,6 +11,8 @@ services:
       - GEMINI_API_KEY=${GEMINI_API_KEY}
       - NIRMANSETU_DB_PATH=/data/nirmansetu.db
       - GAZETTE_PORTAL_URL=http://telangana-egazette:8001
+      - GAZETTE_PUBLIC_URL=http://localhost:8001
+      - NIRMANSETU_LOKI_HOSTPORT=loki:3100
     volumes:
       - nirmansetu-shared-db:/data
     ports:
@@ -26,6 +28,8 @@ services:
     container_name: telangana-egazette
     environment:
       - NIRMANSETU_DB_PATH=/data/nirmansetu.db
+      - NIRMANSETU_DATA_DIR=/data/gazette
+      - NIRMANSETU_LOKI_HOSTPORT=loki:3100
     volumes:
       - nirmansetu-shared-db:/data
     ports:
@@ -76,17 +80,6 @@ services:
       - "3100:3100"
     restart: unless-stopped
 
-  promtail:
-    image: grafana/promtail:3.1.0
-    container_name: nirmansetu-promtail
-    command: -config.file=/etc/promtail/promtail-config.yml
-    volumes:
-      - ./devops/promtail/promtail-config.yml:/etc/promtail/promtail-config.yml:ro
-      - /var/lib/docker/containers:/var/lib/docker/containers:ro
-    depends_on:
-      - loki
-    restart: unless-stopped
-
   grafana:
     image: grafana/grafana:11.1.0
     container_name: nirmansetu-grafana
@@ -94,6 +87,8 @@ services:
       - GF_SECURITY_ADMIN_USER=admin
       - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-nirmansetu2026}
       - GF_USERS_ALLOW_SIGN_UP=false
+      - PROMETHEUS_HOSTPORT=prometheus:9090
+      - LOKI_HOSTPORT=loki:3100
     volumes:
       - ./devops/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./devops/grafana/dashboards:/var/lib/grafana/dashboards:ro

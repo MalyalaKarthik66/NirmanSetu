@@ -1,6 +1,6 @@
 import type { ChatMessage, ChatSourceCitation, ComplianceReport, OfficerCase, PresetSummary } from './types';
 
-const BASE = '/api';
+import { API_BASE as BASE } from './siteConfig';
 
 export async function fetchHealth() {
   const r = await fetch(`${BASE}/health`);
@@ -73,19 +73,6 @@ export async function evaluateCompliance(payload: any): Promise<ComplianceReport
   return r.json();
 }
 
-export async function fetchSavedReports() {
-  const r = await fetch(`${BASE}/reports`);
-  if (!r.ok) return [];
-  const data = await r.json();
-  return data.reports || [];
-}
-
-export async function fetchReportById(reportId: string): Promise<ComplianceReport> {
-  const r = await fetch(`${BASE}/reports/${reportId}`);
-  if (!r.ok) throw new Error('Report not found');
-  return r.json();
-}
-
 export async function sendRagChat(
   question: string,
   reportId: string | undefined,
@@ -104,15 +91,17 @@ export async function sendRagChat(
   return r.json();
 }
 
-export async function fetchOfficerCases(): Promise<OfficerCase[]> {
-  const r = await fetch(`${BASE}/officer/cases`);
-  if (!r.ok) return [];
+export async function fetchOfficerCases(operatorKey: string): Promise<{ cases: OfficerCase[]; locked: boolean }> {
+  const r = await fetch(`${BASE}/officer/cases`, { headers: { 'X-Operator-Key': operatorKey } });
+  if (r.status === 401) return { cases: [], locked: true };
+  if (!r.ok) throw new Error('Could not load officer cases.');
   const data = await r.json();
-  return data.cases || [];
+  return { cases: data.cases || [], locked: false };
 }
 
 export async function submitOfficerDecision(
   reportId: string,
+  operatorKey: string,
   body: {
     escalation_code: string;
     decision: 'APPROVED_WITH_CONDITIONS' | 'FIELD_INSPECTION_ORDERED' | 'REJECTED';
@@ -122,7 +111,7 @@ export async function submitOfficerDecision(
 ) {
   const r = await fetch(`${BASE}/officer/cases/${reportId}/decision`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-Operator-Key': operatorKey },
     body: JSON.stringify(body),
   });
   if (!r.ok) throw new Error('Failed to record decision');

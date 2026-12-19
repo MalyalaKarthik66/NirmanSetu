@@ -1,3 +1,4 @@
+import { GAZETTE_URL } from '../siteConfig';
 import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
@@ -562,7 +563,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </span>
               </div>
               <a
-                href="http://127.0.0.1:8001/gazette"
+                href={GAZETTE_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="text-[11px] font-bold text-amber-300 hover:underline inline-flex items-center gap-1"

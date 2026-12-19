@@ -261,6 +261,14 @@ def build_official_telangana_go_pdf(
     raw_preview = f"{go_number}|{issue_date}|{len(amendments)}".encode("utf-8")
     digest = hashlib.sha256(raw_preview).hexdigest()[:20].upper()
     for i, p in enumerate(doc):
+        p.insert_textbox(
+            fitz.Rect(m, 28, pw - m, 40),
+            "NIRMANSETU DEMONSTRATION - SIMULATED ORDER",
+            fontsize=7,
+            fontname="hebo",
+            align=fitz.TEXT_ALIGN_CENTER,
+            color=(0.58, 0.17, 0.08),
+        )
         p.insert_text(
             (m, ph - 30),
             f"Telangana State e-Gazette Digital Verification Token: TG-MAUD-{digest}   •   Page {i+1} of {len(doc)}",

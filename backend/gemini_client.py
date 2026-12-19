@@ -128,8 +128,15 @@ def call_gemini(
                     })
                     key_failed_auth_or_quota = True
                     break
-                elif r.status_code in (404, 500, 502, 503, 504):
-                    continue
+                _emit_telemetry({
+                    "operation": operation,
+                    "key_slot": key_slot,
+                    "model": model,
+                    "status": "empty_response" if r.status_code == 200 else "provider_error",
+                    "http_status": r.status_code,
+                    "latency_ms": latency_ms,
+                    "est_tokens": 0,
+                })
             except Exception:
                 latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
                 _emit_telemetry({

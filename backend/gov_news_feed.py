@@ -219,30 +219,28 @@ def get_civic_news_feed(category: str = "ALL") -> Dict[str, Any]:
         for idx, order in enumerate(g_state.get("scraped_orders", [])):
             if order.get("is_baseline"):
                 continue
-            amends = order.get("amendments", [])
+            amends = order.get("mutations", [])
             clause_bits = "; ".join(
-                f"{a.get('parameter_label', a.get('param_key'))} updated from {a.get('previous_value')}{a.get('unit','')} "
+                f"{a.get('rule_clause', a.get('parameter_key'))} updated from {a.get('previous_value')}{a.get('unit','')} "
                 f"to {a.get('amended_value')}{a.get('unit','')}"
                 for a in amends[:3]
             )
             summary = (
-                f"In an Extraordinary Telangana State e-Gazette notification ({order.get('go_number')} dated {order.get('issue_date')}), "
-                f"the Municipal Administration and Urban Development Department notified immediate statutory amendments to "
-                f"Development Control Regulations: {clause_bits}. NirmanSetu's autonomous 2-Layer Gazette compiler has verified "
-                f"the digitally signed Government Order PDF and hot-updated active pre-submission compliance rule cards across "
-                f"GHMC, Cyberabad, Malkajgiri, and HMDA sanctioning authorities effective immediately for all new building plan applications."
+                f"The Regulatory Lab published simulated order {order.get('go_number')} on {order.get('issue_date')}. "
+                f"Extracted changes include {clause_bits or 'no recognized thresholds'}. "
+                "NirmanSetu applies the resulting rule cards to subsequent demo cases."
             )
             items.append({
                 "id": f"NEWS-LIVE-GAZ-{idx + 1}",
                 "category": "Building Rules & G.O.s",
-                "headline": f"[LIVE e-GAZETTE] {order.get('go_number')}: {order.get('subject_title', 'Statutory Building Rules Amendment')}",
+                "headline": f"[LAB DEMO] {order.get('go_number')}: {order.get('subject_title', 'Building Rules Amendment')}",
                 "summary": summary,
                 "word_count": _word_count(summary),
                 "department": "MA&UD e-Gazette Extraordinary Notification",
                 "go_ref": f"{order.get('go_number')} dt. {order.get('issue_date')}",
-                "pdf_url": order.get("pdf_url"),
+                "pdf_url": order.get("full_pdf_url") or order.get("pdf_url"),
                 "published_date": order.get("issue_date", "Today"),
-                "location_tag": "Statewide — Immediate Effect",
+                "location_tag": "NirmanSetu simulation",
                 "image_url": "/gov/hyderabad_urban_corridor.jpg",
                 "impact_takeaway": f"Active pre-scrutiny thresholds updated live via {order.get('go_number')}.",
                 "is_breaking": True,

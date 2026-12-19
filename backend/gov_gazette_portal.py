@@ -6,9 +6,12 @@ so NirmanSetu's Phase-2 Autonomous Web Scraper + 2-Layer Gemini Extractor can sc
 import hashlib
 import json
 from datetime import datetime
+from html import escape
 from pathlib import Path
+import re
+from threading import RLock
 from typing import Any, Dict, List
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel
@@ -17,11 +20,15 @@ from .config import DATA_STORE_DIR
 from .database import db_load_gazette_orders, db_replace_gazette_orders
 from .gov_go_pdf_builder import build_official_telangana_go_pdf
 from .metrics import attach_prometheus_observability
+from .operator_access import require_gazette_writer
+from .structured_logger import log_json_event
 
 GOV_PORTAL_DIR = DATA_STORE_DIR / "gov_gazette_portal"
 GOV_PDF_DIR = GOV_PORTAL_DIR / "pdfs"
 GOV_REGISTRY_FILE = GOV_PORTAL_DIR / "gazette_registry.json"
 GOV_PDF_DIR.mkdir(parents=True, exist_ok=True)
+GOV_SERVICE = "telangana-egazette-portal"
+_registry_lock = RLock()
 
 gov_app = FastAPI(
     title="Government of Telangana — MA&UD Official e-Gazette & BuildNow Orders Repository",
@@ -35,7 +42,7 @@ gov_app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-attach_prometheus_observability(gov_app, service_name="telangana-egazette-portal")
+attach_prometheus_observability(gov_app, service_name=GOV_SERVICE)
 
 
 class GazetteAmendmentRow(BaseModel):
@@ -70,7 +77,7 @@ def _write_go_entry(entry_meta: Dict[str, Any], amendments: List[Dict[str, str]]
         amendments=amendments,
     )
     sha = hashlib.sha256(pdf_bytes).hexdigest()[:16].upper()
-    slug = entry_meta["go_number"].replace(".", "_").replace(" ", "_").replace("/", "_")
+    slug = re.sub(r"[^A-Za-z0-9_-]", "_", entry_meta["go_number"])[:100]
     filename = f"{slug}_{sha[:6]}.pdf"
     (GOV_PDF_DIR / filename).write_bytes(pdf_bytes)
     entry_meta["pdf_filename"] = filename
@@ -236,6 +243,11 @@ def seed_baseline_gazette_orders() -> List[Dict[str, Any]]:
 
 
 def load_gazette_registry() -> List[Dict[str, Any]]:
+    with _registry_lock:
+        return _load_gazette_registry()
+
+
+def _load_gazette_registry() -> List[Dict[str, Any]]:
     data = db_load_gazette_orders()
     if not data and GOV_REGISTRY_FILE.exists():
         try:
@@ -269,8 +281,13 @@ def api_list_orders():
     }
 
 
-@gov_app.post("/api/gov/publish")
+@gov_app.post("/api/gov/publish", dependencies=[Depends(require_gazette_writer)])
 def api_publish_order(req: PublishGazetteOrderRequest):
+    with _registry_lock:
+        return _publish_order(req)
+
+
+def _publish_order(req: PublishGazetteOrderRequest):
     orders = load_gazette_registry()
     entry_meta = {
         "go_id": f"GO-SIM-{len(orders) + 105}",
@@ -291,12 +308,15 @@ def api_publish_order(req: PublishGazetteOrderRequest):
         GOV_REGISTRY_FILE.write_text(json.dumps(orders, indent=2), encoding="utf-8")
     except Exception:
         pass
+    log_json_event(GOV_SERVICE, "gazette_order_published", orders_count=len(orders))
     return {"status": "published", "order": created, "total_orders": len(orders)}
 
 
-@gov_app.post("/api/gov/reset")
+@gov_app.post("/api/gov/reset", dependencies=[Depends(require_gazette_writer)])
 def api_reset_portal():
-    orders = seed_baseline_gazette_orders()
+    with _registry_lock:
+        orders = seed_baseline_gazette_orders()
+    log_json_event(GOV_SERVICE, "gazette_reset", orders_count=len(orders))
     return {"status": "reset_to_baseline", "total_orders": len(orders), "orders": orders}
 
 
@@ -304,7 +324,7 @@ def api_reset_portal():
 def serve_gazette_pdf(filename: str):
     safe_name = Path(filename).name
     p = GOV_PDF_DIR / safe_name
-    if not p.exists():
+    if not p.is_file() or not any(order["pdf_filename"] == safe_name for order in load_gazette_registry()):
         raise HTTPException(status_code=404, detail="Gazette PDF not found")
     return Response(
         content=p.read_bytes(),
@@ -325,7 +345,8 @@ def render_official_gov_portal():
             if not o.get("is_baseline")
             else '<span style="background:#E6F2EA;color:#154D26;border:1px solid #B7D8C2;padding:3px 8px;border-radius:3px;font-size:11px;font-weight:700;white-space:nowrap;display:inline-block;">GAZETTED IN FORCE</span>'
         )
-        clauses = ", ".join([f"{a['rule_clause']} ({a['amended_value']}{a.get('unit','')})" for a in o.get("amendments", [])])
+        clauses = escape(", ".join(f"{a['rule_clause']} ({a['amended_value']}{a.get('unit','')})" for a in o.get("amendments", [])))
+        o = {key: escape(value) if isinstance(value, str) else value for key, value in o.items()}
         rows_html.append(
             f"""
             <tr class="gazette-row" data-go-id="{o['go_id']}" data-go-number="{o['go_number']}" data-issue-date="{o['issue_date']}" data-sha256="{o['sha256']}" data-is-baseline="{str(o.get('is_baseline', True)).lower()}">
@@ -344,7 +365,7 @@ def render_official_gov_portal():
               </td>
               <td style="padding:12px 14px;border-bottom:1px solid #D9DFE7;text-align:right;white-space:nowrap;">
                 <a class="gazette-pdf-link" href="{o['pdf_url']}" target="_blank" style="display:inline-block;background:#0B3B66;color:#FFFFFF;text-decoration:none;padding:7px 13px;border-radius:4px;font-size:12px;font-weight:600;">
-                  View Official G.O. PDF &rarr;
+                  View Demo PDF &rarr;
                 </a>
               </td>
             </tr>
@@ -377,8 +398,8 @@ def render_official_gov_portal():
 <body>
   <div class="tricolour"></div>
   <div class="top-strip">
-    <span>GOVERNMENT OF TELANGANA • తెలంగాణ ప్రభుత్వం • OFFICIAL STATE e-GAZETTE REPOSITORY</span>
-    <span> Directorate of Printing, Stationery &amp; Municipal Administration (MA&amp;UD) • BuildNow Feed</span>
+    <span>NIRMANSETU PROJECT DEMO • SIMULATED TELANGANA e-GAZETTE</span>
+    <span>Educational demonstration</span>
   </div>
   <header class="mast">
     <div style="display:flex;align-items:center;gap:15px;">
@@ -404,9 +425,9 @@ def render_official_gov_portal():
   <main class="container">
     <div class="notice-box">
       <div>
-        <strong style="color:#0B2E59;font-size:13.5px;">Official Machine-Readable &amp; Signed PDF Gazette Feed</strong>
+        <strong style="color:#0B2E59;font-size:13.5px;">Machine-readable demonstration orders</strong>
         <div style="font-size:12.5px;color:#475569;margin-top:3px;">
-          All Gazette PDFs published below carry Part-I Extraordinary Notification schedules and SHA-256 verification digests for ULB, HMDA, FCDA, and automated DCR scrutiny systems.
+          Sample orders are generated by NirmanSetu to demonstrate how amended planning rules affect case review.
         </div>
       </div>
       <button onclick="window.location.reload()" style="background:#FFFFFF;border:1px solid #94A3B8;padding:7px 14px;border-radius:4px;font-size:12px;font-weight:600;cursor:pointer;color:#0F172A;">
@@ -426,7 +447,7 @@ def render_official_gov_portal():
             <th style="width:185px;">G.O. Number &amp; Date</th>
             <th>Subject, Department &amp; Amended Statutory Clauses</th>
             <th style="width:190px;">Digital Digest</th>
-            <th style="width:175px;text-align:right;">Official Gazette Copy</th>
+            <th style="width:175px;text-align:right;">Demonstration PDF</th>
           </tr>
         </thead>
         <tbody>
@@ -437,7 +458,7 @@ def render_official_gov_portal():
   </main>
 
   <footer>
-    National Informatics Centre (NIC) Style Sandbox Portal • Municipal Administration &amp; Urban Development Dept, Telangana Secretariat, Hyderabad
+    NirmanSetu • Sreenidhi Institute of Science and Technology project demonstration
   </footer>
 </body>
 </html>"""

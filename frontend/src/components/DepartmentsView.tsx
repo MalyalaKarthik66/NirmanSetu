@@ -1,3 +1,4 @@
+import { GAZETTE_URL } from '../siteConfig';
 import React, { useState } from 'react';
 import {
   ArrowLeft,
@@ -175,7 +176,7 @@ export const DepartmentsView: React.FC<DepartmentsViewProps> = ({
                   Run Pre-Scrutiny Check Now <ArrowRight className="w-3.5 h-3.5" />
                 </button>
                 <a
-                  href="http://127.0.0.1:8001/gazette"
+                  href={GAZETTE_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="btn-outline-civic w-full py-2 px-4 text-xs inline-flex items-center justify-center gap-1.5"

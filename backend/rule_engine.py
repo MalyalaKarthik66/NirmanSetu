@@ -3500,7 +3500,7 @@ def evaluate_application(req: ComplianceEvaluationRequest, preserve_exact_id: bo
         rid = plot.application_id
     else:
         base_id = plot.application_id or f"NS-HYD-{datetime.now().strftime('%Y%m%d')}"
-        rid = f"{base_id}-{uuid.uuid4().hex[:5].upper()}"
+        rid = f"{base_id}-{uuid.uuid4().hex.upper()}"
 
     return ComplianceReport(
         report_id=rid,

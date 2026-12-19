@@ -7,14 +7,8 @@ scrape_configs:
     metrics_path: '/metrics'
     static_configs:
       - targets: ['nirmansetu-api:8000']
-        labels:
-          service: 'nirmansetu-main-api'
-          tier: 'compliance-ai-engine'
 
   - job_name: 'telangana-egazette-portal'
     metrics_path: '/metrics'
     static_configs:
       - targets: ['telangana-egazette:8001']
-        labels:
-          service: 'telangana-egazette-portal'
-          tier: 'official-gazette-source'

@@ -42,17 +42,10 @@ class NirmanSetuMetricsRegistry:
         self._db_ai_writer = writer
 
     def record_http(self, service: str, method: str, path: str, status_code: int, duration_sec: float) -> None:
-        norm_path = path
-        if path.startswith("/api/reports/") and path != "/api/reports":
-            norm_path = "/api/reports/{id}"
-        elif path.startswith("/api/report/"):
-            norm_path = "/api/report/{id}/pdf"
-        elif path.startswith("/gazette/pdfs/"):
-            norm_path = "/gazette/pdfs/{file}"
         with self._lock:
-            self.http_requests_total[(service, method, norm_path, status_code)] += 1
-            self.http_latency_sum_sec[(service, method, norm_path)] += duration_sec
-            self.http_latency_count[(service, method, norm_path)] += 1
+            self.http_requests_total[(service, method, path, status_code)] += 1
+            self.http_latency_sum_sec[(service, method, path)] += duration_sec
+            self.http_latency_count[(service, method, path)] += 1
 
     def record_ai_event(self, event: Dict[str, Any]) -> None:
         op = str(event.get("operation", "inference"))
@@ -76,11 +69,12 @@ class NirmanSetuMetricsRegistry:
         log_json_event(
             "nirmansetu-ai",
             "gemini_api_call",
-            level="WARN" if "failover" in status or "error" in status else "INFO",
+            level="INFO" if status == "success" else "WARN",
             operation=op,
             key_slot=key_slot,
             model=model,
             status=status,
+            http_status=event.get("http_status", 0),
             latency_ms=latency_ms,
             est_tokens=est_tokens,
         )
@@ -98,10 +92,13 @@ class NirmanSetuMetricsRegistry:
         with self._lock:
             self.pdf_extractions_total += 1
 
-    def record_gazette_scrape(self, status: str, active_overrides_count: int) -> None:
+    def record_gazette_scrape(self, status: str, active_overrides_count: Optional[int] = None) -> None:
         with self._lock:
             self.gazette_scrapes_total[status] += 1
-            self.active_gazette_overrides = active_overrides_count
+            if active_overrides_count is not None:
+                self.active_gazette_overrides = active_overrides_count
+        if status == "error":
+            log_json_event("nirmansetu-main-api", "gazette_sync", level="ERROR", status=status)
 
     def summary_json(self) -> Dict[str, Any]:
         keys_count = len(load_gemini_api_keys())
@@ -228,26 +225,34 @@ def attach_prometheus_observability(app: FastAPI, service_name: str) -> None:
 
     @app.middleware("http")
     async def _prom_middleware(request: Request, call_next):
+        if request.url.path == "/metrics":
+            return await call_next(request)
         t0 = time.perf_counter()
-        response = await call_next(request)
-        elapsed = time.perf_counter() - t0
-        if request.url.path != "/metrics":
+        status = 500
+        try:
+            response = await call_next(request)
+            status = response.status_code
+            return response
+        finally:
+            elapsed = time.perf_counter() - t0
+            route = request.scope.get("route")
+            path = getattr(route, "path", "/{unmatched}")
             METRICS.record_http(
                 service=service_name,
                 method=request.method,
-                path=request.url.path,
-                status_code=response.status_code,
+                path=path,
+                status_code=status,
                 duration_sec=elapsed,
             )
             log_json_event(
                 service_name,
                 "http_request",
+                level="ERROR" if status >= 500 else "INFO",
                 method=request.method,
-                path=request.url.path,
-                status_code=response.status_code,
+                path=path,
+                status_code=status,
                 duration_ms=round(elapsed * 1000.0, 2),
             )
-        return response
 
     @app.get("/metrics", response_class=PlainTextResponse, include_in_schema=False)
     def prometheus_metrics():

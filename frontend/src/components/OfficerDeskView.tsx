@@ -9,12 +9,20 @@ export const OfficerDeskView: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [remarksMap, setRemarksMap] = useState<Record<string, string>>({});
   const [savingKey, setSavingKey] = useState<string | null>(null);
+  const [operatorKey, setOperatorKey] = useState('');
+  const [locked, setLocked] = useState(false);
+  const [error, setError] = useState('');
 
   const load = async () => {
     setLoading(true);
+    setError('');
     try {
-      const data = await fetchOfficerCases();
-      setCases(data);
+      const result = await fetchOfficerCases(operatorKey);
+      setCases(result.cases);
+      setLocked(result.locked);
+      if (result.locked && operatorKey) setError('Check the access key and try again.');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not load officer cases.');
     } finally {
       setLoading(false);
     }
@@ -32,13 +40,15 @@ export const OfficerDeskView: React.FC = () => {
     const key = `${reportId}:${escCode}`;
     setSavingKey(key);
     try {
-      await submitOfficerDecision(reportId, {
+      await submitOfficerDecision(reportId, operatorKey, {
         escalation_code: escCode,
         decision,
         officer_name: 'Sri R. Venkateshwarlu, ACP (Town Planning)',
         remarks: remarksMap[key] || `Recorded ${decision.replace(/_/g, ' ')} after statutory evidence review.`,
       });
       await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not record decision.');
     } finally {
       setSavingKey(null);
     }
@@ -59,7 +69,23 @@ export const OfficerDeskView: React.FC = () => {
         </button>
       </div>
 
-      {cases.length === 0 ? (
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+      {locked ? (
+        <form className="gov-card p-5 flex flex-wrap items-end gap-3" onSubmit={(event) => { event.preventDefault(); void load(); }}>
+          <label className="text-sm font-semibold">
+            Officer desk access key
+            <input
+              className="gov-input block mt-1"
+              type="password"
+              autoComplete="off"
+              value={operatorKey}
+              onChange={(event) => setOperatorKey(event.target.value)}
+              required
+            />
+          </label>
+          <button type="submit" className="btn-outline-civic px-4 py-2 text-sm" disabled={loading}>Open queue</button>
+        </form>
+      ) : cases.length === 0 && !loading && !error ? (
         <div className="gov-card p-8 text-center text-sm text-muted">
           No escalated officer review cases found. Run preset <strong>10 • Khajaguda Data Center</strong> to generate an escalated dossier.
         </div>
