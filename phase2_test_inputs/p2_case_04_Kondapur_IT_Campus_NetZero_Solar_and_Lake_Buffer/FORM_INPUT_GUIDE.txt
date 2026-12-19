@@ -1,19 +1,8 @@
-NIRAMSETU PHASE 2 LIVE GAZETTE WORKFLOW CASE: P2-04 • Kondapur Kunta-Edge IT Campus (HYDRAA Buffer & Rooftop Solar PV)
+NIRMANSETU PHASE 2 LIVE GAZETTE WORKFLOW CASE: P2-04 • Kondapur Kunta-Edge IT Campus (HYDRAA Buffer & Rooftop Solar PV)
 Folder: phase2_test_inputs/p2_case_04_Kondapur_IT_Campus_NetZero_Solar_and_Lake_Buffer
+Geo-Satellite Coordinates (WGS84): 17.463120 N, 78.357840 E
 Before Gazette Amendment Verdict: READY_FOR_SUBMISSION (100% PASS)
 After Gazette Amendment Verdict:  REJECTED_PRE_SCRUTINY (FAIL citing new Gazette G.O.!)
 Target Matrix Amendments in Regulatory Lab: lake_below_10ha_buffer_m: 9.0m -> 15.0m, rooftop_solar_min_kwp_per_1000sqm_bua: 5.0kWp -> 10.0kWp
 
-WHY IT FLIPS:
-Abutting a <10 Ha Kunta with 10.0m buffer (>=9.0m baseline) & 21.0m FTL-to-wall (>=9m+10m=19m), and 75 kWp Rooftop Solar PV (6.25 kWp/1000 sq.m >= 5.0 kWp G.O.101 baseline = 60 kWp), this Kondapur IT campus PASSES 100%. When HYDRAA Kunta Buffer expands to 15.0m (requiring 15m buffer & 25m FTL-to-wall) and Solar Quota rises to 10.0 kWp/1000 (120 kWp), it FAILS!
-
-STEP-BY-STEP DEMO FLOW:
-1. Open Regulatory Lab (http://127.0.0.1:5174/) -> Click '1. Connect & Scrape Telangana e-Gazette'.
-2. Open Official NiramSetu Portal (http://127.0.0.1:5173/) -> '02 Upload PDFs' -> Upload all 5 PDFs from this folder.
-   -> Result: READY FOR SUBMISSION (100% PASS)!
-3. Go back to Regulatory Lab (http://127.0.0.1:5174/) -> Edit (lake_below_10ha_buffer_m: 9.0m -> 15.0m, rooftop_solar_min_kwp_per_1000sqm_bua: 5.0kWp -> 10.0kWp) or click 'Stage Recommended Matrix Edits'
-   -> Click '2. Publish Official G.O. & Sync Gazette'.
-4. Optional: Open Telangana e-Gazette Government Website (http://127.0.0.1:8001/gazette) and inspect the newly published official signed G.O. PDF!
-5. Return to NiramSetu (http://127.0.0.1:5173/) -> Upload/Run the EXACT SAME 5 PDFs again.
-   -> Result: REJECTED PRE SCRUTINY — explicitly marked 'RECENTLY UPDATED VIA e-GAZETTE' with link to the new G.O. PDF!
-6. Click '3. Stop Lab & Reset All Rules' in Regulatory Lab to restore baseline.
+PDF FORMAT: 5 Authentic 8-Page Government Submission PDFs (40 pages total per folder).

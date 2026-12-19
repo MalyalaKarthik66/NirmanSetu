@@ -16,6 +16,8 @@
     "jurisdiction_boundary_ambiguous": false,
     "survey_no": "TS No. 12, Blk 2",
     "plot_no": "Plot 8-2-120",
+    "latitude": 17.41384,
+    "longitude": 78.43972,
     "master_plan_zone": "CORE_COMMERCIAL",
     "in_erstwhile_mch_core": true,
     "in_orrgc_1km_belt": false,

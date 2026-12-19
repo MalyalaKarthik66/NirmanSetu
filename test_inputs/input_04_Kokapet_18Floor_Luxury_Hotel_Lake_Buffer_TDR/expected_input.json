@@ -16,6 +16,8 @@
     "jurisdiction_boundary_ambiguous": false,
     "survey_no": "Sy.No. 88/1",
     "plot_no": "Plot A-4",
+    "latitude": 17.39245,
+    "longitude": 78.33421,
     "master_plan_zone": "MULTIPLE_USE",
     "in_erstwhile_mch_core": false,
     "in_orrgc_1km_belt": true,

@@ -16,6 +16,8 @@
     "jurisdiction_boundary_ambiguous": false,
     "survey_no": "Sy.No. 312/AA",
     "plot_no": "Farm Plot 5",
+    "latitude": 17.39852,
+    "longitude": 78.23421,
     "master_plan_zone": "BIO_CONSERVATION_GO111",
     "in_erstwhile_mch_core": false,
     "in_orrgc_1km_belt": false,

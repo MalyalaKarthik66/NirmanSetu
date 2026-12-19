@@ -1,9 +1,12 @@
-NIRAMSETU PHASE 1 TEST CASE: 05 • Raidurg 28-Flr Podium — PASS
+NIRMANSETU PHASE 1 TEST CASE: 05 • Raidurg 28-Flr Podium — PASS
 Folder: test_inputs/input_05_Raidurg_28Floor_Podium_Skyscraper_Compliant
+Geo-Satellite Coordinates (WGS84): 17.433420 N, 78.381840 E
 Scenario: Memo 15579 (3m Tower) + G.O.65 (Length>40m OK) + G.O.95 5% TDR Met
 Expected Verdict: READY_FOR_SUBMISSION
 
-HOW TO TEST MANUALLY IN CHROME:
-1. Open http://127.0.0.1:5173/ -> Click '02 Upload PDFs'
+PDF FORMAT: 5 Authentic 8-Page Government Submission PDFs (40 pages total per folder).
+
+HOW TO TEST MANUALLY:
+1. Open http://127.0.0.1:5173/ -> Services -> Pre-Submission Building Plan Verification
 2. Select and upload ALL 5 PDF files in this folder.
-3. Click 'Run Deterministic Compliance Audit'.
+3. Click 'Verify Plan & Generate Compliance Report'.

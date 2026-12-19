@@ -1,19 +1,8 @@
-NIRAMSETU PHASE 2 LIVE GAZETTE WORKFLOW CASE: P2-02 • Nanakramguda 16-Floor Office Tower (Mandatory TDR & Parking %)
+NIRMANSETU PHASE 2 LIVE GAZETTE WORKFLOW CASE: P2-02 • Nanakramguda 16-Floor Office Tower (Mandatory TDR & Parking %)
 Folder: phase2_test_inputs/p2_case_02_Financial_District_16Floor_Office_TDR_and_Parking
+Geo-Satellite Coordinates (WGS84): 17.416540 N, 78.342630 E
 Before Gazette Amendment Verdict: READY_FOR_SUBMISSION (100% PASS)
 After Gazette Amendment Verdict:  REJECTED_PRE_SCRUTINY (FAIL citing new Gazette G.O.!)
 Target Matrix Amendments in Regulatory Lab: tdr_floors_11_to_20_pct: 3.0% -> 6.0%, cure_commercial_office_hotel_parking_pct: 40.0% -> 45.0%
 
-WHY IT FLIPS:
-With 165 sq.m upfront TDR submitted (vs 118.13 sq.m required at 3%) and 9,000 sq.m parking (42.86% vs 40% CURE commercial norm), this 16-floor Financial District tower 100% PASSES today. Amending Floors 11-20 TDR to 6% (236.25 sq.m upfront needed) and Commercial Parking to 45% (9,450 sq.m needed) flips it to REJECTED!
-
-STEP-BY-STEP DEMO FLOW:
-1. Open Regulatory Lab (http://127.0.0.1:5174/) -> Click '1. Connect & Scrape Telangana e-Gazette'.
-2. Open Official NiramSetu Portal (http://127.0.0.1:5173/) -> '02 Upload PDFs' -> Upload all 5 PDFs from this folder.
-   -> Result: READY FOR SUBMISSION (100% PASS)!
-3. Go back to Regulatory Lab (http://127.0.0.1:5174/) -> Edit (tdr_floors_11_to_20_pct: 3.0% -> 6.0%, cure_commercial_office_hotel_parking_pct: 40.0% -> 45.0%) or click 'Stage Recommended Matrix Edits'
-   -> Click '2. Publish Official G.O. & Sync Gazette'.
-4. Optional: Open Telangana e-Gazette Government Website (http://127.0.0.1:8001/gazette) and inspect the newly published official signed G.O. PDF!
-5. Return to NiramSetu (http://127.0.0.1:5173/) -> Upload/Run the EXACT SAME 5 PDFs again.
-   -> Result: REJECTED PRE SCRUTINY — explicitly marked 'RECENTLY UPDATED VIA e-GAZETTE' with link to the new G.O. PDF!
-6. Click '3. Stop Lab & Reset All Rules' in Regulatory Lab to restore baseline.
+PDF FORMAT: 5 Authentic 8-Page Government Submission PDFs (40 pages total per folder).

@@ -1,19 +1,8 @@
-NIRAMSETU PHASE 2 LIVE GAZETTE WORKFLOW CASE: P2-03 • Kukatpally S+4 Commercial Complex (Table-III(C), Cool Roof & RWH)
+NIRMANSETU PHASE 2 LIVE GAZETTE WORKFLOW CASE: P2-03 • Kukatpally S+4 Commercial Complex (Table-III(C), Cool Roof & RWH)
 Folder: phase2_test_inputs/p2_case_03_Kukatpally_Commercial_Setback_CoolRoof_and_RWH
+Geo-Satellite Coordinates (WGS84): 17.487520 N, 78.407140 E
 Before Gazette Amendment Verdict: READY_FOR_SUBMISSION (100% PASS)
 After Gazette Amendment Verdict:  REJECTED_PRE_SCRUTINY (FAIL citing new Gazette G.O.!)
 Target Matrix Amendments in Regulatory Lab: comm_side_setback_500_to_1000_sqm_m: 2.0m -> 3.0m, cool_roof_min_sri: 90.0SRI -> 96.0SRI, rwh_pit_cum_per_100sqm_roof: 6.0m3 -> 9.0m3
 
-WHY IT FLIPS:
-On a 650 sq.m Kukatpally commercial plot, 2.2m side setbacks (>=2.0m G.O.145/2024), Cool Roof SRI 92 (>=90), and 24.0 m3 RWH pit (>=22.8 m3 @ 6 m3/100 sq.m) 100% PASS today. Tightening Commercial Side Setback to 3.0m, Cool Roof SRI to 96, or RWH to 9.0 m3/100 sq.m (34.2 m3) triggers immediate rejection!
-
-STEP-BY-STEP DEMO FLOW:
-1. Open Regulatory Lab (http://127.0.0.1:5174/) -> Click '1. Connect & Scrape Telangana e-Gazette'.
-2. Open Official NiramSetu Portal (http://127.0.0.1:5173/) -> '02 Upload PDFs' -> Upload all 5 PDFs from this folder.
-   -> Result: READY FOR SUBMISSION (100% PASS)!
-3. Go back to Regulatory Lab (http://127.0.0.1:5174/) -> Edit (comm_side_setback_500_to_1000_sqm_m: 2.0m -> 3.0m, cool_roof_min_sri: 90.0SRI -> 96.0SRI, rwh_pit_cum_per_100sqm_roof: 6.0m3 -> 9.0m3) or click 'Stage Recommended Matrix Edits'
-   -> Click '2. Publish Official G.O. & Sync Gazette'.
-4. Optional: Open Telangana e-Gazette Government Website (http://127.0.0.1:8001/gazette) and inspect the newly published official signed G.O. PDF!
-5. Return to NiramSetu (http://127.0.0.1:5173/) -> Upload/Run the EXACT SAME 5 PDFs again.
-   -> Result: REJECTED PRE SCRUTINY — explicitly marked 'RECENTLY UPDATED VIA e-GAZETTE' with link to the new G.O. PDF!
-6. Click '3. Stop Lab & Reset All Rules' in Regulatory Lab to restore baseline.
+PDF FORMAT: 5 Authentic 8-Page Government Submission PDFs (40 pages total per folder).

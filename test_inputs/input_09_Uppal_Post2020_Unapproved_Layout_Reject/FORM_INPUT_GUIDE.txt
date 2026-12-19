@@ -1,9 +1,12 @@
-NIRAMSETU PHASE 1 TEST CASE: 09 • Uppal Post-2020 LRS — Reject
+NIRMANSETU PHASE 1 TEST CASE: 09 • Uppal Post-2020 LRS — Reject
 Folder: test_inputs/input_09_Uppal_Post2020_Unapproved_Layout_Reject
+Geo-Satellite Coordinates (WGS84): 17.401840 N, 78.560230 E
 Scenario: Unapproved Layout Deed After 26-08-2020 Cut-Off (G.O.Ms.No.131/2020)
 Expected Verdict: REJECTED_PRE_SCRUTINY
 
-HOW TO TEST MANUALLY IN CHROME:
-1. Open http://127.0.0.1:5173/ -> Click '02 Upload PDFs'
+PDF FORMAT: 5 Authentic 8-Page Government Submission PDFs (40 pages total per folder).
+
+HOW TO TEST MANUALLY:
+1. Open http://127.0.0.1:5173/ -> Services -> Pre-Submission Building Plan Verification
 2. Select and upload ALL 5 PDF files in this folder.
-3. Click 'Run Deterministic Compliance Audit'.
+3. Click 'Verify Plan & Generate Compliance Report'.

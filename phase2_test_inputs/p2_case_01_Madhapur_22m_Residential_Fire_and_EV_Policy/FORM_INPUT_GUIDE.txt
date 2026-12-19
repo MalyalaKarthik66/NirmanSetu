@@ -1,19 +1,8 @@
-NIRAMSETU PHASE 2 LIVE GAZETTE WORKFLOW CASE: P2-01 • Madhapur 22.5m Residential Apartment (Fire NOC & EV Quota)
+NIRMANSETU PHASE 2 LIVE GAZETTE WORKFLOW CASE: P2-01 • Madhapur 22.5m Residential Apartment (Fire NOC & EV Quota)
 Folder: phase2_test_inputs/p2_case_01_Madhapur_22m_Residential_Fire_and_EV_Policy
+Geo-Satellite Coordinates (WGS84): 17.448340 N, 78.391520 E
 Before Gazette Amendment Verdict: READY_FOR_SUBMISSION (100% PASS)
 After Gazette Amendment Verdict:  REJECTED_PRE_SCRUTINY (FAIL citing new Gazette G.O.!)
 Target Matrix Amendments in Regulatory Lab: res_fire_noc_min_height_m: 24.0m -> 21.0m, ev_fast_charging_bays_min_pct: 5.0% -> 15.0%
 
-WHY IT FLIPS:
-At 22.5m total height and 8.0% EV charging bays, this Madhapur apartment PASSES baseline rules (22.5m < 24.0m Oct-2026 Fire NOC threshold; 8.0% >= 5.0% G.O.102 EV quota). When the Gazette amends Residential Fire NOC to 21.0m and EV Bays to 15.0%, it FAILS both checks!
-
-STEP-BY-STEP DEMO FLOW:
-1. Open Regulatory Lab (http://127.0.0.1:5174/) -> Click '1. Connect & Scrape Telangana e-Gazette'.
-2. Open Official NiramSetu Portal (http://127.0.0.1:5173/) -> '02 Upload PDFs' -> Upload all 5 PDFs from this folder.
-   -> Result: READY FOR SUBMISSION (100% PASS)!
-3. Go back to Regulatory Lab (http://127.0.0.1:5174/) -> Edit (res_fire_noc_min_height_m: 24.0m -> 21.0m, ev_fast_charging_bays_min_pct: 5.0% -> 15.0%) or click 'Stage Recommended Matrix Edits'
-   -> Click '2. Publish Official G.O. & Sync Gazette'.
-4. Optional: Open Telangana e-Gazette Government Website (http://127.0.0.1:8001/gazette) and inspect the newly published official signed G.O. PDF!
-5. Return to NiramSetu (http://127.0.0.1:5173/) -> Upload/Run the EXACT SAME 5 PDFs again.
-   -> Result: REJECTED PRE SCRUTINY — explicitly marked 'RECENTLY UPDATED VIA e-GAZETTE' with link to the new G.O. PDF!
-6. Click '3. Stop Lab & Reset All Rules' in Regulatory Lab to restore baseline.
+PDF FORMAT: 5 Authentic 8-Page Government Submission PDFs (40 pages total per folder).

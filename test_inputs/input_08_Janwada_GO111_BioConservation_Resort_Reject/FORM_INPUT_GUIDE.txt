@@ -1,9 +1,12 @@
-NIRAMSETU PHASE 1 TEST CASE: 08 • Janwada G.O.111 — Hard Ban
+NIRMANSETU PHASE 1 TEST CASE: 08 • Janwada G.O.111 — Hard Ban
 Folder: test_inputs/input_08_Janwada_GO111_BioConservation_Resort_Reject
+Geo-Satellite Coordinates (WGS84): 17.398520 N, 78.234210 E
 Scenario: Osmansagar Catchment (84 Villages) — Resort Prohibited, FSI ≤ 0.50
 Expected Verdict: REJECTED_PRE_SCRUTINY
 
-HOW TO TEST MANUALLY IN CHROME:
-1. Open http://127.0.0.1:5173/ -> Click '02 Upload PDFs'
+PDF FORMAT: 5 Authentic 8-Page Government Submission PDFs (40 pages total per folder).
+
+HOW TO TEST MANUALLY:
+1. Open http://127.0.0.1:5173/ -> Services -> Pre-Submission Building Plan Verification
 2. Select and upload ALL 5 PDF files in this folder.
-3. Click 'Run Deterministic Compliance Audit'.
+3. Click 'Verify Plan & Generate Compliance Report'.

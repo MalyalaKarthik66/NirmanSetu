@@ -16,6 +16,8 @@
     "jurisdiction_boundary_ambiguous": false,
     "survey_no": "Sy.No. 48/B",
     "plot_no": "H.No. 10-3-48/B",
+    "latitude": 17.44841,
+    "longitude": 78.50824,
     "master_plan_zone": "CORE_RESIDENTIAL",
     "in_erstwhile_mch_core": true,
     "in_orrgc_1km_belt": false,
