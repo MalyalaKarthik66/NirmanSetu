@@ -17,6 +17,54 @@ export const GovFooter: React.FC<GovFooterProps> = ({ onNavigate, onOpenDepartme
 
   return (
     <footer className="bg-[#10231A] text-white border-t-4 border-amber-600 mt-14">
+      {/* Horizontal Scrolling Government Boards & Allied Real Estate Authority Logos Ribbon */}
+      <div className="bg-[#FAF8F1] border-b border-borderwarm py-3.5 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-2 flex items-center justify-between">
+          <p className="text-[10.5px] font-bold uppercase tracking-widest text-civic-800">
+            Associated Telangana Government Boards, Urban Authorities &amp; Statutory Registries
+          </p>
+          <span className="text-[10px] text-muted hidden sm:inline">Hover to pause</span>
+        </div>
+        <div className="overflow-hidden">
+          <div className="gov-logo-marquee-track items-center gap-4">
+            {[0, 1].map((dup) => (
+              <div key={dup} className="flex items-center gap-4 pr-4">
+                {[
+                  { code: 'MA&UD', name: 'Municipal Admin & Urban Dev.', slug: 'maud', accent: 'bg-civic-800' },
+                  { code: 'GHMC', name: 'Greater Hyderabad Corp.', slug: 'ghmc-cure', accent: 'bg-emerald-700' },
+                  { code: 'CMC', name: 'Cyberabad Municipal Corp.', slug: 'ghmc-cure', accent: 'bg-blue-700' },
+                  { code: 'MMC', name: 'Malkajgiri Municipal Corp.', slug: 'ghmc-cure', accent: 'bg-amber-600' },
+                  { code: 'HMDA', name: 'Metro Dev. Authority', slug: 'hmda', accent: 'bg-purple-700' },
+                  { code: 'DTCP', name: 'Town & Country Planning', slug: 'dtcp', accent: 'bg-teal-700' },
+                  { code: 'HYDRAA', name: 'Lake & Asset Protection', slug: 'hydraa', accent: 'bg-sky-700' },
+                  { code: 'TG-RERA', name: 'Real Estate Authority', slug: 'rera', accent: 'bg-rose-700' },
+                  { code: 'IGRS', name: 'Registration & Stamps', slug: 'igrs', accent: 'bg-amber-700' },
+                  { code: 'BHU BHARATI', name: 'Revenue Land Records', slug: 'revenue', accent: 'bg-green-800' },
+                  { code: 'TGFD', name: 'Fire & Disaster Response', slug: 'fire', accent: 'bg-red-700' },
+                  { code: 'TGPCB', name: 'Pollution Control Board', slug: 'environment', accent: 'bg-lime-800' },
+                  { code: 'TGREDCO', name: 'Renewable Energy & Solar', slug: 'energy', accent: 'bg-cyan-700' },
+                  { code: 'BUILDNOW', name: 'Unified Building Permits', slug: 'maud', accent: 'bg-civic-900' },
+                ].map((board) => (
+                  <button
+                    key={`${dup}-${board.code}`}
+                    type="button"
+                    onClick={() => onOpenDepartment(board.slug)}
+                    className="shrink-0 bg-white border border-borderwarm hover:border-civic-800 rounded-xl px-3.5 py-2 flex items-center gap-2.5 shadow-sm transition group"
+                  >
+                    <span className={`px-2 py-1 rounded-md text-[10px] font-mono font-bold text-white ${board.accent}`}>
+                      {board.code}
+                    </span>
+                    <span className="text-[11px] font-bold text-civic-900 group-hover:text-amber-700 whitespace-nowrap">
+                      {board.name}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Main 4-Column Telangana State Portal Footer Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-11 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         {/* Column 1 — Directory Links */}

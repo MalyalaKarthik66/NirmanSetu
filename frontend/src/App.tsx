@@ -8,12 +8,14 @@ import { DepartmentsView } from './components/DepartmentsView';
 import { GovFooter } from './components/GovFooter';
 import { GovHeader, type PortalRoute } from './components/GovHeader';
 import { HomeView } from './components/HomeView';
+import { LocalityConstraintMapView } from './components/LocalityConstraintMapView';
 import { NewsFeedView } from './components/NewsFeedView';
 import { OfficerDeskView } from './components/OfficerDeskView';
 import { RagChatDrawer } from './components/RagChatDrawer';
 import { ReportView } from './components/ReportView';
 import { ServicesHubView } from './components/ServicesHubView';
 import { StatusBadge } from './components/StatusBadge';
+import { TelanganaJurisdictionMapView } from './components/TelanganaJurisdictionMapView';
 import { UploadVerifyView } from './components/UploadVerifyView';
 import { TELANGANA_DEPARTMENTS } from './data/govDepartmentsData';
 import type { ComplianceReport, ProvenanceField } from './types';
@@ -134,6 +136,8 @@ const ROUTE_LABELS: Record<PortalRoute, string> = {
   REPORT: 'Statutory Compliance Audit Report',
   OFFICER: 'Town Planning Officer Escalation Desk',
   NEWS: 'Daily Construction & G.O. News Feed',
+  MAP_TELANGANA: 'Telangana District & Municipality GIS Map',
+  MAP_LOCALITY: 'Local Site Constraints Map (GPS)',
   CONTACTS: 'Contacts & Citizen Helplines',
 };
 
@@ -262,7 +266,11 @@ export function App() {
                 Home
               </button>
               <ChevronRight className="w-3.5 h-3.5" />
-              {(route === 'UPLOAD' || route === 'REPORT' || route === 'OFFICER') && (
+              {(route === 'UPLOAD' ||
+                route === 'REPORT' ||
+                route === 'OFFICER' ||
+                route === 'MAP_TELANGANA' ||
+                route === 'MAP_LOCALITY') && (
                 <>
                   <button
                     type="button"
@@ -366,6 +374,8 @@ export function App() {
         )}
         {route === 'OFFICER' && <OfficerDeskView />}
         {route === 'NEWS' && <NewsFeedView onNavigate={handleNavigate} />}
+        {route === 'MAP_TELANGANA' && <TelanganaJurisdictionMapView />}
+        {route === 'MAP_LOCALITY' && <LocalityConstraintMapView />}
         {route === 'CONTACTS' && <ContactsGovView />}
       </main>
 

@@ -27,6 +27,8 @@ export type PortalRoute =
   | 'REPORT'
   | 'OFFICER'
   | 'NEWS'
+  | 'MAP_TELANGANA'
+  | 'MAP_LOCALITY'
   | 'CONTACTS';
 
 interface GovHeaderProps {
@@ -62,7 +64,13 @@ export const GovHeader: React.FC<GovHeaderProps> = ({
   const urbanDepts = TELANGANA_DEPARTMENTS.filter((d) => d.group === 'Urban, Municipal & Land Administration');
   const alliedDepts = TELANGANA_DEPARTMENTS.filter((d) => d.group === 'NOC, Finance, Infrastructure & Allied Departments');
 
-  const isServiceActive = route === 'SERVICES' || route === 'UPLOAD' || route === 'REPORT' || route === 'OFFICER';
+  const isServiceActive =
+    route === 'SERVICES' ||
+    route === 'UPLOAD' ||
+    route === 'REPORT' ||
+    route === 'OFFICER' ||
+    route === 'MAP_TELANGANA' ||
+    route === 'MAP_LOCALITY';
   const isDeptActive = route === 'DEPARTMENTS' || route === 'DEPARTMENT_DETAIL';
 
   return (
@@ -493,24 +501,50 @@ export const GovHeader: React.FC<GovHeaderProps> = ({
                 type="button"
                 onClick={() => {
                   setOpenMenu(null);
-                  onNavigate('SERVICES');
+                  onNavigate('MAP_TELANGANA');
                 }}
-                className="w-full text-left p-3 rounded-xl border border-dashed border-gray-300 bg-gray-50/80 hover:bg-gray-100 flex items-start gap-3.5 transition"
+                className="w-full text-left p-3 rounded-xl border border-gray-200 hover:border-civic-700 hover:bg-civic-50/70 flex items-start gap-3.5 transition"
               >
-                <div className="w-10 h-10 rounded-lg bg-civic-700/80 text-white flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-civic-700 text-white flex items-center justify-center shrink-0">
                   <Map className="w-5 h-5" />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-gray-800">
-                      3. GIS Cadastral, Master Plan &amp; Lake Buffer Map Explorer
+                    <span className="text-sm font-bold text-civic-900">
+                      3. Telangana District &amp; CURE Municipality GIS Map
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-gray-200 text-gray-700">
-                      SCHEDULED MODULE
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900">
+                      LIVE GIS
                     </span>
                   </div>
-                  <p className="text-xs text-gray-500 mt-0.5">
-                    Interactive parcel GIS overlay for Master Plan zoning, road-widening corridors, and HYDRAA FTL contours.
+                  <p className="text-xs text-gray-600 mt-0.5">
+                    District borders, zoom-aware GHMC / Cyberabad / Malkajgiri divisions &amp; notified lake FTL buffer polygons.
+                  </p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setOpenMenu(null);
+                  onNavigate('MAP_LOCALITY');
+                }}
+                className="w-full text-left p-3 rounded-xl border border-gray-200 hover:border-amber-600 hover:bg-amber-50/50 flex items-start gap-3.5 transition"
+              >
+                <div className="w-10 h-10 rounded-lg bg-sky-700 text-white flex items-center justify-center shrink-0">
+                  <Globe className="w-5 h-5" />
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-bold text-civic-900">
+                      4. Local Site Constraint Map (Lakes, Highways &amp; Malls)
+                    </span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">
+                      LIVE GPS
+                    </span>
+                  </div>
+                  <p className="text-xs text-gray-600 mt-0.5">
+                    L.B. Nagar &amp; Hyderabad localities — click blue lakes, red highways, or amber malls for no-build rules.
                   </p>
                 </div>
               </button>
@@ -585,9 +619,11 @@ export const GovHeader: React.FC<GovHeaderProps> = ({
               { id: 'HOME' as PortalRoute, label: 'Home' },
               { id: 'ABOUT' as PortalRoute, label: 'About MA&UD & NirmanSetu' },
               { id: 'DEPARTMENTS' as PortalRoute, label: 'Departments (18 Wings)' },
-              { id: 'SERVICES' as PortalRoute, label: 'Citizen Online Services' },
-              { id: 'UPLOAD' as PortalRoute, label: '↳ Pre-Submission Plan Verification' },
-              { id: 'NEWS' as PortalRoute, label: '↳ Daily Construction & G.O. News Feed' },
+              { id: 'SERVICES' as PortalRoute, label: 'Citizen Online Services (4)' },
+              { id: 'UPLOAD' as PortalRoute, label: '↳ 01. Pre-Submission Plan Verification' },
+              { id: 'NEWS' as PortalRoute, label: '↳ 02. Daily Construction & G.O. News Feed' },
+              { id: 'MAP_TELANGANA' as PortalRoute, label: '↳ 03. Telangana District & Municipality GIS Map' },
+              { id: 'MAP_LOCALITY' as PortalRoute, label: '↳ 04. Local Site Constraints Map (GPS)' },
               { id: 'OFFICER' as PortalRoute, label: '↳ Town Planning Officer Desk' },
               { id: 'CONTACTS' as PortalRoute, label: 'Contacts & Helplines' },
             ].map((item) => (
@@ -609,29 +645,43 @@ export const GovHeader: React.FC<GovHeaderProps> = ({
         )}
       </div>
 
-      {/* Row 3: Official Gazette & Circulars Live Ticker Bar */}
+      {/* Row 3: Smooth Auto-Scrolling Official Updates Marquee Bar */}
       <div className="bg-[#EBF2EC] border-b border-[#CBDACA] text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center gap-3 overflow-hidden">
           <button
             type="button"
             onClick={() => onNavigate('NEWS')}
-            className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-civic-800 text-white text-[10.5px] font-bold uppercase tracking-wider hover:bg-civic-700"
+            className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-civic-800 text-white text-[10.5px] font-bold uppercase tracking-wider hover:bg-civic-700 z-10"
           >
             <Radio className="w-3 h-3 text-amber-400 animate-pulse" />
-            Latest G.O.s
+            Live Updates
           </button>
-          <div className="flex-1 overflow-x-auto no-scrollbar whitespace-nowrap text-[11.5px] font-medium text-civic-900 flex items-center gap-6">
-            <button type="button" onClick={() => onNavigate('NEWS')} className="hover:text-amber-700 hover:underline">
-              <strong>G.O.Ms.No. 95 (MA&amp;UD):</strong> Mandatory 10% TDR slabs notified for high-rises above 10 floors across GHMC &amp; HMDA.
-            </button>
-            <span className="text-civic-600">•</span>
-            <button type="button" onClick={() => onNavigate('NEWS')} className="hover:text-amber-700 hover:underline">
-              <strong>TGFD Memo 3455/MSB/2026:</strong> Provisional Fire NOC mandatory above 15m residential &amp; 18m commercial height.
-            </button>
-            <span className="text-civic-600">•</span>
-            <button type="button" onClick={() => onNavigate('NEWS')} className="hover:text-amber-700 hover:underline">
-              <strong>G.O.Ms.No. 99 (HYDRAA):</strong> Strict 30m FTL zero-construction buffer enforced for notified lakes &ge; 10 Ha.
-            </button>
+          <div className="flex-1 overflow-hidden relative">
+            <div className="gov-marquee-track text-[11.5px] font-medium text-civic-900 items-center gap-10">
+              {[0, 1].map((dup) => (
+                <div key={dup} className="flex items-center gap-8 whitespace-nowrap pr-8">
+                  <button type="button" onClick={() => onNavigate('NEWS')} className="hover:text-amber-700 hover:underline">
+                    <strong>G.O.Ms.No. 95 (MA&amp;UD):</strong> Mandatory 10%+ TDR slabs notified for high-rises above 10 floors across GHMC &amp; HMDA.
+                  </button>
+                  <span className="text-amber-600 font-bold">&bull;</span>
+                  <button type="button" onClick={() => onNavigate('MAP_TELANGANA')} className="hover:text-amber-700 hover:underline">
+                    <strong>NEW GIS SERVICE:</strong> Zoom-aware Telangana District, Cyberabad MC, Malkajgiri MC &amp; Lake FTL Buffer Maps now live!
+                  </button>
+                  <span className="text-amber-600 font-bold">&bull;</span>
+                  <button type="button" onClick={() => onNavigate('NEWS')} className="hover:text-amber-700 hover:underline">
+                    <strong>TGFD Memo 3455/MSB/2026:</strong> Provisional Fire NOC mandatory above 15m residential &amp; 18m commercial height.
+                  </button>
+                  <span className="text-amber-600 font-bold">&bull;</span>
+                  <button type="button" onClick={() => onNavigate('MAP_LOCALITY')} className="hover:text-amber-700 hover:underline">
+                    <strong>LOCAL CONSTRAINTS:</strong> Check L.B. Nagar, Gachibowli &amp; Madhapur water-body, highway &amp; mall rules before buying land.
+                  </button>
+                  <span className="text-amber-600 font-bold">&bull;</span>
+                  <button type="button" onClick={() => onNavigate('NEWS')} className="hover:text-amber-700 hover:underline">
+                    <strong>G.O.Ms.No. 99 (HYDRAA):</strong> Strict 30m FTL zero-construction buffer enforced for notified lakes &ge; 10 Ha.
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

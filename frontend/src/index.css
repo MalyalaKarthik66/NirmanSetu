@@ -97,3 +97,32 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+@keyframes nirmansetu-marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.gov-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: nirmansetu-marquee-scroll 34s linear infinite;
+}
+
+.gov-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.gov-logo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: nirmansetu-marquee-scroll 40s linear infinite;
+}
+
+.gov-logo-marquee-track:hover {
+  animation-play-state: paused;
+}
