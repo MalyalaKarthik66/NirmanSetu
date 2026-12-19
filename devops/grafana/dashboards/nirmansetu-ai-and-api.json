@@ -1,0 +1,116 @@
+{
+  "title": "NirmanSetu — AI Key Usage, Failover, API Health & e-Gazette Sync",
+  "uid": "nirmansetu-ai-api-exec",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "tags": ["nirmansetu", "gemini-ai", "prometheus", "telangana-gov"],
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Configured Gemini API Keys (Failover Pool)",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "nirmansetu_gemini_configured_keys_total", "refId": "A" }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Total Automatic Key Failovers",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "nirmansetu_ai_key_failovers_total", "refId": "A" }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Active e-Gazette Rule Overrides",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "nirmansetu_active_gazette_overrides", "refId": "A" }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Total PDF Extractions Completed",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "nirmansetu_pdf_extractions_total", "refId": "A" }]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Gemini AI Invocations by Key Slot & Status",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "sum by (key_slot, status) (rate(nirmansetu_ai_requests_total[5m]))",
+          "legendFormat": "{{key_slot}} - {{status}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Gemini AI Latency Quantiles (p50 / p95 ms)",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "nirmansetu_ai_latency_ms",
+          "legendFormat": "quantile={{quantile}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "HTTP API Request Rate by Service & Status Code",
+      "gridPos": { "x": 0, "y": 12, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "sum by (service, status) (rate(nirmansetu_http_requests_total[5m]))",
+          "legendFormat": "{{service}} [{{status}}]",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "bargauge",
+      "title": "Estimated Gemini Tokens Processed by Key Slot",
+      "gridPos": { "x": 12, "y": 12, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "nirmansetu_ai_tokens_estimated_total",
+          "legendFormat": "{{key_slot}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "bargauge",
+      "title": "Compliance Evaluations by Verdict",
+      "gridPos": { "x": 0, "y": 20, "w": 12, "h": 7 },
+      "targets": [
+        {
+          "expr": "nirmansetu_compliance_evaluations_total",
+          "legendFormat": "{{verdict}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "logs",
+      "title": "Live Loki Structured AI & Gazette Scraper Logs",
+      "datasource": { "type": "loki", "uid": "Loki" },
+      "gridPos": { "x": 12, "y": 20, "w": 12, "h": 7 },
+      "targets": [
+        {
+          "expr": "{service=~\"nirmansetu-.*\"}",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}

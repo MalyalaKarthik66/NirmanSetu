@@ -1,0 +1,20 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'nirmansetu-main-api'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['nirmansetu-api:8000']
+        labels:
+          service: 'nirmansetu-main-api'
+          tier: 'compliance-ai-engine'
+
+  - job_name: 'telangana-egazette-portal'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['telangana-egazette:8001']
+        labels:
+          service: 'telangana-egazette-portal'
+          tier: 'official-gazette-source'
