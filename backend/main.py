@@ -6,7 +6,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pydantic import BaseModel
 
-from .config import DATA_STORE_DIR, GEMINI_API_KEY
+from .config import DATA_STORE_DIR, GAZETTE_PORTAL_URL, GEMINI_API_KEY, load_gemini_api_keys
+from .database import (
+    db_count_reports,
+    db_get_report,
+    db_list_all_reports,
+    db_record_ai_event,
+    db_upsert_report,
+)
 from .extractor import extract_documents_hybrid
 from .gazette_scraper import (
     connect_and_scrape_gazette,
@@ -15,6 +22,8 @@ from .gazette_scraper import (
     load_gazette_state,
     publish_lab_amendments_and_sync,
 )
+from .gemini_client import register_ai_telemetry_hook
+from .metrics import METRICS, attach_prometheus_observability
 from .pdf_dossier import build_compliance_dossier_pdf
 from .gov_news_feed import get_civic_news_feed
 from .phase2_presets import PHASE2_TEST_CASES, list_phase2_case_summaries
@@ -41,22 +50,39 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+METRICS.set_db_ai_writer(db_record_ai_event)
+register_ai_telemetry_hook(METRICS.record_ai_event)
+attach_prometheus_observability(app, service_name="nirmansetu-main-api")
 
 REPORTS_FILE = DATA_STORE_DIR / "reports.json"
 REPORTS_CACHE: Dict[str, ComplianceReport] = {}
 
 
 def _load_store():
+    # Migrate any existing reports.json into SQLite WAL DB and load live cache
+    db_items = db_list_all_reports()
+    if db_items:
+        for v in db_items:
+            try:
+                rep = ComplianceReport(**v)
+                REPORTS_CACHE[rep.report_id] = rep
+            except Exception:
+                pass
+        return
     if REPORTS_FILE.exists():
         try:
             raw = json.loads(REPORTS_FILE.read_text(encoding="utf-8"))
             for k, v in raw.items():
-                REPORTS_CACHE[k] = ComplianceReport(**v)
+                rep = ComplianceReport(**v)
+                REPORTS_CACHE[k] = rep
+                db_upsert_report(rep.model_dump())
         except Exception:
             pass
 
 
-def _save_store():
+def _save_report(rep: ComplianceReport):
+    REPORTS_CACHE[rep.report_id] = rep
+    db_upsert_report(rep.model_dump())
     try:
         serialized = {k: v.model_dump() for k, v in REPORTS_CACHE.items()}
         REPORTS_FILE.write_text(json.dumps(serialized, indent=2), encoding="utf-8")
@@ -69,7 +95,7 @@ _load_store()
 
 def _seed_initial_officer_case():
     """Seed input_10 and input_04 on first start so Saved Cases & Officer Desk immediately showcase real data."""
-    if not REPORTS_CACHE:
+    if db_count_reports() == 0 and not REPORTS_CACHE:
         for pid in ("input_03", "input_04", "input_10"):
             req = PRESET_DEFINITIONS[pid]["request"]
             rep = evaluate_application(req, preserve_exact_id=True)
@@ -77,8 +103,7 @@ def _seed_initial_officer_case():
                 f"Pre-loaded reference audit for {rep.project_title}. Verdict: {rep.overall_verdict.replace('_', ' ')} "
                 f"({rep.readiness_score_pct}% readiness score) under {rep.jurisdiction.sanctioning_authority}."
             )
-            REPORTS_CACHE[rep.report_id] = rep
-        _save_store()
+            _save_report(rep)
 
 
 _seed_initial_officer_case()
@@ -87,13 +112,17 @@ _seed_initial_officer_case()
 @app.get("/api/health")
 def health():
     g_st = load_gazette_state()
+    keys = load_gemini_api_keys()
     return {
         "status": "ok",
         "service": "NirmanSetu Hyderabad Building Compliance Engine",
-        "phase": "Phase 1 + Phase 2 Autonomous Gazette Intelligence",
-        "gemini_key_configured": bool(GEMINI_API_KEY),
+        "phase": "Phase 1 + Phase 2 Autonomous Gazette + SQLite WAL + Prometheus AI Telemetry",
+        "database": "sqlite_wal_active",
+        "gemini_key_configured": len(keys) > 0,
+        "gemini_keys_count": len(keys),
         "rag_chunks_indexed": len(RAG_INDEX.chunks),
-        "saved_reports": len(REPORTS_CACHE),
+        "saved_reports": db_count_reports(),
+        "gazette_portal_url": GAZETTE_PORTAL_URL,
         "gazette_connected": bool(g_st.get("connected")),
         "active_gazette_orders": len(g_st.get("scraped_orders", [])) if g_st.get("connected") else 0,
     }
@@ -137,6 +166,7 @@ async def extract_pdfs(files: List[UploadFile] = File(...)):
     if not payload:
         raise HTTPException(status_code=400, detail="Uploaded files were empty.")
     result = extract_documents_hybrid(payload, use_gemini=True)
+    METRICS.record_pdf_extraction()
     return result
 
 
@@ -147,30 +177,37 @@ def evaluate(req: ComplianceEvaluationRequest):
         report.ai_executive_summary = generate_executive_narrative(report)
     else:
         report.ai_executive_summary = report.verdict_headline
-    REPORTS_CACHE[report.report_id] = report
-    _save_store()
+    _save_report(report)
+    METRICS.record_evaluation(report.overall_verdict)
     return report
 
 
 @app.get("/api/reports")
 def list_reports():
     items = []
-    for r in sorted(REPORTS_CACHE.values(), key=lambda x: x.generated_at, reverse=True):
+    for raw in db_list_all_reports():
+        rep = ComplianceReport(**raw)
+        REPORTS_CACHE[rep.report_id] = rep
         items.append({
-            "report_id": r.report_id,
-            "generated_at": r.generated_at,
-            "project_title": r.project_title,
-            "applicant_name": r.applicant_name,
-            "overall_verdict": r.overall_verdict,
-            "readiness_score_pct": r.readiness_score_pct,
-            "sanctioning_authority": r.jurisdiction.sanctioning_authority,
-            "officer_escalations_count": len(r.officer_escalations),
+            "report_id": rep.report_id,
+            "generated_at": rep.generated_at,
+            "project_title": rep.project_title,
+            "applicant_name": rep.applicant_name,
+            "overall_verdict": rep.overall_verdict,
+            "readiness_score_pct": rep.readiness_score_pct,
+            "sanctioning_authority": rep.jurisdiction.sanctioning_authority,
+            "officer_escalations_count": len(rep.officer_escalations),
         })
     return {"reports": items}
 
 
 @app.get("/api/reports/{report_id}", response_model=ComplianceReport)
 def get_report(report_id: str):
+    raw = db_get_report(report_id)
+    if raw:
+        rep = ComplianceReport(**raw)
+        REPORTS_CACHE[report_id] = rep
+        return rep
     if report_id not in REPORTS_CACHE:
         raise HTTPException(status_code=404, detail="Report not found")
     return REPORTS_CACHE[report_id]
@@ -178,9 +215,8 @@ def get_report(report_id: str):
 
 @app.get("/api/report/{report_id}/pdf")
 def download_report_pdf(report_id: str):
-    if report_id not in REPORTS_CACHE:
-        raise HTTPException(status_code=404, detail="Report not found")
-    pdf_bytes = build_compliance_dossier_pdf(REPORTS_CACHE[report_id])
+    rep = get_report(report_id)
+    pdf_bytes = build_compliance_dossier_pdf(rep)
     return Response(
         content=pdf_bytes,
         media_type="application/pdf",
@@ -192,14 +228,18 @@ def download_report_pdf(report_id: str):
 
 @app.post("/api/chat", response_model=ChatResponse)
 def chat_rag(req: ChatRequest):
-    active_report = REPORTS_CACHE.get(req.report_id) if req.report_id else None
+    active_report = None
+    if req.report_id:
+        raw = db_get_report(req.report_id)
+        active_report = ComplianceReport(**raw) if raw else REPORTS_CACHE.get(req.report_id)
     return answer_regulatory_question(req.question, active_report, req.history)
 
 
 @app.get("/api/officer/cases")
 def list_officer_cases():
     cases = []
-    for r in sorted(REPORTS_CACHE.values(), key=lambda x: x.generated_at, reverse=True):
+    for raw in db_list_all_reports():
+        r = ComplianceReport(**raw)
         if r.officer_escalations:
             cases.append({
                 "report_id": r.report_id,
@@ -215,9 +255,7 @@ def list_officer_cases():
 
 @app.post("/api/officer/cases/{report_id}/decision")
 def record_officer_decision(report_id: str, body: OfficerDecisionRequest):
-    if report_id not in REPORTS_CACHE:
-        raise HTTPException(status_code=404, detail="Report not found")
-    rep = REPORTS_CACHE[report_id]
+    rep = get_report(report_id)
     updated = False
     for esc in rep.officer_escalations:
         if esc.escalation_code == body.escalation_code:
@@ -229,7 +267,7 @@ def record_officer_decision(report_id: str, body: OfficerDecisionRequest):
             break
     if not updated:
         raise HTTPException(status_code=404, detail=f"Escalation code {body.escalation_code} not found on report")
-    _save_store()
+    _save_report(rep)
     return {"status": "updated", "report_id": report_id, "escalation_code": body.escalation_code, "decision": body.decision}
 
 
@@ -259,7 +297,7 @@ def connect_lab_gazette():
     except Exception as e:
         raise HTTPException(
             status_code=502,
-            detail=f"Could not connect to Telangana e-Gazette Portal at http://127.0.0.1:8001: {e}",
+            detail=f"Could not connect to Telangana e-Gazette Portal at {GAZETTE_PORTAL_URL}: {e}",
         )
 
 

@@ -14,7 +14,9 @@ from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel
 
 from .config import DATA_STORE_DIR
+from .database import db_load_gazette_orders, db_replace_gazette_orders
 from .gov_go_pdf_builder import build_official_telangana_go_pdf
+from .metrics import attach_prometheus_observability
 
 GOV_PORTAL_DIR = DATA_STORE_DIR / "gov_gazette_portal"
 GOV_PDF_DIR = GOV_PORTAL_DIR / "pdfs"
@@ -33,6 +35,7 @@ gov_app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+attach_prometheus_observability(gov_app, service_name="telangana-egazette-portal")
 
 
 class GazetteAmendmentRow(BaseModel):
@@ -224,24 +227,35 @@ def seed_baseline_gazette_orders() -> List[Dict[str, Any]]:
 
     # Reverse chronological order (newest at top)
     entries_rev = list(reversed(entries))
-    GOV_REGISTRY_FILE.write_text(json.dumps(entries_rev, indent=2), encoding="utf-8")
+    db_replace_gazette_orders(entries_rev)
+    try:
+        GOV_REGISTRY_FILE.write_text(json.dumps(entries_rev, indent=2), encoding="utf-8")
+    except Exception:
+        pass
     return entries_rev
 
 
 def load_gazette_registry() -> List[Dict[str, Any]]:
-    if not GOV_REGISTRY_FILE.exists():
+    data = db_load_gazette_orders()
+    if not data and GOV_REGISTRY_FILE.exists():
+        try:
+            data = json.loads(GOV_REGISTRY_FILE.read_text(encoding="utf-8"))
+            if data:
+                db_replace_gazette_orders(data)
+        except Exception:
+            data = []
+    if not data:
         return seed_baseline_gazette_orders()
-    try:
-        data = json.loads(GOV_REGISTRY_FILE.read_text(encoding="utf-8"))
-        if not data:
+    for item in data:
+        if not (GOV_PDF_DIR / item["pdf_filename"]).exists():
             return seed_baseline_gazette_orders()
-        # Verify PDFs exist
-        for item in data:
-            if not (GOV_PDF_DIR / item["pdf_filename"]).exists():
-                return seed_baseline_gazette_orders()
-        return data
-    except Exception:
-        return seed_baseline_gazette_orders()
+    return data
+
+
+@gov_app.get("/api/health")
+def gov_health():
+    orders = load_gazette_registry()
+    return {"status": "ok", "service": "telangana-egazette-portal", "orders_count": len(orders)}
 
 
 @gov_app.get("/api/gov/orders")
@@ -272,7 +286,11 @@ def api_publish_order(req: PublishGazetteOrderRequest):
     }
     created = _write_go_entry(entry_meta, [a.model_dump() for a in req.amendments])
     orders.insert(0, created)
-    GOV_REGISTRY_FILE.write_text(json.dumps(orders, indent=2), encoding="utf-8")
+    db_replace_gazette_orders(orders)
+    try:
+        GOV_REGISTRY_FILE.write_text(json.dumps(orders, indent=2), encoding="utf-8")
+    except Exception:
+        pass
     return {"status": "published", "order": created, "total_orders": len(orders)}
 
 

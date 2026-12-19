@@ -12,11 +12,13 @@ from typing import Any, Dict, List, Optional
 import fitz  # PyMuPDF
 import httpx
 
-from .config import DATA_STORE_DIR
+from .config import DATA_STORE_DIR, GAZETTE_PORTAL_URL
+from .database import db_load_gazette_sync_state, db_save_gazette_sync_state
 from .gemini_client import call_gemini_json
+from .metrics import METRICS
 from .rag_assistant import RAG_INDEX
 
-GOV_PORTAL_BASE_URL = "http://127.0.0.1:8001"
+GOV_PORTAL_BASE_URL = GAZETTE_PORTAL_URL
 GAZETTE_STATE_FILE = DATA_STORE_DIR / "gazette_sync_state.json"
 
 # 18 Guardrailed Statutory Matrix Parameters across 6 G.O. Domains for the Regulatory Lab
@@ -314,16 +316,30 @@ def _default_state() -> Dict[str, Any]:
 
 
 def load_gazette_state() -> Dict[str, Any]:
+    db_state = db_load_gazette_sync_state()
+    if db_state is not None:
+        return db_state
     if not GAZETTE_STATE_FILE.exists():
         return _default_state()
     try:
-        return json.loads(GAZETTE_STATE_FILE.read_text(encoding="utf-8"))
+        data = json.loads(GAZETTE_STATE_FILE.read_text(encoding="utf-8"))
+        db_save_gazette_sync_state(data)
+        return data
     except Exception:
         return _default_state()
 
 
 def save_gazette_state(state: Dict[str, Any]):
-    GAZETTE_STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
+    db_save_gazette_sync_state(state)
+    try:
+        GAZETTE_STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+    active_count = len([
+        1 for c in (state.get("active_rule_cards") or {}).values()
+        if state.get("connected") and c.get("is_extraordinary_amendment")
+    ])
+    METRICS.record_gazette_scrape("connected" if state.get("connected") else "reset", active_count)
 
 
 def _refresh_rag_from_state(state: Dict[str, Any]):
