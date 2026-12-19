@@ -164,7 +164,7 @@ export const GovHeader: React.FC<GovHeaderProps> = ({
         onMouseLeave={() => setOpenMenu(null)}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-[82px] py-2 flex items-center justify-between gap-4">
-          {/* Official Telangana Emblem + NiramSetu Civic Seal */}
+          {/* Official Telangana Emblem + NirmanSetu Civic Seal */}
           <button
             type="button"
             onClick={() => onNavigate('HOME')}
@@ -178,15 +178,15 @@ export const GovHeader: React.FC<GovHeaderProps> = ({
               />
               <span className="h-10 w-[1.5px] bg-amber-500/60 rounded-full hidden sm:inline-block" />
               <img
-                src="/gov/niramsetu_logo.svg"
-                alt="NiramSetu Official Seal"
+                src="/gov/nirmansetu_logo.svg"
+                alt="NirmanSetu Official Seal"
                 className="w-11 h-11 sm:w-12 sm:h-12 object-contain"
               />
             </div>
             <div>
               <div className="flex flex-wrap items-baseline gap-x-2">
                 <span className="font-serif text-xl sm:text-[22px] font-bold text-civic-900 tracking-tight">
-                  NiramSetu
+                  NirmanSetu
                 </span>
                 <span className="text-sm font-bold text-amber-700">| నిర్మాణ సేతు</span>
               </div>
@@ -583,7 +583,7 @@ export const GovHeader: React.FC<GovHeaderProps> = ({
           <div className="lg:hidden bg-white border-t border-gray-200 px-4 py-4 space-y-2 shadow-xl">
             {[
               { id: 'HOME' as PortalRoute, label: 'Home' },
-              { id: 'ABOUT' as PortalRoute, label: 'About MA&UD & NiramSetu' },
+              { id: 'ABOUT' as PortalRoute, label: 'About MA&UD & NirmanSetu' },
               { id: 'DEPARTMENTS' as PortalRoute, label: 'Departments (18 Wings)' },
               { id: 'SERVICES' as PortalRoute, label: 'Citizen Online Services' },
               { id: 'UPLOAD' as PortalRoute, label: '↳ Pre-Submission Plan Verification' },

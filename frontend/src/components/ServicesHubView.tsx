@@ -69,7 +69,7 @@ export const ServicesHubView: React.FC<ServicesHubViewProps> = ({
               Pre-Submission Building Plan &amp; Multi-PDF Compliance Verification
             </h2>
             <p className="text-xs sm:text-sm text-muted leading-relaxed">
-              Upload your ownership, survey, architectural plan, structural stability, and NOC PDFs. NiramSetu verifies
+              Upload your ownership, survey, architectural plan, structural stability, and NOC PDFs. NirmanSetu verifies
               every parameter against G.O.Ms.No. 168, G.O.Ms.No. 95, Fire Circular 3455/MSB/2026, and HYDRAA FTL norms.
             </p>
             <ul className="space-y-1.5 pt-1 text-xs text-ink">

@@ -1,5 +1,5 @@
 """
-Generates the strictly ONE-PAGE, FULL-HEIGHT Hackathon Submission Abstract for Team TryHackUs (NiramSetu)
+Generates the strictly ONE-PAGE, FULL-HEIGHT Hackathon Submission Abstract for Team TryHackUs (NirmanSetu)
 in editable Microsoft Word (.docx), interactive fillable Vector PDF (.pdf), and Markdown (.md).
 """
 
@@ -13,15 +13,15 @@ from docx.oxml.ns import nsdecls, qn
 from docx.shared import Inches, Pt, RGBColor
 
 OUT_DIR = Path(__file__).resolve().parent
-DOCX_V2_PATH = OUT_DIR / "TryHackUs_NiramSetu_OnePage_Abstract_v2.docx"
-DOCX_MAIN_PATH = OUT_DIR / "TryHackUs_NiramSetu_OnePage_Abstract.docx"
-PDF_PATH = OUT_DIR / "TryHackUs_NiramSetu_OnePage_Abstract.pdf"
-MD_PATH = OUT_DIR / "TryHackUs_NiramSetu_OnePage_Abstract.md"
+DOCX_V2_PATH = OUT_DIR / "TryHackUs_NirmanSetu_OnePage_Abstract_v2.docx"
+DOCX_MAIN_PATH = OUT_DIR / "TryHackUs_NirmanSetu_OnePage_Abstract.docx"
+PDF_PATH = OUT_DIR / "TryHackUs_NirmanSetu_OnePage_Abstract.pdf"
+MD_PATH = OUT_DIR / "TryHackUs_NirmanSetu_OnePage_Abstract.md"
 
 TEAM_NAME = "TryHackUs"
 INSTITUTION = "Sreenidhi Institute of Science and Technology (SNIST) — Dept. of CSE (AI & ML)"
 PROBLEM_TRACK = "Rejected Again: The Permit Puzzle"
-PROJECT_TITLE = "NiramSetu (నిర్మాణ సేతు) — Pre-Submission Building Plan Compliance & Live e-Gazette Regulatory Intelligence"
+PROJECT_TITLE = "NirmanSetu (నిర్మాణ సేతు) — Pre-Submission Building Plan Compliance & Live e-Gazette Regulatory Intelligence"
 
 TEAM_MEMBERS = [
     {
@@ -55,7 +55,7 @@ PROBLEM_STATEMENT_TEXT = (
 )
 
 APPROACH_INTRO = (
-    "NiramSetu replaces multi-round municipal permit rejections with a single, deterministic, citation-backed pre-submission "
+    "NirmanSetu replaces multi-round municipal permit rejections with a single, deterministic, citation-backed pre-submission "
     "audit before an applicant files on TG-bPASS / BuildNow—combining a zero-hallucination statutory rule engine, visual "
     "2D setback blueprint diagnostics, grounded RAG explainability, and autonomous Telangana e-Gazette rule synchronization:"
 )
@@ -77,7 +77,7 @@ APPROACH_PILLARS = [
     (
         "3. Town Planning Officer Escalation Desk (Zero Guessing on Anomalies)",
         "Whenever an application triggers an uncodified conflict (e.g., mismatched Revenue vs. Master Plan land use, heritage "
-        "or defence buffer overlap, or irregular plot geometry outside statutory tables), NiramSetu refuses to guess and "
+        "or defence buffer overlap, or irregular plot geometry outside statutory tables), NirmanSetu refuses to guess and "
         "automatically compiles a structured Statutory Escalation Dossier for a human Town Planning Officer.",
     ),
     (
@@ -96,7 +96,7 @@ APPROACH_PILLARS = [
 UPCOMING_FEATURE_TITLE = "Upcoming Addition — Way2News-Style Civic, Construction & Government Rules News Feed:"
 UPCOMING_FEATURE_TEXT = (
     "We are shortly adding an integrated, Way2News-inspired short-format ('60-word crisp card') Regulatory & Construction "
-    "News Feed inside NiramSetu. Citizens, architects, and builders receive instant, vernacular-friendly (English & Telugu) "
+    "News Feed inside NirmanSetu. Citizens, architects, and builders receive instant, vernacular-friendly (English & Telugu) "
     "digest cards on newly issued Telangana Government Orders, GHMC/HMDA/HYDRAA enforcement circulars, TDR & Lake FTL updates, "
     "municipal fee revisions, and local infrastructure alerts—filtered by zone and linked directly to the official Gazette PDF."
 )
@@ -191,7 +191,7 @@ def build_docx() -> Document:
     p_title = hdr_cell.add_paragraph()
     p_title.paragraph_format.space_before = Pt(0)
     p_title.paragraph_format.space_after = Pt(2)
-    r_title = p_title.add_run("NiramSetu — Pre-Submission Building Plan Compliance & Live e-Gazette Intelligence")
+    r_title = p_title.add_run("NirmanSetu — Pre-Submission Building Plan Compliance & Live e-Gazette Intelligence")
     r_title.bold = True
     r_title.font.size = Pt(12.5)
     r_title.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
@@ -252,7 +252,7 @@ def build_docx() -> Document:
     r_prob.font.size = Pt(9.45)
 
     # 3. Proposed Approach
-    add_section_heading(doc, "3. PROPOSED APPROACH & COMPLETE SYSTEM ARCHITECTURE (NIRAMSETU)", space_before_pt=7.5)
+    add_section_heading(doc, "3. PROPOSED APPROACH & COMPLETE SYSTEM ARCHITECTURE (NIRMANSETU)", space_before_pt=7.5)
 
     p_intro = doc.add_paragraph()
     p_intro.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -331,7 +331,7 @@ def build_docx() -> Document:
         doc.save(str(DOCX_MAIN_PATH))
         saved_main = True
     except PermissionError:
-        # User currently has TryHackUs_NiramSetu_OnePage_Abstract.docx open in MS Word
+        # User currently has TryHackUs_NirmanSetu_OnePage_Abstract.docx open in MS Word
         saved_main = False
     return saved_main
 
@@ -366,7 +366,7 @@ def build_pdf():
                 HACKATHON ONE-PAGE ABSTRACT &nbsp;|&nbsp; TEAM: {TEAM_NAME.upper()} &nbsp;|&nbsp; TRACK: {PROBLEM_TRACK.upper()}
             </div>
             <div style="font-size: 12.6pt; font-weight: bold; color: #FFFFFF; margin-top: 2.5pt;">
-                NiramSetu — Pre-Submission Building Plan Compliance &amp; Live e-Gazette Intelligence
+                NirmanSetu — Pre-Submission Building Plan Compliance &amp; Live e-Gazette Intelligence
             </div>
             <div style="font-size: 8.4pt; color: #D8EBE0; margin-top: 2pt;">
                 {INSTITUTION}
@@ -394,7 +394,7 @@ def build_pdf():
         </p>
 
         <div style="margin-top: 8pt; font-size: 9.6pt; font-weight: bold; color: #163828; border-bottom: 1.2pt solid #163828; padding-bottom: 2pt;">
-            3. PROPOSED APPROACH &amp; COMPLETE SYSTEM ARCHITECTURE (NIRAMSETU)
+            3. PROPOSED APPROACH &amp; COMPLETE SYSTEM ARCHITECTURE (NIRMANSETU)
         </div>
         <p style="margin: 4pt 0 4.5pt 0; font-size: 8.95pt; line-height: 1.22; text-align: justify;">
             {APPROACH_INTRO}
@@ -455,7 +455,7 @@ def build_pdf():
     try:
         pdf_doc.save(str(PDF_PATH), deflate=True)
     except PermissionError:
-        pdf_doc.save(str(OUT_DIR / "TryHackUs_NiramSetu_OnePage_Abstract_Full.pdf"), deflate=True)
+        pdf_doc.save(str(OUT_DIR / "TryHackUs_NirmanSetu_OnePage_Abstract_Full.pdf"), deflate=True)
     pdf_doc.close()
     try:
         raw_pdf.unlink(missing_ok=True)

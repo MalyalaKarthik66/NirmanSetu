@@ -126,7 +126,7 @@ export const DEFAULT_DRAFT = {
 
 const ROUTE_LABELS: Record<PortalRoute, string> = {
   HOME: 'Home',
-  ABOUT: 'About MA&UD & NiramSetu',
+  ABOUT: 'About MA&UD & NirmanSetu',
   DEPARTMENTS: 'Telangana Departments Directory',
   DEPARTMENT_DETAIL: 'Department Rules & Amendments',
   SERVICES: 'Citizen Online Services',

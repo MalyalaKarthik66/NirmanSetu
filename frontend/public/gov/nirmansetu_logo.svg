@@ -30,7 +30,7 @@
   <rect x="71" y="58" width="3" height="3.8" fill="#14261E"/>
   <rect x="66" y="66" width="3" height="3.8" fill="#14261E"/>
   <rect x="71" y="66" width="3" height="3.8" fill="#14261E"/>
-  <!-- Setu Bridge Arc ("Niram-Setu" = Construction Bridge) -->
+  <!-- Setu Bridge Arc ("Nirman-Setu" = Construction Bridge) -->
   <path d="M24 85 Q60 72 96 85" stroke="url(#nsGold)" stroke-width="3.6" stroke-linecap="round" fill="none"/>
   <path d="M28 90 H92" stroke="#D1FAE5" stroke-width="1.8" stroke-linecap="round"/>
   <!-- Checkmark Verification Badge -->

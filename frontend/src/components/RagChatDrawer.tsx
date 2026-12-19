@@ -9,7 +9,7 @@ function buildWelcomeMessage(report: ComplianceReport | null): ChatMessage {
     return {
       role: 'assistant',
       content:
-        'Namaste! I am **NiramSetu AI**, grounded in **Hyderabad Building Rules** (G.O.168/2012 through **G.O.95/2026**, **Oct 7, 2026 Fire Circular Rc.3455/MSB/2026**, and any active Gazette orders). Run an audit or upload PDFs to start a dedicated building-specific Q&A thread, or ask any general Telangana building rule question now.',
+        'Namaste! I am **NirmanSetu AI**, grounded in **Hyderabad Building Rules** (G.O.168/2012 through **G.O.95/2026**, **Oct 7, 2026 Fire Circular Rc.3455/MSB/2026**, and any active Gazette orders). Run an audit or upload PDFs to start a dedicated building-specific Q&A thread, or ask any general Telangana building rule question now.',
       used_gemini: true,
     };
   }
@@ -90,7 +90,7 @@ export const RagChatDrawer: React.FC<{
           ...nextHist,
           {
             role: 'assistant',
-            content: 'Unable to reach NiramSetu RAG Assistant backend. Please ensure FastAPI is running on port 8000.',
+            content: 'Unable to reach NirmanSetu RAG Assistant backend. Please ensure FastAPI is running on port 8000.',
           },
         ],
       }));
@@ -108,7 +108,7 @@ export const RagChatDrawer: React.FC<{
             <Bot className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <h3 className="font-serif text-lg leading-tight font-semibold truncate">NiramSetu RAG Assistant</h3>
+            <h3 className="font-serif text-lg leading-tight font-semibold truncate">NirmanSetu RAG Assistant</h3>
             <p className="text-[11px] text-civic-100 opacity-90 truncate">
               {report ? `Isolated Thread • ${report.report_id}` : 'General Regulatory Thread (No Project Selected)'}
             </p>

@@ -100,7 +100,7 @@ export const RegulatoryLabApp: React.FC = () => {
       setLabState(data);
       setBannerMsg({
         type: 'ok',
-        text: 'Connected to Telangana e-Gazette Portal (127.0.0.1:8001), scraped HTML & PDFs via 2-Layer AI, and loaded baseline JSON Rule Cards. Upload any p2_case_01..04 folder on NiramSetu (5173) — all 4 will PASS!',
+        text: 'Connected to Telangana e-Gazette Portal (127.0.0.1:8001), scraped HTML & PDFs via 2-Layer AI, and loaded baseline JSON Rule Cards. Upload any p2_case_01..04 folder on NirmanSetu (5173) — all 4 will PASS!',
       });
     } catch (e: any) {
       setBannerMsg({ type: 'err', text: e.message || 'Failed to connect Gazette portal' });
@@ -144,7 +144,7 @@ export const RegulatoryLabApp: React.FC = () => {
       const newestGo = data.scraped_orders?.[0]?.go_number || 'New G.O.';
       setBannerMsg({
         type: 'ok',
-        text: `Published official signed PDF (${newestGo}) to Telangana e-Gazette (8001) AND completed live HTTP web-scrape + 2-Layer Gemini JSON Rule-Card update! Now re-run the same PDFs on NiramSetu (5173) — it will FAIL citing ${newestGo}!`,
+        text: `Published official signed PDF (${newestGo}) to Telangana e-Gazette (8001) AND completed live HTTP web-scrape + 2-Layer Gemini JSON Rule-Card update! Now re-run the same PDFs on NirmanSetu (5173) — it will FAIL citing ${newestGo}!`,
       });
     } catch (e: any) {
       setBannerMsg({ type: 'err', text: e.message || 'Publish & sync failed' });
@@ -165,7 +165,7 @@ export const RegulatoryLabApp: React.FC = () => {
       setEditingKeys({});
       setBannerMsg({
         type: 'ok',
-        text: 'Stopped Lab simulation, reset Telangana e-Gazette Portal (8001) to clean baseline, and disconnected NiramSetu back to pure Phase-1 statutory rules.',
+        text: 'Stopped Lab simulation, reset Telangana e-Gazette Portal (8001) to clean baseline, and disconnected NirmanSetu back to pure Phase-1 statutory rules.',
       });
     } catch (e: any) {
       setBannerMsg({ type: 'err', text: e.message || 'Reset failed' });
@@ -201,13 +201,13 @@ export const RegulatoryLabApp: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-serif text-xl font-semibold tracking-tight">NiramSetu Regulatory Lab</span>
+                <span className="font-serif text-xl font-semibold tracking-tight">NirmanSetu Regulatory Lab</span>
                 <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#2A4F3D] text-[#D1FAE5] border border-[#3B6A53]">
                   Phase 2 Autonomous Policy &amp; Scraper Console
                 </span>
               </div>
               <p className="text-[11px] text-[#B7D4C3]">
-                Publishes Official G.O. PDFs to Telangana e-Gazette (8001) &rarr; Triggers 2-Layer PyMuPDF + Gemini Web Scrape into NiramSetu
+                Publishes Official G.O. PDFs to Telangana e-Gazette (8001) &rarr; Triggers 2-Layer PyMuPDF + Gemini Web Scrape into NirmanSetu
               </p>
             </div>
           </div>
@@ -239,7 +239,7 @@ export const RegulatoryLabApp: React.FC = () => {
               rel="noreferrer"
               className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#14261E] hover:bg-[#E4F0E8] inline-flex items-center gap-1.5 transition"
             >
-              Open NiramSetu Portal (5173)
+              Open NirmanSetu Portal (5173)
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -269,7 +269,7 @@ export const RegulatoryLabApp: React.FC = () => {
               <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-civic-800 text-white">STEP 1 • BASELINE</span>
               <p className="font-semibold text-ink text-sm pt-1">Connect e-Gazette Feed</p>
               <p className="text-muted leading-relaxed">
-                Click <strong>1. Connect &amp; Scrape</strong> below. NiramSetu scrapes <code>127.0.0.1:8001/gazette</code> &amp; loads baseline G.O.s. Upload any <code>p2_case_01..04</code> PDFs on NiramSetu &rarr; <strong>PASSES 100%</strong>.
+                Click <strong>1. Connect &amp; Scrape</strong> below. NirmanSetu scrapes <code>127.0.0.1:8001/gazette</code> &amp; loads baseline G.O.s. Upload any <code>p2_case_01..04</code> PDFs on NirmanSetu &rarr; <strong>PASSES 100%</strong>.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#FAF8F1] border border-borderwarm space-y-1.5">
@@ -290,7 +290,7 @@ export const RegulatoryLabApp: React.FC = () => {
               <span className="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded bg-[#861812] text-white">STEP 4 • STOP &amp; RESET</span>
               <p className="font-semibold text-ink text-sm pt-1">Disconnect &amp; Restore</p>
               <p className="text-muted leading-relaxed">
-                Click <strong>3. Stop Lab &amp; Reset</strong> anytime to wipe sandbox Gazette amendments and restore NiramSetu 100% to static statutory rules.
+                Click <strong>3. Stop Lab &amp; Reset</strong> anytime to wipe sandbox Gazette amendments and restore NirmanSetu 100% to static statutory rules.
               </p>
             </div>
           </div>
@@ -354,7 +354,7 @@ export const RegulatoryLabApp: React.FC = () => {
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-widest text-civic-700">
-                Dedicated Before/After PDF Bundles (`c:\Users\karth\NiramSetu\phase2_test_inputs\`)
+                Dedicated Before/After PDF Bundles (`phase2_test_inputs/\`)
               </p>
               <h2 className="font-serif text-2xl font-semibold text-ink">
                 4 Phase-2 Workflow Test Cases (PASS Before &rarr; FAIL After Gazette Amendment)

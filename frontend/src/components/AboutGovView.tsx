@@ -21,7 +21,7 @@ export const AboutGovView: React.FC<AboutGovViewProps> = ({ onNavigate }) => {
             Government of Telangana • Municipal Administration &amp; Urban Development (MA&amp;UD)
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-            About NiramSetu (నిర్మాణ సేతు) &amp; Urban Regulatory Mandate
+            About NirmanSetu (నిర్మాణ సేతు) &amp; Urban Regulatory Mandate
           </h1>
           <p className="text-sm text-[#D8EAE0] leading-relaxed">
             An official citizen-centric pre-submission building plan scrutiny and statutory intelligence initiative
@@ -46,7 +46,7 @@ export const AboutGovView: React.FC<AboutGovViewProps> = ({ onNavigate }) => {
               <strong>G.O.Ms.No. 99 (HYDRAA Lake &amp; Nala Protection)</strong>, Cool Roof mandates, and Aviation (AAI) funnels.
             </p>
             <p className="text-sm text-ink leading-relaxed text-justify">
-              <strong>NiramSetu</strong> empowers individual homeowners, licensed architects, structural engineers, and
+              <strong>NirmanSetu</strong> empowers individual homeowners, licensed architects, structural engineers, and
               developers to pre-verify their complete document bundle before formal submission on TG-bPASS / BuildNow.
               Every applicable rule is checked deterministically using its latest superseding Government Order, clearly
               explaining any deficiency with exact clause citations while routing uncodified edge cases directly to a
@@ -66,7 +66,7 @@ export const AboutGovView: React.FC<AboutGovViewProps> = ({ onNavigate }) => {
                   <tr className="bg-civic-50 text-civic-900 border-y border-borderwarm">
                     <th className="py-2.5 px-3 font-bold">Act / Government Order</th>
                     <th className="py-2.5 px-3 font-bold">Issuing Authority</th>
-                    <th className="py-2.5 px-3 font-bold">Scope Enforced in NiramSetu</th>
+                    <th className="py-2.5 px-3 font-bold">Scope Enforced in NirmanSetu</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-borderwarm">
