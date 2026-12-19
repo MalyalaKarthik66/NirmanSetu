@@ -317,6 +317,8 @@ def extract_documents_hybrid(
         ("road_widening_surrender_sqm", ["road widening surrender (sq.m)", "road widening area (sq.m)"], "num"),
         ("plot_width_m", ["plot width (m)"], "num"),
         ("plot_depth_m", ["plot depth (m)"], "num"),
+        ("latitude", ["geo-coordinate latitude (wgs84)", "site latitude (wgs84)", "latitude (wgs84)", "latitude"], "num"),
+        ("longitude", ["geo-coordinate longitude (wgs84)", "site longitude (wgs84)", "longitude (wgs84)", "longitude"], "num"),
         ("road_width_value", ["declared road width value", "approach road width"], "num"),
         ("road_width_unit", ["declared road width unit", "road width unit"], "str"),
         ("water_body_type", ["water body type"], "str"),

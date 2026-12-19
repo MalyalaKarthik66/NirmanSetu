@@ -60,6 +60,8 @@ class PlotAndSiteInput(BaseModel):
     jurisdiction_boundary_ambiguous: bool = False
     survey_no: str = "Sy.No. 124/A"
     plot_no: str = "Plot No. 18"
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
 
     # Master Plan & Zoning
     master_plan_zone: Literal[
@@ -434,6 +436,17 @@ class JurisdictionSummary(BaseModel):
 
 
 class VisualMapGeometry(BaseModel):
+    latitude: float = 17.44012
+    longitude: float = 78.34892
+    locality_name: str = "Gachibowli"
+    plot_corners_latlng: List[List[float]] = Field(default_factory=list)
+    road_widening_corners_latlng: List[List[float]] = Field(default_factory=list)
+    req_envelope_corners_latlng: List[List[float]] = Field(default_factory=list)
+    building_corners_latlng: List[List[float]] = Field(default_factory=list)
+    above_ground_floors: int = 5
+    has_stilt: bool = True
+    has_podium: bool = False
+    podium_floors: int = 0
     plot_width_m: float
     plot_depth_m: float
     road_width_m: float

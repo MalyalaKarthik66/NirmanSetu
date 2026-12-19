@@ -3,6 +3,7 @@ import uuid
 from typing import Dict, List, Optional, Tuple
 
 from .gazette_scraper import load_gazette_state
+from .geo_coordinates import compute_site_polygons_latlng, resolve_site_lat_lng
 from .rules_data import (
     FCDA_56_VILLAGES,
     GO_111_CATCHMENT_VILLAGES,
@@ -3423,7 +3424,36 @@ def evaluate_application(req: ComplianceEvaluationRequest, preserve_exact_id: bo
         score_pct = 100
 
     rw_depth_m = round(plot.road_widening_surrender_sqm / max(plot.plot_width_m, 1.0), 2)
+    site_lat, site_lng = resolve_site_lat_lng(
+        plot.latitude, plot.longitude, plot.locality, plot.revenue_village, plot.mandal
+    )
+    polys = compute_site_polygons_latlng(
+        center_lat=site_lat,
+        center_lng=site_lng,
+        plot_width_m=plot.plot_width_m,
+        plot_depth_m=plot.plot_depth_m,
+        road_widening_depth_m=rw_depth_m,
+        req_front_m=req_front_m,
+        req_rear_m=req_rear_m,
+        req_side1_m=req_side_m,
+        req_side2_m=req_side_m,
+        prop_front_m=bldg.front_setback_m,
+        prop_rear_m=bldg.rear_setback_m,
+        prop_side1_m=bldg.side1_setback_m,
+        prop_side2_m=bldg.side2_setback_m,
+    )
     visual_geom = VisualMapGeometry(
+        latitude=site_lat,
+        longitude=site_lng,
+        locality_name=plot.locality or plot.revenue_village or "Hyderabad",
+        plot_corners_latlng=polys["plot_corners"],
+        road_widening_corners_latlng=polys["road_widening_corners"],
+        req_envelope_corners_latlng=polys["req_envelope_corners"],
+        building_corners_latlng=polys["building_corners"],
+        above_ground_floors=bldg.above_ground_habitable_floors,
+        has_stilt=bldg.has_stilt_floor,
+        has_podium=bldg.has_podium_parking,
+        podium_floors=bldg.podium_floors_count,
         plot_width_m=plot.plot_width_m,
         plot_depth_m=plot.plot_depth_m,
         road_width_m=effective_road_m,
