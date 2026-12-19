@@ -1,0 +1,144 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nirmansetu
+  labels:
+    app.kubernetes.io/part-of: nirmansetu-platform
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: nirmansetu-shared-db-pvc
+  namespace: nirmansetu
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: telangana-egazette
+  namespace: nirmansetu
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: telangana-egazette
+  template:
+    metadata:
+      labels:
+        app: telangana-egazette
+    spec:
+      containers:
+        - name: egazette
+          image: ghcr.io/malyalakarthik66/nirmansetu-egazette:latest
+          ports:
+            - containerPort: 8001
+          env:
+            - name: NIRMANSETU_DB_PATH
+              value: /data/nirmansetu.db
+          volumeMounts:
+            - name: shared-db
+              mountPath: /data
+      volumes:
+        - name: shared-db
+          persistentVolumeClaim:
+            claimName: nirmansetu-shared-db-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: telangana-egazette
+  namespace: nirmansetu
+spec:
+  selector:
+    app: telangana-egazette
+  ports:
+    - port: 8001
+      targetPort: 8001
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nirmansetu-api
+  namespace: nirmansetu
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nirmansetu-api
+  template:
+    metadata:
+      labels:
+        app: nirmansetu-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/malyalakarthik66/nirmansetu-api:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: NIRMANSETU_DB_PATH
+              value: /data/nirmansetu.db
+            - name: GAZETTE_PORTAL_URL
+              value: http://telangana-egazette:8001
+            - name: GEMINI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: nirmansetu-secrets
+                  key: gemini-api-keys
+          volumeMounts:
+            - name: shared-db
+              mountPath: /data
+      volumes:
+        - name: shared-db
+          persistentVolumeClaim:
+            claimName: nirmansetu-shared-db-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nirmansetu-api
+  namespace: nirmansetu
+spec:
+  selector:
+    app: nirmansetu-api
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nirmansetu-web
+  namespace: nirmansetu
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nirmansetu-web
+  template:
+    metadata:
+      labels:
+        app: nirmansetu-web
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/malyalakarthik66/nirmansetu-web:latest
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nirmansetu-web
+  namespace: nirmansetu
+spec:
+  type: LoadBalancer
+  selector:
+    app: nirmansetu-web
+  ports:
+    - port: 80
+      targetPort: 8080
