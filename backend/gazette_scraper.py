@@ -2,7 +2,7 @@
 Phase 2 Autonomous Gazette Web Scraper & 2-Layer (PyMuPDF + Gemini) JSON Rule-Card Compiler.
 Scrapes the Telangana MA&UD e-Gazette Portal (http://127.0.0.1:8001), downloads official G.O. PDFs,
 extracts statutory rule mutations via Layer-1 PyMuPDF + Layer-2 Gemini JSON schema,
-and updates NiramSetu's live JSON Rule-Card Overlays & RAG Knowledge Base.
+and updates NirmanSetu's live JSON Rule-Card Overlays & RAG Knowledge Base.
 """
 import base64
 from datetime import datetime
@@ -389,7 +389,7 @@ def _extract_gazette_pdf_two_layer(pdf_bytes: bytes, go_number_hint: str, logs: 
     # Layer-2 Gemini Regulatory Rule-Card Extractor
     valid_keys_csv = ", ".join(PARAM_META_MAP.keys())
     gemini_prompt = f"""
-You are NiramSetu's Layer-2 Autonomous Telangana Government Order (G.O.) Regulatory Extractor.
+You are NirmanSetu's Layer-2 Autonomous Telangana Government Order (G.O.) Regulatory Extractor.
 Read the official Telangana MA&UD Gazette Order text below and extract all statutory building rule parameter mutations.
 Valid parameter_key identifiers: [{valid_keys_csv}].
 Return strictly JSON:
@@ -616,14 +616,14 @@ def publish_lab_amendments_and_sync(
 
 
 def disconnect_and_reset_gazette(portal_base_url: str = GOV_PORTAL_BASE_URL) -> Dict[str, Any]:
-    """Resets the dummy Telangana e-Gazette Portal to baseline and disconnects NiramSetu back to pure Phase-1 baseline."""
+    """Resets the dummy Telangana e-Gazette Portal to baseline and disconnects NirmanSetu back to pure Phase-1 baseline."""
     try:
         httpx.post(f"{portal_base_url}/api/gov/reset", timeout=10.0)
     except Exception:
         pass
     reset_state = _default_state()
     reset_state["sync_logs"] = [
-        f"[{datetime.now().strftime('%H:%M:%S')}] Disconnected from Gazette Sandbox & restored NiramSetu to pure Phase-1 statutory baseline."
+        f"[{datetime.now().strftime('%H:%M:%S')}] Disconnected from Gazette Sandbox & restored NirmanSetu to pure Phase-1 statutory baseline."
     ]
     save_gazette_state(reset_state)
     _refresh_rag_from_state(reset_state)

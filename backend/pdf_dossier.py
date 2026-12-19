@@ -14,7 +14,7 @@ def build_compliance_dossier_pdf(report: ComplianceReport) -> bytes:
         pg = doc.new_page(width=page_w, height=page_h)
         # Warm parchment top band
         pg.draw_rect(fitz.Rect(0, 0, page_w, 54), color=None, fill=(0.122, 0.227, 0.176))
-        pg.insert_text((margin, 24), "NIRAMSETU  |  HYDERABAD PRE-SUBMISSION BUILDING COMPLIANCE DOSSIER", fontsize=11, fontname="helv", color=(1, 1, 1))
+        pg.insert_text((margin, 24), "NIRMANSETU  |  HYDERABAD PRE-SUBMISSION BUILDING COMPLIANCE DOSSIER", fontsize=11, fontname="helv", color=(1, 1, 1))
         pg.insert_text((margin, 40), f"Report ID: {report.report_id}   |   Generated: {report.generated_at}   |   BuildNow Telangana Portal Regime (Oct 2026)", fontsize=8, fontname="helv", color=(0.82, 0.90, 0.85))
         return pg
 
@@ -127,7 +127,7 @@ def build_compliance_dossier_pdf(report: ComplianceReport) -> bytes:
         p.draw_line((margin, page_h - 32), (page_w - margin, page_h - 32), color=(0.82, 0.80, 0.74), width=0.6)
         p.insert_text(
             (margin, page_h - 20),
-            f"NiramSetu Pre-Submission Compliance Dossier  •  Deterministic Rules Engine (Phase 1)  •  Page {i+1} of {len(doc)}",
+            f"NirmanSetu Pre-Submission Compliance Dossier  •  Deterministic Rules Engine (Phase 1)  •  Page {i+1} of {len(doc)}",
             fontsize=7.2,
             fontname="helv",
             color=(0.45, 0.45, 0.45),

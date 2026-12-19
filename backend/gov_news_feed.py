@@ -228,7 +228,7 @@ def get_civic_news_feed(category: str = "ALL") -> Dict[str, Any]:
             summary = (
                 f"In an Extraordinary Telangana State e-Gazette notification ({order.get('go_number')} dated {order.get('issue_date')}), "
                 f"the Municipal Administration and Urban Development Department notified immediate statutory amendments to "
-                f"Development Control Regulations: {clause_bits}. NiramSetu's autonomous 2-Layer Gazette compiler has verified "
+                f"Development Control Regulations: {clause_bits}. NirmanSetu's autonomous 2-Layer Gazette compiler has verified "
                 f"the digitally signed Government Order PDF and hot-updated active pre-submission compliance rule cards across "
                 f"GHMC, Cyberabad, Malkajgiri, and HMDA sanctioning authorities effective immediately for all new building plan applications."
             )

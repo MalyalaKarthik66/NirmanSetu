@@ -17,7 +17,7 @@ def run_all_tests():
     passed = 0
     failed = 0
     print("=" * 78)
-    print("NIRAMSETU PHASE 1 — FULL DETERMINISTIC & MULTI-PDF PIPELINE TEST SUITE")
+    print("NIRMANSETU PHASE 1 — FULL DETERMINISTIC & MULTI-PDF PIPELINE TEST SUITE")
     print("=" * 78)
     print(f"RAG KB chunks indexed: {len(RAG_INDEX.chunks)}")
     assert len(RAG_INDEX.chunks) > 50, "RAG index should contain >50 chunks from hyderabad_rules_kb/"

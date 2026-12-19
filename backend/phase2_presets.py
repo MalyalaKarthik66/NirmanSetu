@@ -3,7 +3,7 @@
 Every single one of these 4 cases 100% PASSES (`READY_FOR_SUBMISSION`) under the baseline rules
 (including the baseline Telangana e-Gazette G.O.101 & G.O.102 green/EV mandates),
 and FAILS (`REJECTED_PRE_SCRUTINY`) immediately after the corresponding Gazette G.O. amendment
-is published and scraped via the NiramSetu Regulatory Lab!
+is published and scraped via the NirmanSetu Regulatory Lab!
 """
 from typing import Dict, List
 from .presets import FULL_HIGHRISE_DOCS, STANDARD_DOCS

@@ -30,7 +30,7 @@ from .schemas import (
 )
 
 app = FastAPI(
-    title="NiramSetu API — Hyderabad Building Permit & Regulatory Compliance Intelligence",
+    title="NirmanSetu API — Hyderabad Building Permit & Regulatory Compliance Intelligence",
     version="1.0.0-phase1",
 )
 
@@ -89,7 +89,7 @@ def health():
     g_st = load_gazette_state()
     return {
         "status": "ok",
-        "service": "NiramSetu Hyderabad Building Compliance Engine",
+        "service": "NirmanSetu Hyderabad Building Compliance Engine",
         "phase": "Phase 1 + Phase 2 Autonomous Gazette Intelligence",
         "gemini_key_configured": bool(GEMINI_API_KEY),
         "rag_chunks_indexed": len(RAG_INDEX.chunks),
@@ -185,7 +185,7 @@ def download_report_pdf(report_id: str):
         content=pdf_bytes,
         media_type="application/pdf",
         headers={
-            "Content-Disposition": f'attachment; filename="NiramSetu_Dossier_{report_id}.pdf"'
+            "Content-Disposition": f'attachment; filename="NirmanSetu_Dossier_{report_id}.pdf"'
         },
     )
 

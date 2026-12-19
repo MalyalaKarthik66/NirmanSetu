@@ -272,7 +272,7 @@ def main():
     for pid, meta in PRESET_DEFINITIONS.items():
         req = meta["request"]
         guide = [
-            f"NIRAMSETU PHASE 1 TEST CASE: {meta['short_label']}",
+            f"NIRMANSETU PHASE 1 TEST CASE: {meta['short_label']}",
             f"Folder: test_inputs/{meta['folder']}",
             f"Scenario: {meta['tagline']}",
             f"Expected Verdict: {meta['expected_verdict']}",
@@ -290,7 +290,7 @@ def main():
         req = meta["request"]
         edits_str = ", ".join([f"{t['key']}: {t['from']}{t['unit']} -> {t['to']}{t['unit']}" for t in meta["target_parameters"]])
         guide = [
-            f"NIRAMSETU PHASE 2 LIVE GAZETTE WORKFLOW CASE: {meta['short_label']}",
+            f"NIRMANSETU PHASE 2 LIVE GAZETTE WORKFLOW CASE: {meta['short_label']}",
             f"Folder: phase2_test_inputs/{meta['folder']}",
             f"Before Gazette Amendment Verdict: {meta['baseline_verdict']} (100% PASS)",
             f"After Gazette Amendment Verdict:  {meta['post_amendment_verdict']} (FAIL citing new Gazette G.O.!)",
@@ -301,12 +301,12 @@ def main():
             "",
             "STEP-BY-STEP DEMO FLOW:",
             "1. Open Regulatory Lab (http://127.0.0.1:5174/) -> Click '1. Connect & Scrape Telangana e-Gazette'.",
-            "2. Open Official NiramSetu Portal (http://127.0.0.1:5173/) -> '02 Upload PDFs' -> Upload all 5 PDFs from this folder.",
+            "2. Open Official NirmanSetu Portal (http://127.0.0.1:5173/) -> '02 Upload PDFs' -> Upload all 5 PDFs from this folder.",
             "   -> Result: READY FOR SUBMISSION (100% PASS)!",
             f"3. Go back to Regulatory Lab (http://127.0.0.1:5174/) -> Edit ({edits_str}) or click 'Stage Recommended Matrix Edits'",
             "   -> Click '2. Publish Official G.O. & Sync Gazette'.",
             "4. Optional: Open Telangana e-Gazette Government Website (http://127.0.0.1:8001/gazette) and inspect the newly published official signed G.O. PDF!",
-            "5. Return to NiramSetu (http://127.0.0.1:5173/) -> Upload/Run the EXACT SAME 5 PDFs again.",
+            "5. Return to NirmanSetu (http://127.0.0.1:5173/) -> Upload/Run the EXACT SAME 5 PDFs again.",
             "   -> Result: REJECTED PRE SCRUTINY — explicitly marked 'RECENTLY UPDATED VIA e-GAZETTE' with link to the new G.O. PDF!",
             "6. Click '3. Stop Lab & Reset All Rules' in Regulatory Lab to restore baseline.",
         ]

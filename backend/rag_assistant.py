@@ -134,7 +134,7 @@ def generate_executive_narrative(report: ComplianceReport) -> str:
         for c in report.conflicts_resolved[:5]
     ]
     prompt = f"""
-You are NiramSetu's official Hyderabad Building Compliance Explainer AI.
+You are NirmanSetu's official Hyderabad Building Compliance Explainer AI.
 Write a crisp 4-to-5 sentence plain-English executive summary for an applicant/architect.
 STRICT RULE: You MUST NOT override or contradict any deterministic Pass/Fail/Escalate verdict below.
 
@@ -165,7 +165,7 @@ KEY ISSUES:
         f"**{report.overall_verdict.replace('_', ' ')}** (Readiness: {report.readiness_score_pct}%). "
         f"Detected {report.counts['hard_rejects']} hard prohibition(s), {report.counts['violations']} violation(s), "
         f"{report.counts['missing_documents']} missing doc/NOC(s), and {report.counts['officer_reviews']} officer review trigger(s). "
-        f"Review the cited Telangana GO clauses below or ask the NiramSetu RAG Assistant for step-by-step remediation."
+        f"Review the cited Telangana GO clauses below or ask the NirmanSetu RAG Assistant for step-by-step remediation."
     )
 
 
@@ -220,7 +220,7 @@ ACTIVE PROJECT COMPLIANCE REPORT ({active_report.report_id}):
     hist_txt = "\n".join([f"{m.role.upper()}: {m.content}" for m in history[-6:]])
 
     system_inst = (
-        "You are NiramSetu AI — the authoritative Hyderabad Building Permit & Telangana Regulatory Intelligence Assistant "
+        "You are NirmanSetu AI — the authoritative Hyderabad Building Permit & Telangana Regulatory Intelligence Assistant "
         "(updated through G.O.Ms.No.95 dt 21-03-2026 and TGFD Circular Memo Rc.No.3455/MSB/2026 dt 07-10-2026). "
         "Answer strictly using the provided active project compliance report and official regulatory knowledge-base excerpts. "
         "Always cite exact G.O. numbers, dates, clauses, and page references. Never contradict the deterministic engine verdicts. "

@@ -446,7 +446,7 @@ def extract_documents_hybrid(
     used_gemini = False
     if use_gemini and (scanned_images or len(plot_data) + len(bldg_data) < 6):
         schema_prompt = f"""
-You are NiramSetu's Layer-2 Telangana Building Plan Document Extractor.
+You are NirmanSetu's Layer-2 Telangana Building Plan Document Extractor.
 Extract verified numeric and categorical fields from the attached Hyderabad building permit documents.
 Return strictly a JSON object with keys: "plot" (dict), "building" (dict), "cross_doc" (dict).
 Only include fields clearly supported by the document text/images; NEVER invent numbers.

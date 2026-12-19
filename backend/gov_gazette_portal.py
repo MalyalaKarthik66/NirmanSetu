@@ -1,7 +1,7 @@
 """
 Standalone Telangana State Government MA&UD e-Gazette & BuildNow Orders Portal (Port 8001).
 Simulates an authentic State Government Gazette portal hosting real official G.O. PDFs
-so NiramSetu's Phase-2 Autonomous Web Scraper + 2-Layer Gemini Extractor can scrape HTML & PDFs over HTTP.
+so NirmanSetu's Phase-2 Autonomous Web Scraper + 2-Layer Gemini Extractor can scrape HTML & PDFs over HTTP.
 """
 import hashlib
 import json
@@ -298,7 +298,7 @@ def serve_gazette_pdf(filename: str):
 @gov_app.get("/", response_class=HTMLResponse)
 @gov_app.get("/gazette", response_class=HTMLResponse)
 def render_official_gov_portal():
-    """Renders an authentic Government of Telangana MA&UD e-Gazette HTML Portal for both humans & NiramSetu's web scraper."""
+    """Renders an authentic Government of Telangana MA&UD e-Gazette HTML Portal for both humans & NirmanSetu's web scraper."""
     orders = load_gazette_registry()
     rows_html = []
     for idx, o in enumerate(orders, start=1):

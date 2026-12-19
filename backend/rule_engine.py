@@ -440,7 +440,7 @@ def evaluate_application(req: ComplianceEvaluationRequest, preserve_exact_id: bo
             "Low OCR Confidence (< 85%) on Scanned Blueprint Callouts",
             f"Uploaded drawing has OCR dimension confidence {xdoc.lowest_ocr_confidence * 100:.0f}% (< 85%) without manual architect confirmation.",
             "Architect Confirmation / Scrutiny Officer Visual Check",
-            "NiramSetu Zero-Hallucination Safety Protocol",
+            "NirmanSetu Zero-Hallucination Safety Protocol",
             f"Lowest dimension callout confidence = {xdoc.lowest_ocr_confidence * 100:.0f}%",
         )
 
