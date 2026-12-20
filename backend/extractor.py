@@ -76,10 +76,12 @@ def _classify_doc_tags(filename: str, full_text: str) -> List[str]:
     fn_low = filename.lower()
     text_low = full_text.lower()
 
-    if "sale_deed" in fn_low or "registered sale deed" in text_low or "title deed" in text_low:
+    if "sale_deed" in fn_low or "registered sale deed" in text_low or "title deed" in text_low or "draft sale deed" in text_low or "sale deed" in text_low:
         tags.append("REGISTERED_SALE_DEED")
-    if "architect" in fn_low or "building_plan" in fn_low or "architectural building plan" in text_low:
+    if "architect" in fn_low or "building_plan" in fn_low or "architectural building plan" in text_low or "building permit order" in text_low or "approved layout" in fn_low:
         tags.append("ARCHITECTURAL_PLAN_PDF")
+    if ("fire services" in text_low or "fire service department" in text_low) and ("provisional no objection certificate" in text_low or "no objection certificate" in text_low):
+        tags.append("PROVISIONAL_FIRE_NOC")
 
     for raw_line in full_text.splitlines():
         ll = raw_line.strip().lower()
@@ -104,7 +106,7 @@ def _classify_doc_tags(filename: str, full_text: str) -> List[str]:
             tags.append("SOIL_TEST_REPORT")
         if ("structural design" in ll or "is 456" in ll) and pos:
             tags.append("STRUCTURAL_DESIGN_CERT")
-        if ("contractor's all risks" in ll or "car insurance" in ll) and pos:
+        if ("contractor's all risks" in ll or "contractor’s all risk" in ll or "contractor's all risk" in ll or "car insurance" in ll) and pos:
             tags.append("CAR_INSURANCE_POLICY")
         if ("builder license" in ll or "developer registration" in ll) and pos:
             tags.append("BUILDER_LICENSE")
@@ -447,17 +449,58 @@ def extract_documents_hybrid(
         if arch_sy:
             xdoc_data["arch_plan_survey_no"] = arch_sy
 
-    # Layer 2: Gemini Multimodal fallback for scanned/unstructured third-party PDFs
+    # Layer 2: Gemini Multimodal fallback for scanned/unstructured third-party PDFs (e.g. real GHMC/HMDA/TS-bPASS/TG-bPASS/Fire NOC PDFs)
     used_gemini = False
     if use_gemini and (scanned_images or len(plot_data) + len(bldg_data) < 6):
         schema_prompt = f"""
 You are NirmanSetu's Layer-2 Telangana Building Plan Document Extractor.
-Extract verified numeric and categorical fields from the attached Hyderabad building permit documents.
-Return strictly a JSON object with keys: "plot" (dict), "building" (dict), "cross_doc" (dict).
-Only include fields clearly supported by the document text/images; NEVER invent numbers.
+Extract verified numeric and categorical fields from the attached REAL Hyderabad/Telangana building permit, layout plan, sale deed, or Fire/AAI NOC documents.
+Return STRICTLY a JSON object with keys: "plot" (dict), "building" (dict), "cross_doc" (dict).
+Use ONLY these exact canonical field names (omit any field not explicitly present in the document — NEVER invent numbers):
+
+"plot" allowed keys:
+- "project_title" (string)
+- "applicant_name" (string)
+- "owner_name" (string)
+- "district" (string, e.g. "Hyderabad", "Rangareddy", "Medchal-Malkajgiri", "Sangareddy")
+- "mandal" (string, e.g. "Serilingampally", "Patancheru", "Gandipet", "DundigalGandimaisamma")
+- "revenue_village" (string)
+- "locality" (string)
+- "survey_no" (string)
+- "plot_no" (string)
+- "gross_plot_area_sqm" (float, in sq.m — e.g. Site Area / Extent in Sq.Mt)
+- "road_widening_surrender_sqm" (float, in sq.m — e.g. Road affected area)
+- "net_plot_area_sqm" (float, in sq.m)
+- "road_width_value" (float)
+- "road_width_unit" ("M" or "FT")
+- "abuts_water_body" (bool — true if Nala affected area > 0 or lake/water body abutting)
+
+"building" allowed keys:
+- "occupancy_category" (one of: "INDIVIDUAL_RESIDENTIAL", "RESIDENTIAL_APARTMENT", "GROUP_HOUSING", "COMMERCIAL_OFFICE", "RETAIL_SHOPPING_MALL", "HOTEL_HOSPITALITY", "HOSPITAL_NURSING_HOME", "SCHOOL_EDUCATIONAL", "IT_ITES_COMPLEX", "MIXED_USE")
+- "num_cellars" (int — number of cellars/basements)
+- "has_stilt_floor" (bool)
+- "above_ground_habitable_floors" (int — number of habitable upper/ground floors, e.g. "1 Stilt + 5 upper floors" -> 5; "1 Ground + 41 upper floors" -> 42; "1 Stilt + 23 upper floors" -> 23)
+- "total_physical_height_m" (float, in meters — max building height)
+- "height_excl_stilt_or_podium_m" (float, in meters — height excluding stilt/podium; if only total height is given and stilt exists, subtract 3.0m)
+- "total_habitable_bua_sqm" (float, in sq.m — total built-up area)
+- "front_setback_m" (float, in meters)
+- "rear_setback_m" (float, in meters)
+- "side1_setback_m" (float, in meters)
+- "side2_setback_m" (float, in meters)
+- "tot_lot_area_sqm" (float, in sq.m)
+- "provided_parking_area_sqm" (float, in sq.m)
+- "dwelling_units_count" (int)
+
+"cross_doc" allowed keys:
+- "sale_deed_owner_name" (string)
+- "sale_deed_survey_no" (string)
+- "sale_deed_locality" (string)
+- "sale_deed_plot_area_sqm" (float)
+- "arch_plan_gross_plot_area_sqm" (float)
+- "arch_plan_net_plot_area_sqm" (float)
 
 DOCUMENT TEXT:
-{all_text[:18000]}
+{all_text[:22000]}
 """
         ai_res = call_gemini_json(
             prompt=schema_prompt,
@@ -465,18 +508,32 @@ DOCUMENT TEXT:
             timeout=25.0,
         )
         if isinstance(ai_res, dict):
+            from .schemas import BuildingProposalInput, CrossDocValues, PlotAndSiteInput
+
+            valid_plot_keys = set(PlotAndSiteInput.model_fields.keys())
+            valid_bldg_keys = set(BuildingProposalInput.model_fields.keys())
+            valid_xdoc_keys = set(CrossDocValues.model_fields.keys())
+
             used_gemini = True
             for k, v in (ai_res.get("plot") or {}).items():
-                if k not in plot_data and v is not None:
+                if k in valid_plot_keys and k not in plot_data and v is not None:
                     plot_data[k] = v
                     provenance.append(ProvenanceField(field_name=k, value=v, source_document="Gemini Multimodal Layer-2", page_number=1, confidence=0.88))
             for k, v in (ai_res.get("building") or {}).items():
-                if k not in bldg_data and v is not None:
+                if k in valid_bldg_keys and k not in bldg_data and v is not None:
                     bldg_data[k] = v
                     provenance.append(ProvenanceField(field_name=k, value=v, source_document="Gemini Multimodal Layer-2", page_number=1, confidence=0.88))
             for k, v in (ai_res.get("cross_doc") or {}).items():
-                if k not in xdoc_data and v is not None:
+                if k in valid_xdoc_keys and k not in xdoc_data and v is not None:
                     xdoc_data[k] = v
+
+            # Synchronize height fields if only one of total / excl-stilt height was extracted
+            if "total_physical_height_m" in bldg_data and "height_excl_stilt_or_podium_m" not in bldg_data:
+                stilt_ded = 3.0 if bldg_data.get("has_stilt_floor") else 0.0
+                bldg_data["height_excl_stilt_or_podium_m"] = round(max(3.0, float(bldg_data["total_physical_height_m"]) - stilt_ded), 2)
+            elif "height_excl_stilt_or_podium_m" in bldg_data and "total_physical_height_m" not in bldg_data:
+                stilt_add = 3.0 if bldg_data.get("has_stilt_floor") else 0.0
+                bldg_data["total_physical_height_m"] = round(float(bldg_data["height_excl_stilt_or_podium_m"]) + stilt_add, 2)
 
     if detected_docs:
         bldg_data["uploaded_documents"] = sorted(detected_docs)

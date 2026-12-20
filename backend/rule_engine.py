@@ -374,7 +374,10 @@ def evaluate_application(req: ComplianceEvaluationRequest, preserve_exact_id: bo
 
     # Owner vs Applicant JDA Check (LOGIC-XDOC-006)
     owner_nm = (xdoc.sale_deed_owner_name or plot.owner_name or plot.applicant_name).strip()
-    if owner_nm.lower() != plot.applicant_name.strip().lower() and "REGISTERED_JDA" not in uploaded_set:
+    owner_norm = " ".join(owner_nm.lower().split())
+    app_norm = " ".join(plot.applicant_name.strip().lower().split())
+    same_entity = (owner_norm == app_norm) or (len(owner_norm) >= 6 and owner_norm in app_norm) or (len(app_norm) >= 6 and app_norm in owner_norm)
+    if not same_entity and "REGISTERED_JDA" not in uploaded_set:
         add_finding(
             RuleFinding(
                 rule_id="LOGIC-XDOC-006",
@@ -2175,7 +2178,7 @@ def evaluate_application(req: ComplianceEvaluationRequest, preserve_exact_id: bo
         req_tot_lot_pct = 5.0
 
     if req_tot_lot_pct > 0:
-        req_tot_sqm = round((req_tot_lot_pct / 100.0) * effective_gross_plot_sqm, 2)
+        req_tot_sqm = round((req_tot_lot_pct / 100.0) * net_plot_sqm, 2)
         if bldg.tot_lot_area_sqm + 0.5 < req_tot_sqm or bldg.tot_lot_min_width_m < 3.0:
             add_finding(
                 RuleFinding(
@@ -2184,7 +2187,7 @@ def evaluate_application(req: ComplianceEvaluationRequest, preserve_exact_id: bo
                     title=f"Mandatory {req_tot_lot_pct:.0f}% Organized Open Space (Tot-Lot)",
                     status="VIOLATION",
                     severity="HIGH",
-                    required_value=f">= {req_tot_sqm:.1f} sq.m ({req_tot_lot_pct:.0f}% site area) & min width >= 3.0 m",
+                    required_value=f">= {req_tot_sqm:.1f} sq.m ({req_tot_lot_pct:.0f}% net site area) & min width >= 3.0 m",
                     proposed_value=f"{bldg.tot_lot_area_sqm:.1f} sq.m (min width {bldg.tot_lot_min_width_m:.1f} m)",
                     explanation=f"Organized tot-lot open space over and above setbacks must be at least {req_tot_lot_pct:.0f}% of site area (allowed on podium roof if podium provided).",
                     remediation=f"Earmark >= {req_tot_sqm:.1f} sq.m tot-lot with >= 3.0m width.",

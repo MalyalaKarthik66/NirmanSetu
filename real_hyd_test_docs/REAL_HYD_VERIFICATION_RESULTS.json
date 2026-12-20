@@ -1,0 +1,307 @@
+[
+  {
+    "case_id": "REAL-HYD-01",
+    "title": "Sunyuga Infra \u2014 1 Stilt + 5 Floors Residential (Kompally / Dulapalle, HMDA)",
+    "file": "01_HMDA_TSbPASS_BuildingPermit_Medchal.pdf",
+    "ground_truth": {
+      "authority": "HMDA / Kompally Municipality (Medchal-Malkajgiri)",
+      "district": "Medchal-Malkajgiri",
+      "locality": "Dulapalle / Kompally",
+      "plot_area_sqm": 1081.95,
+      "floors": 5,
+      "has_stilt": true,
+      "expected_high_rise": false
+    },
+    "extraction": {
+      "used_gemini_layer2": true,
+      "detected_uploaded_docs": [
+        "ARCHITECTURAL_PLAN_PDF",
+        "PROPERTY_TAX_RECEIPT"
+      ],
+      "extracted_plot": {
+        "project_title": "Proposed Residential Building",
+        "applicant_name": "M/S Sunyuga Infra Pvt Ltd",
+        "owner_name": "M/S Sunyuga Infra Pvt Ltd",
+        "district": "Medchal-Malkajgiri",
+        "mandal": "DundigalGandimaisamma",
+        "revenue_village": "Dulapalle",
+        "survey_no": "175/P",
+        "plot_no": "5/Part, 6/Part",
+        "gross_plot_area_sqm": 1081.95
+      },
+      "extracted_building": {
+        "occupancy_category": "INDIVIDUAL_RESIDENTIAL",
+        "num_cellars": 0,
+        "has_stilt_floor": true,
+        "above_ground_habitable_floors": 5,
+        "total_habitable_bua_sqm": 2586.05
+      }
+    },
+    "verification": {
+      "report_id": "NS-HYD-20261220-8F83324145DD46D48CA9E71E27A8F51F",
+      "overall_verdict": "REJECTED_PRE_SCRUTINY",
+      "readiness_score_pct": 15,
+      "verdict_headline": "Will Face Shortfall / Rejection (2 Rule Violation(s) & 9 Missing Doc/NOC(s))",
+      "sanctioning_authority": "Commissioner, Cyberabad Municipal Corporation (<= 10 Floors Delegation \u2014 G.O.Ms.No.45/2026)",
+      "municipal_area": "Cyberabad Municipal Corporation",
+      "approval_pathway": "SINGLE_WINDOW",
+      "net_plot_area_sqm": 1081.95,
+      "setback_table_applied": "Table-III Residential/Institutional (G.O.Ms.No.168/2012)",
+      "counts": {
+        "total_checks": 9,
+        "passed": 5,
+        "conflicts_resolved": 2,
+        "violations": 2,
+        "hard_rejects": 0,
+        "missing_documents": 9,
+        "officer_reviews": 0
+      },
+      "issues": [
+        "LOGIC-SETBACK-001: Mandatory Building Setback Shortfall (Table-III Residential/Institutional (G.O.Ms.No.168/2012)) (VIOLATION) \u2014 Req: Front >= 3.00m | Rear/Sides >= 5.00m | Got: Front 3.00m | Rear 3.50m | Side-1 3.50m | Side-2 3.50m",
+        "LOGIC-TOTLOT-001: Mandatory 5% Organized Open Space (Tot-Lot) (VIOLATION) \u2014 Req: >= 54.1 sq.m (5% net site area) & min width >= 3.0 m | Got: 30.0 sq.m (min width 3.2 m)"
+      ]
+    }
+  },
+  {
+    "case_id": "REAL-HYD-02",
+    "title": "Incor Lakecity \u2014 2C+1S+23 Upper Floors High-Rise (Patancheru, GHMC)",
+    "file": "02_GHMC_Revised_BuildingPermit_Patancheru.pdf",
+    "ground_truth": {
+      "authority": "GHMC (Serilingampally Zone / Patancheru, Sangareddy)",
+      "district": "Sangareddy",
+      "locality": "Shanthi Nagar Colony, Patancheru",
+      "plot_area_sqm": 90544.0,
+      "floors": 23,
+      "num_cellars": 2,
+      "has_stilt": true,
+      "expected_high_rise": true
+    },
+    "extraction": {
+      "used_gemini_layer2": true,
+      "detected_uploaded_docs": [
+        "APPROVED_LAYOUT_COPY",
+        "ARCHITECTURAL_PLAN_PDF",
+        "CAR_INSURANCE_POLICY",
+        "LRS_PROCEEDING",
+        "PROPERTY_TAX_RECEIPT",
+        "SEIAA_ENV_CLEARANCE"
+      ],
+      "extracted_plot": {
+        "project_title": "Construction of Residential consisting of BLDG (AMENITY) (1 Ground + 3 upper floors) BLDG (BLOCK E) (1 Stilt + 23 upper floors) BLDC (BLOCK C) (Existing 1 Stilt + 20 upper floors and Proposed 0 upper floors) BLDG (BLOCK B) (2 Cellar + 1 Stilt + 23 upper floors) BLDG (BLOCK A) (1 Stilt + 23 upper floors)",
+        "applicant_name": "Sri INCOR LAKECITY PROJECTS PVT LTD S/o",
+        "district": "Sangareddy",
+        "mandal": "PATANCHERU",
+        "revenue_village": "PATANCHERU",
+        "locality": "Shanthi Nagar Colony",
+        "survey_no": "sy.no 691p to 694p,695 to 699,700p,701 to 713,714p,715p,730p,731 to 733, 780,736,737,735 P,734",
+        "plot_no": "691p to 694p,695 to 699,700p,701 to 713,714p,715p,730p,731 to 733, 780,736,737,735 P,734",
+        "gross_plot_area_sqm": 99585.45,
+        "road_widening_surrender_sqm": 9029.64,
+        "net_plot_area_sqm": 90544.0,
+        "road_width_value": 18.0,
+        "road_width_unit": "M",
+        "abuts_water_body": false
+      },
+      "extracted_building": {
+        "occupancy_category": "GROUP_HOUSING",
+        "num_cellars": 2,
+        "has_stilt_floor": true,
+        "above_ground_habitable_floors": 23,
+        "total_physical_height_m": 68.99,
+        "height_excl_stilt_or_podium_m": 65.99,
+        "total_habitable_bua_sqm": 290884.26,
+        "front_setback_m": 17.02,
+        "rear_setback_m": 200.46,
+        "side1_setback_m": 17.0,
+        "side2_setback_m": 17.0,
+        "tot_lot_area_sqm": 12270.05,
+        "provided_parking_area_sqm": 102496.6
+      }
+    },
+    "verification": {
+      "report_id": "NS-HYD-20261220-6BE86CB77C4B40E9AA56BE00D9FEA5DF",
+      "overall_verdict": "REJECTED_PRE_SCRUTINY",
+      "readiness_score_pct": 15,
+      "verdict_headline": "Will Face Shortfall / Rejection (7 Rule Violation(s) & 10 Missing Doc/NOC(s))",
+      "sanctioning_authority": "Metropolitan Commissioner, HMDA",
+      "municipal_area": "HMDA Extended ULB / Gram Panchayat",
+      "approval_pathway": "SINGLE_WINDOW",
+      "net_plot_area_sqm": 90544.0,
+      "setback_table_applied": "Table-IV High-Rise (G.O.50/2019 + G.O.65/2019 + G.O.95/2026) @ 66.0m",
+      "counts": {
+        "total_checks": 17,
+        "passed": 6,
+        "conflicts_resolved": 3,
+        "violations": 7,
+        "hard_rejects": 0,
+        "missing_documents": 10,
+        "officer_reviews": 1
+      },
+      "issues": [
+        "LOGIC-ROAD-010: Minimum Abutting Existing Road Width (Rule 4 Table-II / Table-IV) (VIOLATION) \u2014 Req: >= 30.0 m statutory road width | Got: 18.0 m existing road width",
+        "LOGIC-PARK-003: 10% Visitors' Parking Provision & Front Setback Ban (VIOLATION) \u2014 Req: >= 8726.5 sq.m (10% of parking) & NOT in front setback | Got: 35.0 sq.m (In front setback: False)",
+        "LOGIC-PARK-011: Cellar Retaining Wall Property-Line Setback (VIOLATION) \u2014 Req: >= 3.50 m cellar setback for 2 cellar(s) | Got: 2.00 m",
+        "LOGIC-TDR-025: Mandatory High-Rise TDR Shortfall Above 10th Floor (VIOLATION) \u2014 Req: >= 948.53 sq.m TDR at Permit (50% of 1897.07 sq.m total; 5% of BUA above 20th floor (>20 floors)) | Got: 0.00 sq.m TDR submitted at Permit",
+        "LOGIC-FIRE-002: Mandatory Provisional Fire NOC & Certified Fire Drawings (MISSING_DOCUMENT) \u2014 Req: DG Telangana Fire Services Provisional Fire NOC (14-day SLA) | Got: Height 69.0m \u2014 Fire NOC not uploaded in dossier",
+        "LOGIC-FIRE-011: Fire Command Centre (FCC), Fire Tower & Refuge Areas (>= 24.0m) (VIOLATION) \u2014 Req: Ground-floor FCC (>=9 sq.m) + Pressurized Fire Tower + Refuge Areas | Got: FCC/Tower: False, Refuge: False",
+        "LOGIC-ENV-010: AMRUT 2.0 Mandatory Dual Piping System (G.O.Ms.No.49/2023) (VIOLATION) \u2014 Req: Separate Potable & Non-Potable Greywater Plumbing Drawings | Got: Dual piping plan missing",
+        "LOGIC-ENV-022: Mandatory Sewage Treatment Plant (STP) & Solid Waste Management (G.O.135/2017) (VIOLATION) \u2014 Req: On-site TGPCB-compliant STP + Solid Waste Segregation Facility | Got: STP & SWM plan not included",
+        "ESC-11: High-Rise Building Committee Statutory Technical Recommendation (Rule 24) (OFFICER_REVIEW) \u2014 Req: Human Statutory Officer Scrutiny | Got: High-Rise 23 floors (69.0 m)"
+      ]
+    }
+  },
+  {
+    "case_id": "REAL-HYD-03",
+    "title": "Lansum Eldorado Block-A \u2014 Provisional Fire NOC (Narsingi, Gandipet)",
+    "file": "03_GHMC_BuildingPermission_RERA.pdf",
+    "ground_truth": {
+      "authority": "HMDA / Narsingi (Gandipet, Rangareddy) + TG Fire Services",
+      "district": "Rangareddy",
+      "locality": "Narsingi",
+      "has_fire_noc_tag": true
+    },
+    "extraction": {
+      "used_gemini_layer2": true,
+      "detected_uploaded_docs": [
+        "PROVISIONAL_FIRE_NOC"
+      ],
+      "extracted_plot": {
+        "project_title": "LANSUM ELDORADO RESIDENTIAL BLOCK - A",
+        "applicant_name": "Ms. LANSUM PROPERTIES LLP",
+        "owner_name": "Ms. LANSUM PROPERTIES LLP",
+        "district": "Rangareddy",
+        "mandal": "Gandipet",
+        "revenue_village": "Narsingi",
+        "locality": "Narsingi",
+        "survey_no": "342/1, 343",
+        "plot_no": "283"
+      },
+      "extracted_building": {
+        "occupancy_category": "RESIDENTIAL_APARTMENT",
+        "num_cellars": 4,
+        "has_stilt_floor": true,
+        "above_ground_habitable_floors": 40,
+        "total_physical_height_m": 131.8,
+        "height_excl_stilt_or_podium_m": 128.8,
+        "front_setback_m": 15.0,
+        "rear_setback_m": 18.0,
+        "side1_setback_m": 15.0,
+        "side2_setback_m": 15.0
+      }
+    },
+    "verification": {
+      "report_id": "NS-HYD-20261220-B61D60AAD4914CA0AF1078D00CEFD718",
+      "overall_verdict": "REJECTED_PRE_SCRUTINY",
+      "readiness_score_pct": 5,
+      "verdict_headline": "Statutorily Non-Permissible (1 Hard Prohibition(s) & 7 Violation(s) Detected)",
+      "sanctioning_authority": "Metropolitan Commissioner, HMDA (> 10 Floors CURE Delegation, Revenue Shared with Greater Hyderabad Municipal Corporation (GHMC))",
+      "municipal_area": "Greater Hyderabad Municipal Corporation (GHMC)",
+      "approval_pathway": "SINGLE_WINDOW",
+      "net_plot_area_sqm": 500.0,
+      "setback_table_applied": "Table-IV High-Rise (G.O.50/2019 + G.O.65/2019 + G.O.95/2026) @ 128.8m",
+      "counts": {
+        "total_checks": 17,
+        "passed": 5,
+        "conflicts_resolved": 4,
+        "violations": 7,
+        "hard_rejects": 1,
+        "missing_documents": 11,
+        "officer_reviews": 1
+      },
+      "issues": [
+        "LOGIC-HR-002: Minimum Plot Area for High-Rise Building (>= 21.0m) (HARD_REJECT) \u2014 Req: >= 2000 sq.m net plot area (2000 sq.m standard) | Got: 500.0 sq.m net plot area",
+        "LOGIC-ROAD-010: Minimum Abutting Existing Road Width (Rule 4 Table-II / Table-IV) (VIOLATION) \u2014 Req: >= 30.0 m statutory road width | Got: 12.0 m existing road width",
+        "LOGIC-SETBACK-001: Mandatory Building Setback Shortfall (Table-IV High-Rise (G.O.50/2019 + G.O.65/2019 + G.O.95/2026) @ 128.8m) (VIOLATION) \u2014 Req: Front >= 20.00m | Rear/Sides >= 20.00m | Got: Front 15.00m | Rear 18.00m | Side-1 15.00m | Side-2 15.00m",
+        "LOGIC-TOTLOT-001: Mandatory 10% Organized Open Space (Tot-Lot) (VIOLATION) \u2014 Req: >= 50.0 sq.m (10% net site area) & min width >= 3.0 m | Got: 30.0 sq.m (min width 3.2 m)",
+        "LOGIC-PARK-010: Minimum Plot Area for Cellar / Basement Construction (VIOLATION) \u2014 Req: >= 750 sq.m net plot area | Got: 500.0 sq.m with 4 cellar(s)",
+        "LOGIC-PARK-011: Cellar Retaining Wall Property-Line Setback (VIOLATION) \u2014 Req: >= 3.00 m cellar setback for 4 cellar(s) | Got: 2.00 m",
+        "LOGIC-TDR-025: Mandatory High-Rise TDR Shortfall Above 10th Floor (VIOLATION) \u2014 Req: >= 13.75 sq.m TDR at Permit (50% of 27.50 sq.m total; 5% of BUA above 20th floor (>20 floors)) | Got: 0.00 sq.m TDR submitted at Permit",
+        "LOGIC-FIRE-011: Fire Command Centre (FCC), Fire Tower & Refuge Areas (>= 24.0m) (VIOLATION) \u2014 Req: Ground-floor FCC (>=9 sq.m) + Pressurized Fire Tower + Refuge Areas | Got: FCC/Tower: False, Refuge: False",
+        "ESC-11: High-Rise Building Committee Statutory Technical Recommendation (Rule 24) (OFFICER_REVIEW) \u2014 Req: Human Statutory Officer Scrutiny | Got: High-Rise 40 floors (131.8 m)"
+      ]
+    }
+  },
+  {
+    "case_id": "REAL-HYD-04",
+    "title": "Aurobindo Realty / Mahira Ventures \u2014 135m 41-Floor Skyscraper (Madhapur / Serilingampally, GHMC)",
+    "file": "05_Hyderabad_ApprovedLayoutPlan.pdf",
+    "ground_truth": {
+      "authority": "GHMC / Cyberabad MC (Serilingampally / Madhapur)",
+      "gross_site_area_sqm": 101198.26,
+      "road_affected_sqm": 9143.48,
+      "net_area_sqm": 50391.97,
+      "height_m": 135.0,
+      "floors": 42,
+      "setbacks_m": {
+        "front": 20.0,
+        "rear": 15.0,
+        "side1": 7.0,
+        "side2": 10.53
+      },
+      "tot_lot_sqm": 5068.71,
+      "expected_high_rise": true
+    },
+    "extraction": {
+      "used_gemini_layer2": true,
+      "detected_uploaded_docs": [
+        "ARCHITECTURAL_PLAN_PDF",
+        "CAR_INSURANCE_POLICY",
+        "PROPERTY_TAX_RECEIPT"
+      ],
+      "extracted_plot": {
+        "project_title": "Mahira Ventures Private Limited",
+        "applicant_name": "M/s Mahira Ventures Private Limited",
+        "district": "Hyderabad",
+        "mandal": "Serilingampally",
+        "revenue_village": "Khanamet",
+        "locality": "Khanamet and Izzath Nagar",
+        "survey_no": "41/14",
+        "plot_no": "1&2",
+        "gross_plot_area_sqm": 101198.26,
+        "road_widening_surrender_sqm": 9143.48,
+        "net_plot_area_sqm": 50391.97,
+        "road_width_value": 45.0,
+        "road_width_unit": "M",
+        "abuts_water_body": false
+      },
+      "extracted_building": {
+        "occupancy_category": "RESIDENTIAL_APARTMENT",
+        "num_cellars": 3,
+        "has_stilt_floor": true,
+        "above_ground_habitable_floors": 41,
+        "total_physical_height_m": 135.0,
+        "height_excl_stilt_or_podium_m": 132.0,
+        "tot_lot_area_sqm": 5068.71
+      }
+    },
+    "verification": {
+      "report_id": "NS-HYD-20261220-C68E82892EA044138E664D8C9544ADFB",
+      "overall_verdict": "REJECTED_PRE_SCRUTINY",
+      "readiness_score_pct": 15,
+      "verdict_headline": "Will Face Shortfall / Rejection (5 Rule Violation(s) & 11 Missing Doc/NOC(s))",
+      "sanctioning_authority": "Metropolitan Commissioner, HMDA (> 10 Floors CURE Delegation, Revenue Shared with Cyberabad Municipal Corporation)",
+      "municipal_area": "Cyberabad Municipal Corporation",
+      "approval_pathway": "SINGLE_WINDOW",
+      "net_plot_area_sqm": 50391.97,
+      "setback_table_applied": "Table-IV High-Rise (G.O.50/2019 + G.O.65/2019 + G.O.95/2026) @ 132.0m",
+      "counts": {
+        "total_checks": 16,
+        "passed": 6,
+        "conflicts_resolved": 4,
+        "violations": 5,
+        "hard_rejects": 0,
+        "missing_documents": 11,
+        "officer_reviews": 1
+      },
+      "issues": [
+        "LOGIC-SETBACK-001: Mandatory Building Setback Shortfall (Table-IV High-Rise (G.O.50/2019 + G.O.65/2019 + G.O.95/2026) @ 132.0m) (VIOLATION) \u2014 Req: Front >= 20.00m | Rear/Sides >= 20.00m | Got: Front 3.00m | Rear 3.50m | Side-1 3.50m | Side-2 3.50m",
+        "LOGIC-PARK-011: Cellar Retaining Wall Property-Line Setback (VIOLATION) \u2014 Req: >= 4.00 m cellar setback for 3 cellar(s) | Got: 2.00 m",
+        "LOGIC-TDR-025: Mandatory High-Rise TDR Shortfall Above 10th Floor (VIOLATION) \u2014 Req: >= 14.09 sq.m TDR at Permit (50% of 28.17 sq.m total; 5% of BUA above 20th floor (>20 floors)) | Got: 0.00 sq.m TDR submitted at Permit",
+        "LOGIC-FIRE-002: Mandatory Provisional Fire NOC & Certified Fire Drawings (MISSING_DOCUMENT) \u2014 Req: DG Telangana Fire Services Provisional Fire NOC (14-day SLA) | Got: Height 135.0m \u2014 Fire NOC not uploaded in dossier",
+        "LOGIC-FIRE-011: Fire Command Centre (FCC), Fire Tower & Refuge Areas (>= 24.0m) (VIOLATION) \u2014 Req: Ground-floor FCC (>=9 sq.m) + Pressurized Fire Tower + Refuge Areas | Got: FCC/Tower: False, Refuge: False",
+        "LOGIC-ENV-022: Mandatory Sewage Treatment Plant (STP) & Solid Waste Management (G.O.135/2017) (VIOLATION) \u2014 Req: On-site TGPCB-compliant STP + Solid Waste Segregation Facility | Got: STP & SWM plan not included",
+        "ESC-11: High-Rise Building Committee Statutory Technical Recommendation (Rule 24) (OFFICER_REVIEW) \u2014 Req: Human Statutory Officer Scrutiny | Got: High-Rise 41 floors (135.0 m)"
+      ]
+    }
+  }
+]
