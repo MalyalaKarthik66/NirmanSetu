@@ -6,9 +6,8 @@ Built by **Team TryHackUs** (*M. Karthik, R. Bhanu Prakash Reddy, V. Vinay Kumar
 
 ---
 
-## Live Deployed URLs
+## Live Deployed URLs (Vercel Production)
 
-### 1. Vercel Production (Unified Full-Stack Vercel Services — Live Now)
 | Surface | Live URL |
 | :--- | :--- |
 | **Official NirmanSetu Citizen Portal** | https://nirmansetu-telangana.vercel.app/ |
@@ -16,14 +15,6 @@ Built by **Team TryHackUs** (*M. Karthik, R. Bhanu Prakash Reddy, V. Vinay Kumar
 | **Telangana MA&UD Official e-Gazette Portal** | https://nirmansetu-telangana.vercel.app/gazette |
 | **API Health & RAG Status** | https://nirmansetu-telangana.vercel.app/api/health |
 | **Prometheus OpenMetrics Endpoint** | https://nirmansetu-telangana.vercel.app/metrics |
-
-### 2. Render Multi-Service Blueprint URLs ([render.yaml](render.yaml))
-| Service | Render URL |
-| :--- | :--- |
-| **Citizen Portal (Static Site)** | https://nirmansetu-portal.onrender.com |
-| **Regulatory Lab (Static Site)** | https://nirmansetu-regulatory-lab.onrender.com |
-| **Main Compliance, RAG & Lab API (Docker)** | https://nirmansetu-main-api.onrender.com |
-| **Telangana MA&UD e-Gazette Portal (Docker)** | https://nirmansetu-telangana-egazette.onrender.com/gazette |
 
 ---
 
@@ -94,7 +85,7 @@ cd frontend && npm run dev:lab
 ## Deployment & DevOps Architecture
 
 - **Vercel Services ([vercel.json](vercel.json)):** Deploys `frontend` (Vite multi-page `index.html` + `lab.html`) and `backend` (FastAPI ASGI via [api/index.py](api/index.py)) atomically in one project with `/tmp` serverless SQLite storage.
-- **Render Blueprints ([render.yaml](render.yaml) & [render.observability.yaml](render.observability.yaml)):** Deploys the 2 Dockerized FastAPI backends (`Dockerfile.api`, `Dockerfile.gazette`), 2 Vite static sites, and optional Prometheus + Grafana + Loki stack.
+- **Docker & Observability ([docker-compose.yml](docker-compose.yml)):** Containerizes the FastAPI backends (`Dockerfile.api`, `Dockerfile.gazette`), Vite portals (`Dockerfile.web`, `Dockerfile.lab`), shared SQLite WAL volume, and Prometheus + Grafana + Loki + Promtail stack.
 - **Infrastructure & CI/CD:** Terraform ([devops/terraform/](devops/terraform/)), Kubernetes ([devops/k8s/nirmansetu-stack.yaml](devops/k8s/nirmansetu-stack.yaml)), CI lint/test/build ([.github/workflows/ci-cd.yml](.github/workflows/ci-cd.yml)), and scheduled 6-hour e-Gazette crawler ([.github/workflows/gazette-crawler.yml](.github/workflows/gazette-crawler.yml)).
 
 ---
