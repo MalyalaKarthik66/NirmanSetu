@@ -159,24 +159,24 @@ export const LocalityConstraintMapView: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Header Banner */}
-      <div className="gov-card p-5 border-l-4 border-l-amber-600 flex flex-wrap items-center justify-between gap-4">
+      <div className="gov-card p-4 sm:p-5 border-l-4 border-l-amber-600 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
+          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-700">
             Citizen Service 04 • Local Site &amp; Pre-Purchase Constraint Explorer
           </p>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-civic-900 mt-0.5">
+          <h1 className="font-serif text-xl sm:text-3xl font-bold text-civic-900 mt-0.5">
             Local Site Constraints Map — Water Bodies, Highways &amp; Commercial Malls
           </h1>
           <p className="text-xs text-muted mt-1">
             Before purchasing land or designing a building, click any <strong className="text-sky-700">Blue Water Body</strong>,{' '}
-            <strong className="text-red-700">Red Highway/Main Road</strong>, or <strong className="text-amber-700">Amber Mall Zone</strong> to view exact no-construction limits and setback rules in the right sidebar.
+            <strong className="text-red-700">Red Highway/Main Road</strong>, or <strong className="text-amber-700">Amber Mall Zone</strong> to view exact no-construction limits and setback rules.
           </p>
         </div>
 
         <button
           type="button"
           onClick={handleUseMyLocation}
-          className="btn-civic px-4 py-2.5 text-xs inline-flex items-center gap-1.5 shrink-0"
+          className="btn-civic w-full sm:w-auto justify-center px-4 py-2.5 text-xs inline-flex items-center gap-1.5 shrink-0"
         >
           <Crosshair className="w-4 h-4 text-amber-400" />
           Use My Current GPS Location
@@ -248,13 +248,20 @@ export const LocalityConstraintMapView: React.FC = () => {
 
       {/* Main Split View: Left 8 Cols Interactive Map + Right 4 Cols Statutory Constraints Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <div className="lg:col-span-8 gov-card overflow-hidden relative">
-          <div ref={mapElRef} className="w-full h-[540px] z-0" />
-          <div className="absolute bottom-3 left-3 z-[400] bg-white/95 backdrop-blur border border-borderwarm rounded-lg p-2.5 shadow text-[11px] space-y-1">
+        <div className="lg:col-span-8 gov-card overflow-hidden relative flex flex-col">
+          <div ref={mapElRef} className="w-full h-[340px] sm:h-[460px] lg:h-[540px] z-0" />
+          {/* Desktop Floating Legend */}
+          <div className="hidden sm:block absolute bottom-3 left-3 z-[400] bg-white/95 backdrop-blur border border-borderwarm rounded-lg p-2.5 shadow text-[11px] space-y-1">
             <p className="font-bold text-civic-900 uppercase text-[10px]">Constraint Overlays ({activePreset.name})</p>
             <div className="flex items-center gap-2"><span className="w-3.5 h-3 rounded-sm bg-[#0284C7] inline-block" /> Water Body / Lake FTL (No Build Zone)</div>
             <div className="flex items-center gap-2"><span className="w-3.5 h-1.5 rounded-sm bg-[#DC2626] inline-block" /> Major Highway / Arterial Road RoW</div>
             <div className="flex items-center gap-2"><span className="w-3.5 h-3 rounded-sm bg-[#D97706] inline-block" /> Commercial Mall / Encroachment Buffer</div>
+          </div>
+          {/* Mobile Compact Inline Legend */}
+          <div className="sm:hidden bg-white border-t border-borderwarm px-3 py-2 flex flex-wrap gap-x-3 gap-y-1 text-[10.5px] font-medium text-civic-900">
+            <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-[#0284C7]" /> Water / FTL</span>
+            <span className="inline-flex items-center gap-1"><span className="w-2.5 h-1.5 rounded-sm bg-[#DC2626]" /> Highway RoW</span>
+            <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-[#D97706]" /> Mall Buffer</span>
           </div>
         </div>
 

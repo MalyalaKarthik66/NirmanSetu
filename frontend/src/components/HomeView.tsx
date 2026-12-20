@@ -123,12 +123,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0C1E15]/92 via-[#14261E]/82 to-[#1F3A2D]/60" />
 
-          {/* Prev / Next Carousel Controls */}
+          {/* Prev / Next Carousel Controls (Desktop/Tablet) */}
           <button
             type="button"
             onClick={() => setSlideIdx((p) => (p - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
             aria-label="Previous hero slide"
-            className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/35 hover:bg-amber-600/90 border border-white/25 text-white flex items-center justify-center transition"
+            className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/35 hover:bg-amber-600/90 border border-white/25 text-white items-center justify-center transition"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -136,60 +136,80 @@ export const HomeView: React.FC<HomeViewProps> = ({
             type="button"
             onClick={() => setSlideIdx((p) => (p + 1) % HERO_SLIDES.length)}
             aria-label="Next hero slide"
-            className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/35 hover:bg-amber-600/90 border border-white/25 text-white flex items-center justify-center transition"
+            className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/35 hover:bg-amber-600/90 border border-white/25 text-white items-center justify-center transition"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
 
-          <div className="relative px-10 sm:px-12 pt-8 pb-6 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[11px] font-bold tracking-wide">
+          <div className="relative px-4 sm:px-12 pt-6 sm:pt-8 pb-5 sm:pb-6 space-y-3.5 sm:space-y-4">
+            <div className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] sm:text-[11px] font-bold tracking-wide">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
               <span>{lang === 'EN' ? slide.badge : slide.badgeTe}</span>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold leading-tight text-white max-w-2xl">
+            <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold leading-tight text-white max-w-2xl">
               {lang === 'EN' ? slide.title : slide.titleTe}
             </h1>
 
-            <p className="text-sm sm:text-[15px] text-[#E0EFE6] leading-relaxed max-w-2xl bg-black/20 backdrop-blur-[2px] rounded-xl p-3 border border-white/10">
+            <p className="text-xs sm:text-sm md:text-[15px] text-[#E0EFE6] leading-relaxed max-w-2xl bg-black/20 backdrop-blur-[2px] rounded-xl p-3 border border-white/10">
               {slide.desc}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => onNavigate(slide.primaryRoute)}
-                className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold inline-flex items-center gap-2 shadow-lg transition"
+                className="px-4 sm:px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 shadow-lg transition"
               >
-                <FileUp className="w-4 h-4" />
+                <FileUp className="w-4 h-4 shrink-0" />
                 {slide.primaryLabel}
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate(slide.secondaryRoute)}
-                className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-sm font-bold inline-flex items-center gap-2 backdrop-blur-sm transition"
+                className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 backdrop-blur-sm transition"
               >
                 {slide.secondaryLabel}
               </button>
             </div>
 
-            {/* Carousel Slide Dots */}
-            <div className="flex items-center gap-2 pt-2">
-              {HERO_SLIDES.map((s, idx) => (
+            {/* Carousel Slide Dots + Mobile Prev/Next */}
+            <div className="flex items-center justify-between sm:justify-start gap-2 pt-2">
+              <div className="flex items-center gap-2">
+                {HERO_SLIDES.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    aria-label={`Go to slide ${idx + 1}`}
+                    onClick={() => setSlideIdx(idx)}
+                    className={`h-2 rounded-full transition-all ${
+                      slideIdx === idx ? 'w-8 bg-amber-400' : 'w-2.5 bg-white/40 hover:bg-white/75'
+                    }`}
+                  />
+                ))}
+                <span className="ml-2 text-[11px] font-mono text-amber-200/90">
+                  {slideIdx + 1} / {HERO_SLIDES.length}
+                </span>
+              </div>
+              <div className="flex sm:hidden items-center gap-1.5">
                 <button
-                  key={s.id}
                   type="button"
-                  aria-label={`Go to slide ${idx + 1}`}
-                  onClick={() => setSlideIdx(idx)}
-                  className={`h-2 rounded-full transition-all ${
-                    slideIdx === idx ? 'w-8 bg-amber-400' : 'w-2.5 bg-white/40 hover:bg-white/75'
-                  }`}
-                />
-              ))}
-              <span className="ml-2 text-[11px] font-mono text-amber-200/90">
-                {slideIdx + 1} / {HERO_SLIDES.length}
-              </span>
+                  onClick={() => setSlideIdx((p) => (p - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
+                  aria-label="Previous slide"
+                  className="w-7 h-7 rounded-full bg-black/40 border border-white/25 text-white flex items-center justify-center"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSlideIdx((p) => (p + 1) % HERO_SLIDES.length)}
+                  aria-label="Next slide"
+                  className="w-7 h-7 rounded-full bg-black/40 border border-white/25 text-white flex items-center justify-center"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           </div>
 

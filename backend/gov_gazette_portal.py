@@ -379,20 +379,33 @@ def render_official_gov_portal():
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Telangana State e-Gazette | Municipal Administration &amp; Urban Development (MA&amp;UD) G.O. Portal</title>
   <style>
-    body {{ margin:0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#F2F5F8; color:#1E293B; }}
+    *, *::before, *::after {{ box-sizing: border-box; }}
+    body {{ margin:0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#F2F5F8; color:#1E293B; overflow-x: clip; }}
     .tricolour {{ height:5px; background: linear-gradient(90deg, #FF9933 0%, #FF9933 33%, #FFFFFF 33%, #FFFFFF 66%, #138808 66%, #138808 100%); }}
-    .top-strip {{ background:#072340; color:#E2E8F0; font-size:11.5px; padding:6px 28px; display:flex; justify-content:space-between; align-items:center; }}
+    .top-strip {{ background:#072340; color:#E2E8F0; font-size:11.5px; padding:6px 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; }}
     .mast {{ background:#FFFFFF; border-bottom:3px solid #0B3B66; padding:18px 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }}
-    .seal {{ width:54px; height:54px; border-radius:50%; border:2px solid #0B3B66; background:#F8FAFC; display:flex; align-items:center; justify-content:center; font-weight:800; color:#0B3B66; font-size:11px; text-align:center; line-height:1.1; }}
-    .nav-bar {{ background:#0B3B66; color:#FFFFFF; padding:10px 28px; display:flex; gap:24px; font-size:12.5px; font-weight:600; }}
+    .seal {{ width:54px; height:54px; flex-shrink:0; border-radius:50%; border:2px solid #0B3B66; background:#F8FAFC; display:flex; align-items:center; justify-content:center; font-weight:800; color:#0B3B66; font-size:11px; text-align:center; line-height:1.1; }}
+    .nav-bar {{ background:#0B3B66; color:#FFFFFF; padding:10px 28px; display:flex; flex-wrap:wrap; gap:10px 24px; font-size:12.5px; font-weight:600; }}
     .container {{ max-width:1220px; margin:24px auto; padding:0 20px; }}
     .notice-box {{ background:#FFFFFF; border:1px solid #CBD5E1; border-left:5px solid #0B3B66; border-radius:5px; padding:14px 18px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }}
     .card {{ background:#FFFFFF; border:1px solid #CBD5E1; border-radius:6px; box-shadow:0 1px 3px rgba(0,0,0,0.05); overflow:hidden; }}
-    .card-hdr {{ background:#E9EFF6; padding:13px 18px; border-bottom:1px solid #CBD5E1; display:flex; justify-content:space-between; align-items:center; }}
-    table {{ width:100%; border-collapse:collapse; text-align:left; }}
+    .card-hdr {{ background:#E9EFF6; padding:13px 18px; border-bottom:1px solid #CBD5E1; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }}
+    .table-wrap {{ width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }}
+    table {{ width:100%; min-width:720px; border-collapse:collapse; text-align:left; }}
     th {{ background:#F8FAFC; padding:11px 14px; font-size:11.5px; text-transform:uppercase; letter-spacing:0.04em; color:#475569; border-bottom:2px solid #CBD5E1; }}
     tr:hover td {{ background:#F8FAFC; }}
     footer {{ margin-top:42px; background:#072340; color:#CBD5E1; font-size:11.5px; padding:18px 28px; text-align:center; }}
+    @media (max-width: 768px) {{
+      .top-strip {{ padding:6px 14px; font-size:10.5px; }}
+      .mast {{ padding:14px 14px; gap:12px; }}
+      .mast h1 {{ font-size:17px !important; }}
+      .seal {{ width:44px; height:44px; font-size:9.5px; }}
+      .nav-bar {{ padding:8px 14px; font-size:11.5px; gap:8px 14px; }}
+      .container {{ margin:14px auto; padding:0 12px; }}
+      .notice-box {{ padding:12px 14px; }}
+      .card-hdr {{ padding:11px 14px; }}
+      footer {{ padding:14px; }}
+    }}
   </style>
 </head>
 <body>
@@ -440,20 +453,22 @@ def render_official_gov_portal():
         <strong style="font-size:14px;color:#0F172A;">Part-I Extraordinary Gazette Notifications — MA&amp;UD (Plg.III) Department</strong>
         <span style="font-size:12px;color:#475569;">Last Updated: {datetime.now().strftime("%d-%b-%Y %H:%M IST")}</span>
       </div>
-      <table id="gazette-register">
-        <thead>
-          <tr>
-            <th style="width:45px;">Sl.</th>
-            <th style="width:185px;">G.O. Number &amp; Date</th>
-            <th>Subject, Department &amp; Amended Statutory Clauses</th>
-            <th style="width:190px;">Digital Digest</th>
-            <th style="width:175px;text-align:right;">Demonstration PDF</th>
-          </tr>
-        </thead>
-        <tbody>
-          {''.join(rows_html)}
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table id="gazette-register">
+          <thead>
+            <tr>
+              <th style="width:45px;">Sl.</th>
+              <th style="width:185px;">G.O. Number &amp; Date</th>
+              <th>Subject, Department &amp; Amended Statutory Clauses</th>
+              <th style="width:190px;">Digital Digest</th>
+              <th style="width:175px;text-align:right;">Demonstration PDF</th>
+            </tr>
+          </thead>
+          <tbody>
+            {''.join(rows_html)}
+          </tbody>
+        </table>
+      </div>
     </div>
   </main>
 

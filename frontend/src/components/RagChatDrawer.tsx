@@ -100,9 +100,9 @@ export const RagChatDrawer: React.FC<{
   };
 
   return (
-    <div className="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-parchment border-l border-borderwarm shadow-2xl flex flex-col">
+    <div className="fixed inset-y-0 right-0 z-50 w-full max-w-lg h-[100dvh] bg-parchment border-l border-borderwarm shadow-2xl flex flex-col">
       {/* Header showing isolated project thread */}
-      <div className="px-5 py-4 bg-civic-800 text-white flex items-center justify-between gap-2">
+      <div className="px-3.5 sm:px-5 py-3 sm:py-4 bg-civic-800 text-white flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-9 h-9 rounded-lg bg-civic-700 border border-civic-600 flex items-center justify-center shrink-0">
             <Bot className="w-5 h-5" />
@@ -202,7 +202,7 @@ export const RagChatDrawer: React.FC<{
           e.preventDefault();
           ask(currentInput);
         }}
-        className="p-3 border-t border-borderwarm bg-white flex gap-2"
+        className="p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-borderwarm bg-white flex gap-2 shrink-0"
       >
         <input
           value={currentInput}

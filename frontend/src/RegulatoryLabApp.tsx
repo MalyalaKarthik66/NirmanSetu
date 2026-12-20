@@ -198,27 +198,27 @@ export const RegulatoryLabApp: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-[#F4F3EC] text-ink">
       {/* Top Regulatory Lab Header */}
       <header className="sticky top-0 z-30 bg-[#14261E] text-white border-b border-[#2A4F3D] shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-[64px] py-2.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#2A4F3D] border border-[#3B6A53] flex items-center justify-center">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 min-h-[64px] py-2.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#2A4F3D] border border-[#3B6A53] flex items-center justify-center shrink-0">
               <FlaskConical className="w-5 h-5 text-[#A7F3D0]" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-serif text-xl font-semibold tracking-tight">NirmanSetu Regulatory Lab</span>
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#2A4F3D] text-[#D1FAE5] border border-[#3B6A53]">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="font-serif text-lg sm:text-xl font-semibold tracking-tight">NirmanSetu Regulatory Lab</span>
+                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#2A4F3D] text-[#D1FAE5] border border-[#3B6A53] hidden sm:inline">
                   Phase 2 Autonomous Policy &amp; Scraper Console
                 </span>
               </div>
-              <p className="text-[11px] text-[#B7D4C3]">
+              <p className="text-[11px] text-[#B7D4C3] truncate sm:whitespace-normal">
                 Publish simulated Gazette orders and see how they change building-plan checks.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold border ${
                 labState?.connected
                   ? 'bg-[#064E3B] text-[#A7F3D0] border-[#10B981]'
                   : 'bg-[#27272A] text-[#D4D4D8] border-[#52525B]'
@@ -231,17 +231,17 @@ export const RegulatoryLabApp: React.FC = () => {
               href={GAZETTE_URL}
               target="_blank"
               rel="noreferrer"
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1E3A5F] hover:bg-[#274C7B] text-white border border-[#3B689B] inline-flex items-center gap-1.5 transition"
+              className="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1E3A5F] hover:bg-[#274C7B] text-white border border-[#3B689B] inline-flex items-center gap-1.5 transition"
             >
               <Globe className="w-3.5 h-3.5" />
-              e-Gazette Demo
+              e-Gazette
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <a
               href={PORTAL_URL}
               target="_blank"
               rel="noreferrer"
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#14261E] hover:bg-[#E4F0E8] inline-flex items-center gap-1.5 transition"
+              className="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#14261E] hover:bg-[#E4F0E8] inline-flex items-center gap-1.5 transition"
             >
               Citizen Portal
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -250,7 +250,7 @@ export const RegulatoryLabApp: React.FC = () => {
         </div>
       </header>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 space-y-7">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-7 space-y-6 sm:space-y-7">
         {labState?.operator_key_required && (
           <label className="gov-card flex flex-wrap items-center gap-3 p-4 text-sm font-semibold">
             Lab access key
@@ -264,13 +264,13 @@ export const RegulatoryLabApp: React.FC = () => {
           </label>
         )}
         {/* Explicit 4-Step End-to-End Demo Workflow Guide & Master Action Controls */}
-        <section className="gov-card p-6 space-y-5">
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-borderwarm pb-4">
+        <section className="gov-card p-4 sm:p-6 space-y-5">
+          <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4 border-b border-borderwarm pb-4">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-widest text-civic-700">
                 Phase 2 Autonomous Regulatory Intelligence Architecture
               </p>
-              <h1 className="font-serif text-3xl font-semibold text-ink mt-0.5">
+              <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-0.5">
                 End-to-End Live Gazette Web-Scraping &amp; Rule-Card Mutation Flow
               </h1>
             </div>
@@ -312,31 +312,31 @@ export const RegulatoryLabApp: React.FC = () => {
           </div>
 
           {/* Primary Action Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 bg-[#EFF5F0] border border-[#C3DBC9] rounded-xl p-4">
-            <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center justify-between gap-3 pt-2 bg-[#EFF5F0] border border-[#C3DBC9] rounded-xl p-3.5 sm:p-4">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full lg:w-auto">
               <button
                 onClick={handleConnect}
                 disabled={busyAction !== null}
-                className="btn-civic px-4 py-2.5 text-xs inline-flex items-center gap-2"
+                className="btn-civic w-full sm:w-auto justify-center px-4 py-2.5 text-xs inline-flex items-center gap-2"
               >
                 {busyAction === 'connect' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Radio className="w-4 h-4" />}
                 1. Connect &amp; Scrape Telangana e-Gazette
               </button>
 
-              <div className="flex items-center gap-2 bg-white border border-borderwarm rounded-lg px-2.5 py-1">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 bg-white border border-borderwarm rounded-lg p-1.5 sm:px-2.5 sm:py-1 w-full sm:w-auto">
                 <input
                   value={customGoNo}
                   onChange={(e) => setCustomGoNo(e.target.value)}
-                  placeholder="Auto G.O. No. (e.g. G.O.Ms.No. 108, MA&UD)"
-                  className="text-xs bg-transparent focus:outline-none w-56 font-mono"
+                  placeholder="Auto G.O. No. (e.g. G.O.Ms.No. 108)"
+                  className="text-xs bg-transparent focus:outline-none w-full sm:w-52 px-1 py-1 font-mono"
                 />
                 <button
                   onClick={handlePublishAndSync}
                   disabled={busyAction !== null}
-                  className="px-4 py-1.5 rounded-md text-xs font-semibold bg-[#1F4470] hover:bg-[#173558] text-white inline-flex items-center gap-1.5 transition"
+                  className="w-full sm:w-auto justify-center px-4 py-2 sm:py-1.5 rounded-md text-xs font-semibold bg-[#1F4470] hover:bg-[#173558] text-white inline-flex items-center gap-1.5 transition"
                 >
                   {busyAction === 'publish' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <UploadCloud className="w-3.5 h-3.5" />}
-                  2. Publish Demo Order &amp; Sync Gazette ({pendingChangedCount} edited)
+                  2. Publish &amp; Sync ({pendingChangedCount} edited)
                 </button>
               </div>
             </div>
@@ -344,7 +344,7 @@ export const RegulatoryLabApp: React.FC = () => {
             <button
               onClick={handleReset}
               disabled={busyAction !== null}
-              className="px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#FBE7E5] hover:bg-[#F6D3CF] text-[#861812] border border-[#DFACA7] inline-flex items-center gap-1.5 transition"
+              className="w-full lg:w-auto justify-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#FBE7E5] hover:bg-[#F6D3CF] text-[#861812] border border-[#DFACA7] inline-flex items-center gap-1.5 transition"
             >
               {busyAction === 'reset' ? <Loader2 className="w-4 h-4 animate-spin" /> : <PowerOff className="w-4 h-4" />}
               3. Stop Lab &amp; Reset All Rules
@@ -430,7 +430,7 @@ export const RegulatoryLabApp: React.FC = () => {
             <select
               value={selectedDomain}
               onChange={(e) => setSelectedDomain(e.target.value)}
-              className="gov-input w-auto min-w-[270px] text-xs font-semibold"
+              className="gov-input w-full sm:w-auto sm:min-w-[270px] text-xs font-semibold"
             >
               <option value="ALL">Show All 6 Regulatory G.O. Domains (18 Norms)</option>
               {domains.map((d) => (

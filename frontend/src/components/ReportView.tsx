@@ -51,10 +51,10 @@ export const ReportView: React.FC<{
   return (
     <div className="space-y-6">
       {/* Verdict Hero Banner */}
-      <div className={`rounded-2xl border p-6 md:p-7 ${verdictBorder}`}>
-        <div className="flex flex-wrap items-start justify-between gap-5">
-          <div className="space-y-2 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2.5">
+      <div className={`rounded-2xl border p-4 sm:p-6 md:p-7 ${verdictBorder}`}>
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-start justify-between gap-4 sm:gap-5">
+          <div className="space-y-2 max-w-3xl min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
               <StatusBadge status={report.overall_verdict} />
               <span className="font-mono text-xs text-muted">{report.report_id}</span>
               <span className="text-xs text-muted">• {report.jurisdiction.municipal_corporation_or_area}</span>
@@ -64,7 +64,7 @@ export const ReportView: React.FC<{
                 </span>
               )}
             </div>
-            <h2 className="font-serif text-3xl font-semibold text-ink">{report.project_title}</h2>
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-ink break-words">{report.project_title}</h2>
             <p className="text-sm font-semibold text-ink">{report.verdict_headline}</p>
             <div className="text-sm text-muted">
               <SimpleMarkdown content={report.ai_executive_summary} />
@@ -74,28 +74,28 @@ export const ReportView: React.FC<{
                 href={getDossierPdfUrl(report.report_id)}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-civic px-4 py-2 text-xs inline-flex items-center gap-1.5"
+                className="btn-civic px-3.5 sm:px-4 py-2 text-xs inline-flex items-center gap-1.5"
               >
                 <Download className="w-3.5 h-3.5" />
                 Download Verified Dossier PDF
               </a>
-              <button onClick={onOpenChat} className="btn-outline-civic px-4 py-2 text-xs inline-flex items-center gap-1.5">
+              <button onClick={onOpenChat} className="btn-outline-civic px-3.5 sm:px-4 py-2 text-xs inline-flex items-center gap-1.5">
                 <Bot className="w-3.5 h-3.5" />
-                Ask RAG Assistant About This Report
+                Ask RAG Assistant
               </button>
               {report.officer_escalations.length > 0 && (
-                <button onClick={onOpenOfficerDesk} className="btn-outline-civic px-4 py-2 text-xs inline-flex items-center gap-1.5">
+                <button onClick={onOpenOfficerDesk} className="btn-outline-civic px-3.5 sm:px-4 py-2 text-xs inline-flex items-center gap-1.5">
                   <ShieldAlert className="w-3.5 h-3.5 text-[#1F4470]" />
-                  Open Officer Escalation Desk ({report.officer_escalations.length})
+                  Officer Escalation Desk ({report.officer_escalations.length})
                 </button>
               )}
             </div>
           </div>
 
           {/* Readiness Score Badge */}
-          <div className="bg-white border border-borderwarm rounded-2xl px-6 py-4 text-center shadow-sm min-w-[140px]">
+          <div className="bg-white border border-borderwarm rounded-2xl px-5 sm:px-6 py-3.5 sm:py-4 text-center shadow-sm w-full sm:w-auto sm:min-w-[140px]">
             <p className="text-[10px] font-semibold uppercase tracking-widest text-muted">Readiness</p>
-            <p className="font-serif text-4xl font-semibold text-civic-800 my-1">{report.readiness_score_pct}%</p>
+            <p className="font-serif text-3xl sm:text-4xl font-semibold text-civic-800 my-1">{report.readiness_score_pct}%</p>
             <p className="text-[10.5px] font-mono text-muted">
               {report.counts.passed} Pass • {report.counts.conflicts_resolved} Conf
             </p>
@@ -103,7 +103,7 @@ export const ReportView: React.FC<{
         </div>
 
         {/* Jurisdiction & Authority Summary Strip */}
-        <div className="mt-5 pt-4 border-t border-black/10 grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+        <div className="mt-5 pt-4 border-t border-black/10 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
           <div>
             <p className="text-[10px] uppercase tracking-wider font-semibold text-muted">Sanctioning Authority</p>
             <p className="font-semibold text-ink mt-0.5">{report.jurisdiction.sanctioning_authority}</p>
@@ -126,18 +126,18 @@ export const ReportView: React.FC<{
       </div>
 
       {/* Sub-Navigation Pills */}
-      <div className="flex flex-wrap gap-2 border-b border-borderwarm pb-3">
+      <div className="flex overflow-x-auto sm:flex-wrap gap-2 border-b border-borderwarm pb-3 -mx-1 px-1">
         {[
-          { id: 'RULES' as SubTab, label: `Compliance & Amendments (${report.findings.length})`, icon: <GitBranch className="w-4 h-4" /> },
-          { id: 'MAP' as SubTab, label: '2D Setback & Buffer Map', icon: <MapIcon className="w-4 h-4" /> },
-          { id: 'XDOC' as SubTab, label: `Cross-Document Chain (${report.cross_doc_audit.length})`, icon: <FileCheck2 className="w-4 h-4" /> },
-          { id: 'FEES' as SubTab, label: 'Fees, TDR & Mortgage', icon: <IndianRupee className="w-4 h-4" /> },
-          { id: 'DOCS' as SubTab, label: `Checklist (${report.document_checklist.length})`, icon: <Sparkles className="w-4 h-4" /> },
+          { id: 'RULES' as SubTab, label: `Compliance & Amendments (${report.findings.length})`, icon: <GitBranch className="w-4 h-4 shrink-0" /> },
+          { id: 'MAP' as SubTab, label: '2D Setback & Buffer Map', icon: <MapIcon className="w-4 h-4 shrink-0" /> },
+          { id: 'XDOC' as SubTab, label: `Cross-Document Chain (${report.cross_doc_audit.length})`, icon: <FileCheck2 className="w-4 h-4 shrink-0" /> },
+          { id: 'FEES' as SubTab, label: 'Fees, TDR & Mortgage', icon: <IndianRupee className="w-4 h-4 shrink-0" /> },
+          { id: 'DOCS' as SubTab, label: `Checklist (${report.document_checklist.length})`, icon: <Sparkles className="w-4 h-4 shrink-0" /> },
         ].map((t) => (
           <button
             key={t.id}
             onClick={() => setSubTab(t.id)}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-2 border transition ${
+            className={`px-3.5 sm:px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-2 border transition whitespace-nowrap shrink-0 ${
               subTab === t.id
                 ? 'bg-civic-800 text-white border-civic-800 shadow-sm'
                 : 'bg-white text-ink border-borderwarm hover:bg-civic-50'
@@ -315,8 +315,8 @@ export const ReportView: React.FC<{
       {/* Sub-Tab 4: Statutory Fees, Mandatory TDR & 10% Mortgage */}
       {subTab === 'FEES' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div className="lg:col-span-2 gov-card p-6">
-            <h3 className="font-serif text-2xl font-semibold text-ink mb-4">Statutory Fee Breakdown (INR)</h3>
+          <div className="lg:col-span-2 gov-card p-4 sm:p-6">
+            <h3 className="font-serif text-xl sm:text-2xl font-semibold text-ink mb-4">Statutory Fee Breakdown (INR)</h3>
             <div className="divide-y divide-borderwarm">
               {report.fees_and_mortgage.items.map((fi) => (
                 <div key={fi.fee_code} className="py-3.5 flex flex-wrap items-start justify-between gap-3">

@@ -71,26 +71,31 @@ export const GovHeader: React.FC<GovHeaderProps> = ({
   return (
     <header className="sticky top-0 z-40 shadow-md">
       {/* Row 1: Thin Official Government of Telangana GIGW Utility Bar */}
-      <div className="bg-civic-900 text-white border-b border-civic-700/80 text-[11.5px]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-[34px] py-1 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-medium tracking-wide">
-            <span className="inline-block w-2 h-2 rounded-full bg-amber-400" />
-            <span>
-              {lang === 'EN'
-                ? 'NIRMANSETU PROJECT DEMO | Telangana Building Plan Pre-Scrutiny'
-                : 'నిర్మాణ సేతు ప్రాజెక్ట్ డెమో | తెలంగాణ భవన ప్రణాళిక పరిశీలన'}
+      <div className="bg-civic-900 text-white border-b border-civic-700/80 text-[11px] sm:text-[11.5px]">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 min-h-[34px] py-1 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 font-medium tracking-wide min-w-0">
+            <span className="inline-block w-2 h-2 rounded-full bg-amber-400 shrink-0" />
+            <span className="truncate">
+              {lang === 'EN' ? (
+                <>
+                  <span className="sm:hidden">NIRMANSETU | Telangana Pre-Scrutiny</span>
+                  <span className="hidden sm:inline">NIRMANSETU PROJECT DEMO | Telangana Building Plan Pre-Scrutiny</span>
+                </>
+              ) : (
+                'నిర్మాణ సేతు | తెలంగాణ భవన ప్రణాళిక పరిశీలన'
+              )}
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5 sm:gap-3.5 flex-wrap">
+          <div className="flex items-center gap-1.5 sm:gap-3.5 flex-wrap">
             <a
               href="#main-content"
-              className="text-[#D4E8DC] hover:text-amber-300 underline-offset-2 hover:underline focus:outline-none focus:ring-2 focus:ring-amber-400 rounded px-1"
+              className="hidden md:inline text-[#D4E8DC] hover:text-amber-300 underline-offset-2 hover:underline focus:outline-none focus:ring-2 focus:ring-amber-400 rounded px-1"
             >
               Skip to Main Content
             </a>
 
-            <span className="text-civic-600 hidden sm:inline">|</span>
+            <span className="text-civic-600 hidden md:inline">|</span>
 
             {/* GIGW Font Size Controls */}
             <div className="inline-flex items-center bg-civic-800 border border-civic-600 rounded overflow-hidden" aria-label="Font size controls">
@@ -157,34 +162,34 @@ export const GovHeader: React.FC<GovHeaderProps> = ({
         className="bg-white border-b border-gray-200 relative"
         onMouseLeave={() => setOpenMenu(null)}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-[82px] py-2 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 min-h-[68px] sm:min-h-[82px] py-1.5 sm:py-2 flex items-center justify-between gap-2 sm:gap-4">
           {/* Official Telangana Emblem + NirmanSetu Civic Seal */}
           <button
             type="button"
             onClick={() => onNavigate('HOME')}
-            className="flex items-center gap-3 text-left group focus:outline-none focus:ring-2 focus:ring-amber-500 rounded-lg p-1"
+            className="flex items-center gap-2 sm:gap-3 text-left group focus:outline-none focus:ring-2 focus:ring-amber-500 rounded-lg p-1 min-w-0"
           >
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <img
                 src="/gov/telangana_emblem.png"
                 alt="Government of Telangana Emblem"
-                className="w-13 h-13 sm:w-14 sm:h-14 object-contain"
+                className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 object-contain"
               />
-              <span className="h-10 w-[1.5px] bg-amber-500/60 rounded-full hidden sm:inline-block" />
+              <span className="h-8 sm:h-10 w-[1.5px] bg-amber-500/60 rounded-full hidden sm:inline-block" />
               <img
                 src="/gov/nirmansetu_logo.svg"
                 alt="NirmanSetu Official Seal"
-                className="w-11 h-11 sm:w-12 sm:h-12 object-contain"
+                className="w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 object-contain"
               />
             </div>
-            <div>
-              <div className="flex flex-wrap items-baseline gap-x-2">
-                <span className="font-serif text-xl sm:text-[22px] font-bold text-civic-900 tracking-tight">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-baseline gap-x-1.5 sm:gap-x-2">
+                <span className="font-serif text-lg sm:text-[22px] font-bold text-civic-900 tracking-tight">
                   NirmanSetu
                 </span>
-                <span className="text-sm font-bold text-amber-700">| నిర్మాణ సేతు</span>
+                <span className="text-xs sm:text-sm font-bold text-amber-700">| నిర్మాణ సేతు</span>
               </div>
-              <p className="text-[11.5px] font-bold text-civic-800 leading-tight">
+              <p className="text-[10.5px] sm:text-[11.5px] font-bold text-civic-800 leading-tight line-clamp-2 sm:line-clamp-none">
                 {lang === 'EN'
                   ? 'Telangana Building Plan Pre-Scrutiny & Urban Regulatory Portal'
                   : 'తెలంగాణ భవన నిర్మాణ ప్రీ-స్క్రూటినీ & పట్టణ నిబంధనల పోర్టల్'}
@@ -600,7 +605,7 @@ export const GovHeader: React.FC<GovHeaderProps> = ({
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden bg-white border-t border-gray-200 px-4 py-4 space-y-2 shadow-xl">
+          <div className="lg:hidden bg-white border-t border-gray-200 px-3 sm:px-4 py-3.5 space-y-1.5 shadow-xl max-h-[75vh] overflow-y-auto">
             {[
               { id: 'HOME' as PortalRoute, label: 'Home' },
               { id: 'ABOUT' as PortalRoute, label: 'About MA&UD & NirmanSetu' },
@@ -627,6 +632,33 @@ export const GovHeader: React.FC<GovHeaderProps> = ({
                 {item.label}
               </button>
             ))}
+
+            <div className="pt-2.5 mt-2 border-t border-gray-200 flex flex-wrap gap-2">
+              {hasReport && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onNavigate('REPORT');
+                  }}
+                  className="flex-1 min-w-[140px] px-3 py-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                >
+                  <FileCheck2 className="w-4 h-4" />
+                  Active Report
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenChat();
+                }}
+                className="flex-1 min-w-[140px] px-3 py-2.5 rounded-lg bg-amber-600 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"
+              >
+                <Bot className="w-4 h-4" />
+                AI Helpdesk
+              </button>
+            </div>
           </div>
         )}
       </div>

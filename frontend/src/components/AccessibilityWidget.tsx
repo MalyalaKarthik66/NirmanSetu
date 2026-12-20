@@ -28,7 +28,7 @@ export const AccessibilityWidget: React.FC<AccessibilityWidgetProps> = ({
         <div
           role="dialog"
           aria-label="GIGW Accessibility Controls"
-          className="mr-1 w-68 bg-white border-2 border-civic-800 rounded-l-xl shadow-2xl p-4 text-ink space-y-3.5"
+          className="mr-1 w-[264px] max-w-[82vw] bg-white border-2 border-civic-800 rounded-l-xl shadow-2xl p-4 text-ink space-y-3.5"
         >
           <div className="flex items-center justify-between border-b border-gray-200 pb-2">
             <div>
@@ -123,7 +123,7 @@ export const AccessibilityWidget: React.FC<AccessibilityWidgetProps> = ({
         onClick={() => setOpen(!open)}
         aria-label="Open Universal Accessibility Controls"
         title="Universal Accessibility Controls (GIGW)"
-        className="w-11 h-12 bg-civic-800 hover:bg-civic-700 text-white border-l-2 border-y-2 border-amber-500 rounded-l-xl shadow-xl flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-amber-400 transition"
+        className="w-9 h-10 sm:w-11 sm:h-12 bg-civic-800 hover:bg-civic-700 text-white border-l-2 border-y-2 border-amber-500 rounded-l-xl shadow-xl flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-amber-400 transition"
       >
         {/* Universal Accessibility Icon SVG */}
         <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
