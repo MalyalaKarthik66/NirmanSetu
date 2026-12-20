@@ -65,6 +65,18 @@ REAL_CASES = [
     },
     {
         "case_id": "REAL-HYD-04",
+        "title": "GHMC Circle-30 Building Permit — 14 Floors + 50.12 sq.m Nala Affected (Scanned OCR)",
+        "files": ["04_Hyderabad_BuildingPermit_5171611.pdf"],
+        "ground_truth": {
+            "authority": "GHMC Circle 30 (Hyderabad)",
+            "floors": 14,
+            "nala_affected_sqm": 50.12,
+            "setbacks_m": {"front": 13.0, "rear": 11.68, "side1": 11.04},
+            "expected_outcome": "FAIL / OFFICER REVIEW (Nala affected + scanned OCR + missing NOCs)",
+        },
+    },
+    {
+        "case_id": "REAL-HYD-05",
         "title": "Aurobindo Realty / Mahira Ventures — 135m 41-Floor Skyscraper (Madhapur / Serilingampally, GHMC)",
         "files": ["05_Hyderabad_ApprovedLayoutPlan.pdf"],
         "ground_truth": {
@@ -77,6 +89,34 @@ REAL_CASES = [
             "setbacks_m": {"front": 20.0, "rear": 15.0, "side1": 7.0, "side2": 10.53},
             "tot_lot_sqm": 5068.71,
             "expected_high_rise": True,
+        },
+    },
+    {
+        "case_id": "REAL-HYD-06",
+        "title": "Hyderabad Legal Title Report 2025 (14-page Scanned Image PDF)",
+        "files": ["06_Hyderabad_LegalTitleReport_2025.pdf"],
+        "ground_truth": {
+            "doc_type": "Scanned Legal Title Report (no building plan / dimensions)",
+            "expected_outcome": "FAIL / NEEDS CONFIRMATION (missing architectural plan & NOCs)",
+        },
+    },
+    {
+        "case_id": "REAL-HYD-07",
+        "title": "Hyderabad Commencement Certificate 2026 (4-page Scanned Image PDF)",
+        "files": ["07_Hyderabad_CommencementCertificate_2026.pdf"],
+        "ground_truth": {
+            "doc_type": "Scanned Commencement Certificate (post-permit doc, not a plan)",
+            "expected_outcome": "FAIL / NEEDS CONFIRMATION (missing architectural plan & NOCs)",
+        },
+    },
+    {
+        "case_id": "REAL-HYD-08",
+        "title": "Telangana Rajiv Swagruha Draft Sale Deed (Bandlaguda / Uppal, Medchal-Malkajgiri)",
+        "files": ["08_Telangana_Bandlaguda_SaleDeed.pdf"],
+        "ground_truth": {
+            "authority": "IGRS Telangana / Sub-Registrar Uppal (Medchal-Malkajgiri)",
+            "doc_type": "Blank Draft Sale Deed (no architectural plan)",
+            "expected_outcome": "FAIL (sale deed detected, but missing architectural plan & NOCs)",
         },
     },
 ]
