@@ -1,4 +1,8 @@
 # Keep Vercel Serverless Python bundle lean (< 50 MB) and fast to deploy
+render.yaml
+render.observability.yaml
+docker-compose.yml
+Dockerfile.*
 test_inputs/
 phase2_test_inputs/
 hackathon_submission/

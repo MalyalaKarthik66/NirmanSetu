@@ -45,3 +45,5 @@ devops/terraform/.terraform/
 devops/terraform/*.tfstate
 devops/terraform/*.tfstate.*
 devops/terraform/.terraform.lock.hcl
+.vercel
+.env*
