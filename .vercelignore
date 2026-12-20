@@ -1,0 +1,17 @@
+# Keep Vercel Serverless Python bundle lean (< 50 MB) and fast to deploy
+test_inputs/
+phase2_test_inputs/
+hackathon_submission/
+devops/
+backend/data_store/
+*.zip
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+.env.txt
+frontend/node_modules/
+frontend/dist-lab/
+__pycache__/
+*.pyc

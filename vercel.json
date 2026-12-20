@@ -3,10 +3,36 @@
   "installCommand": "cd frontend && npm ci",
   "buildCommand": "cd frontend && npm run build",
   "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "includeFiles": "{backend/**,hyderabad_rules_kb/**}"
+    }
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://nirmansetu-main-api.onrender.com/api/$1"
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/gazette",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/gazette/(.*)",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/metrics",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/lab",
+      "destination": "/lab.html"
+    },
+    {
+      "source": "/lab/(.*)",
+      "destination": "/lab.html"
     },
     {
       "source": "/(.*)",

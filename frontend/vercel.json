@@ -5,8 +5,8 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "https://nirmansetu-main-api.onrender.com/api/$1"
+      "source": "/lab",
+      "destination": "/lab.html"
     },
     {
       "source": "/(.*)",

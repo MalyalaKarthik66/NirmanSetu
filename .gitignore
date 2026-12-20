@@ -22,6 +22,7 @@ ENV/
 backend/data_store/reports.json
 backend/data_store/gazette_sync_state.json
 backend/data_store/gov_gazette_portal/gazette_registry.json
+backend/data_store/gov_gazette_portal/pdfs/*.pdf
 
 # Node & Vite Build Outputs
 node_modules/

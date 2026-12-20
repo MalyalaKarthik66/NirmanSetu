@@ -1,23 +1,35 @@
+from collections import Counter
 import json
+import math
 import re
 from typing import Dict, List, Optional, Tuple
-import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
 
 from .config import KB_DIR
 from .gemini_client import call_gemini
 from .rules_data import OFFICIAL_GO_URLS
 from .schemas import ChatMessage, ChatResponse, ChatSourceCitation, ComplianceReport
 
+_STOP_WORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "he",
+    "in", "is", "it", "its", "of", "on", "or", "that", "the", "to", "was", "were",
+    "will", "with", "this", "these", "those", "can", "may", "not", "all", "any",
+}
+
+
+def _tokenize_ngrams(text: str) -> List[str]:
+    words = [w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 1 and w not in _STOP_WORDS]
+    bigrams = [f"{words[i]} {words[i + 1]}" for i in range(len(words) - 1)]
+    return words + bigrams
+
 
 class RegulatoryRAGIndex:
-    """Indexes all Markdown & JSON regulatory rulebooks in hyderabad_rules_kb/ for instant grounded RAG."""
+    """Indexes all Markdown & JSON regulatory rulebooks in hyderabad_rules_kb/ using pure-Python TF-IDF."""
 
     def __init__(self):
         self.chunks: List[Dict[str, str]] = []
-        self.vectorizer: Optional[TfidfVectorizer] = None
-        self.matrix = None
+        self._idf: Dict[str, float] = {}
+        self._doc_vecs: List[Dict[str, float]] = []
+        self._doc_norms: List[float] = []
         self._build_index()
 
     def _guess_url(self, text: str) -> Optional[str]:
@@ -91,19 +103,42 @@ class RegulatoryRAGIndex:
                     "url": d.get("url", ""),
                 })
 
+        self._idf = {}
+        self._doc_vecs = []
+        self._doc_norms = []
         if self.chunks:
-            corpus = [f"{c['heading']} {c['text']}" for c in self.chunks]
-            self.vectorizer = TfidfVectorizer(ngram_range=(1, 2), stop_words="english", max_features=12000)
-            self.matrix = self.vectorizer.fit_transform(corpus)
+            tokenized_docs = [_tokenize_ngrams(f"{c['heading']} {c['text']}") for c in self.chunks]
+            n_docs = len(tokenized_docs)
+            df: Counter[str] = Counter()
+            for toks in tokenized_docs:
+                for term in set(toks):
+                    df[term] += 1
+            self._idf = {
+                term: math.log((n_docs + 1.0) / (count + 1.0)) + 1.0
+                for term, count in df.items()
+            }
+            for toks in tokenized_docs:
+                tf = Counter(toks)
+                vec = {term: (1.0 + math.log(cnt)) * self._idf[term] for term, cnt in tf.items()}
+                norm = math.sqrt(sum(v * v for v in vec.values())) or 1.0
+                self._doc_vecs.append(vec)
+                self._doc_norms.append(norm)
 
     def reload_with_dynamic_gazette(self, dynamic_docs: List[Dict[str, str]]):
         self._build_index(dynamic_docs=dynamic_docs)
 
     def retrieve(self, query: str, top_k: int = 6) -> List[Tuple[dict, float]]:
-        if not self.chunks or self.vectorizer is None or self.matrix is None:
+        if not self.chunks or not self._doc_vecs:
             return []
-        q_vec = self.vectorizer.transform([query])
-        sims = cosine_similarity(q_vec, self.matrix).flatten()
+        q_toks = _tokenize_ngrams(query)
+        q_tf = Counter(q_toks)
+        q_vec = {term: (1.0 + math.log(cnt)) * self._idf[term] for term, cnt in q_tf.items() if term in self._idf}
+        q_norm = math.sqrt(sum(v * v for v in q_vec.values())) or 1.0
+
+        sims: List[float] = []
+        for d_vec, d_norm in zip(self._doc_vecs, self._doc_norms):
+            dot = sum(q_val * d_vec.get(term, 0.0) for term, q_val in q_vec.items())
+            sims.append(dot / (q_norm * d_norm))
 
         # Boost exact GO / Memo / Rule identifiers found in query!
         q_tokens = re.findall(r"(?:g\.?o\.?\s*(?:ms\.?\s*no\.?\s*)?\d+|rc\.?\s*no\.?\s*\d+|esc-\d+|conf-\d+|table-[iv]+|3455|15579|111|393|145|143|95|65|50|45|55|131|49|17)", query.lower())
@@ -115,8 +150,8 @@ class RegulatoryRAGIndex:
                     if num and num[0] in hay:
                         sims[idx] += 0.14
 
-        top_indices = np.argsort(sims)[::-1][:top_k]
-        return [(self.chunks[i], float(sims[i])) for i in top_indices if sims[i] > 0.01]
+        ranked = sorted(range(len(sims)), key=lambda i: sims[i], reverse=True)[:top_k]
+        return [(self.chunks[i], float(sims[i])) for i in ranked if sims[i] > 0.01]
 
 
 RAG_INDEX = RegulatoryRAGIndex()

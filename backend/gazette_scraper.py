@@ -480,6 +480,30 @@ OFFICIAL GAZETTE PDF TEXT:
     }
 
 
+def _gazette_get(portal_base_url: str, path: str, timeout: float = 30.0) -> httpx.Response:
+    if not portal_base_url:
+        from fastapi.testclient import TestClient
+        from .gov_gazette_portal import gov_app
+        with TestClient(gov_app) as client:
+            return client.get(path)
+    return httpx.get(f"{portal_base_url}{path}", timeout=timeout)
+
+
+def _gazette_post(
+    portal_base_url: str,
+    path: str,
+    json_body: Optional[Dict[str, Any]] = None,
+    headers: Optional[Dict[str, str]] = None,
+    timeout: float = 30.0,
+) -> httpx.Response:
+    if not portal_base_url:
+        from fastapi.testclient import TestClient
+        from .gov_gazette_portal import gov_app
+        with TestClient(gov_app) as client:
+            return client.post(path, json=json_body, headers=headers or {})
+    return httpx.post(f"{portal_base_url}{path}", json=json_body, headers=headers or {}, timeout=timeout)
+
+
 def connect_and_scrape_gazette(portal_base_url: str = GOV_PORTAL_BASE_URL) -> Dict[str, Any]:
     """
     Scrapes the live HTML Gazette table at `portal_base_url/gazette`, downloads every official G.O. PDF,
@@ -490,9 +514,9 @@ def connect_and_scrape_gazette(portal_base_url: str = GOV_PORTAL_BASE_URL) -> Di
     cached_by_sha = {o["sha256"]: o for o in prev_state.get("scraped_orders", []) if o.get("sha256")}
     logs: List[str] = []
     ts = datetime.now().strftime("%H:%M:%S")
-    logs.append(f"[{ts}] HTTP GET {portal_base_url}/gazette — Scraping Telangana MA&UD e-Gazette HTML DOM...")
+    logs.append(f"[{ts}] HTTP GET {portal_base_url or '(in-process)'}/gazette — Scraping Telangana MA&UD e-Gazette HTML DOM...")
 
-    resp = httpx.get(f"{portal_base_url}/gazette", timeout=75.0)
+    resp = _gazette_get(portal_base_url, "/gazette", timeout=75.0)
     resp.raise_for_status()
     html = resp.text
     logs.append(f"[{ts}] Received HTML Gazette Register ({len(html):,} bytes, HTTP {resp.status_code}).")
@@ -524,7 +548,7 @@ def connect_and_scrape_gazette(portal_base_url: str = GOV_PORTAL_BASE_URL) -> Di
             continue
 
         logs.append(f"[{ts}] Downloading official Gazette PDF: {full_pdf_url} ...")
-        pdf_resp = httpx.get(f"{portal_base_url}{pdf_rel}", timeout=15.0)
+        pdf_resp = _gazette_get(portal_base_url, pdf_rel, timeout=15.0)
         pdf_resp.raise_for_status()
 
         ext = _extract_gazette_pdf_two_layer(pdf_resp.content, go_num, logs)
@@ -643,8 +667,8 @@ def publish_lab_amendments_and_sync(
         "amendments": amendment_rows,
     }
 
-    pub_resp = httpx.post(
-        f"{portal_base_url}/api/gov/publish", json=pub_payload,
+    pub_resp = _gazette_post(
+        portal_base_url, "/api/gov/publish", json_body=pub_payload,
         headers={"X-Gazette-Key": GAZETTE_WRITE_KEY}, timeout=15.0,
     )
     pub_resp.raise_for_status()
@@ -658,9 +682,11 @@ def disconnect_and_reset_gazette(
 ) -> Dict[str, Any]:
     """Resets the dummy Telangana e-Gazette Portal to baseline and disconnects NirmanSetu back to pure Phase-1 baseline."""
     try:
-        response = httpx.post(
-            f"{portal_base_url}/api/gov/reset",
-            headers={"X-Gazette-Key": GAZETTE_WRITE_KEY}, timeout=75.0 if require_remote else 3.0,
+        response = _gazette_post(
+            portal_base_url,
+            "/api/gov/reset",
+            headers={"X-Gazette-Key": GAZETTE_WRITE_KEY},
+            timeout=75.0 if require_remote else 3.0,
         )
         response.raise_for_status()
     except (httpx.ConnectError, httpx.ConnectTimeout):
